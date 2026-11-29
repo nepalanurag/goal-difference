@@ -73,6 +73,14 @@ schema = DataFrameSchema(
         "provenance": Column(str, Check.isin(PROVENANCES), nullable=False,
                              coerce=True),
         "api_fixture_id": Column(object, nullable=True, coerce=True),
+        "hc": Column(float, Check.in_range(0.0, 40.0),
+                     nullable=True, coerce=True, required=False),
+        "ac": Column(float, Check.in_range(0.0, 40.0),
+                     nullable=True, coerce=True, required=False),
+        "hxg": Column(float, Check.in_range(0.0, 15.0),
+                      nullable=True, coerce=True, required=False),
+        "axg": Column(float, Check.in_range(0.0, 15.0),
+                      nullable=True, coerce=True, required=False),
     },
     strict=False,  # allow the nullable stat columns from the contract
 )

@@ -256,3 +256,48 @@ def test_freshness_skips_when_live_season_complete(tmp_path):
     (ok, checks, _), _, _, _ = _run(df, tmp_path)
     assert ok is True
     assert "complete" in checks["freshness"]["detail"]
+
+
+# ---------------------------------------------------------------- corners & xG bounds
+
+def test_legacy_cached_csv_without_corners_or_xg_passes(tmp_path):
+    df = tiny_frame()
+    for col in ("hc", "ac", "hxg", "axg"):
+        if col in df.columns:
+            df = df.drop(columns=[col])
+    (ok, checks, _), _, _, _ = _run(df, tmp_path)
+    assert ok is True
+    assert checks["schema"]["ok"] is True
+
+
+def test_corners_and_xg_valid_and_nullable_pass(tmp_path):
+    df = tiny_frame()
+    df["hc"] = [0.0, None]
+    df["ac"] = [40.0, None]
+    df["hxg"] = [0.0, None]
+    df["axg"] = [15.0, 1.85]
+    (ok, checks, _), _, _, _ = _run(df, tmp_path)
+    assert ok is True
+    assert checks["schema"]["ok"] is True
+
+
+@pytest.mark.parametrize(
+    "col,bad_val",
+    [
+        ("hc", -1.0),
+        ("hc", 40.1),
+        ("ac", -0.1),
+        ("ac", 41.0),
+        ("hxg", -0.01),
+        ("hxg", 15.1),
+        ("axg", -1.0),
+        ("axg", 16.0),
+        ("hc", "not-a-number"),
+    ],
+)
+def test_corners_and_xg_out_of_bounds_fail(tmp_path, col, bad_val):
+    df = tiny_frame()
+    df[col] = [bad_val, None]
+    (ok, checks, _), _, _, _ = _run(df, tmp_path)
+    assert ok is False
+    assert checks["schema"]["ok"] is False

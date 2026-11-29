@@ -42,16 +42,41 @@ CSV_SEASON_CODE = {
 }
 
 # Extra stat columns carried through from the CSVs (nullable for API rows).
-STAT_COLS = ["hs", "as_", "hst", "ast", "hf", "af", "hy", "ay", "hr", "ar"]
+STAT_COLS = [
+    "hs", "as_", "hst", "ast", "hc", "ac", "hf", "af", "hy", "ay", "hr", "ar",
+    "hxg", "axg",
+]
 CSV_STAT_MAP = {
     "HS": "hs", "AS": "as_", "HST": "hst", "AST": "ast",
+    "HC": "hc", "AC": "ac",
     "HF": "hf", "AF": "af", "HY": "hy", "AY": "ay", "HR": "hr", "AR": "ar",
+    "HxG": "hxg", "AxG": "axg",
 }
 
 OUTPUT_COLS = [
     "fixture_id", "date", "season", "league", "home", "away",
     "home_goals", "away_goals", "status", "provenance", "api_fixture_id",
 ] + STAT_COLS
+
+
+def _opt_float(val: object) -> float | None:
+    """Parse an optional CSV stat cell as float, returning None when blank/invalid."""
+    if pd.isna(val):
+        return None
+    if isinstance(val, str) and not val.strip():
+        return None
+    try:
+        return float(val)
+    except (TypeError, ValueError):
+        return None
+
+
+def _as_fixtures_df(rows: list[dict]) -> pd.DataFrame:
+    """Build OUTPUT_COLS DataFrame with nullable float64 stat columns."""
+    df = pd.DataFrame(rows, columns=OUTPUT_COLS)
+    for col in STAT_COLS:
+        df[col] = pd.to_numeric(df[col], errors="coerce").astype("float64")
+    return df
 
 
 def slugify(text: str) -> str:
@@ -105,7 +130,7 @@ def fetch_api_fixtures(league: str, season: str) -> pd.DataFrame:
             **{c: None for c in STAT_COLS},
         })
     log.info("api_fixtures", league=league, season=season, n=len(rows))
-    return pd.DataFrame(rows, columns=OUTPUT_COLS)
+    return _as_fixtures_df(rows)
 
 
 # ---------------------------------------------------------------- CSV source
@@ -170,12 +195,11 @@ def fetch_csv(league: str, season: str) -> pd.DataFrame:
             "api_fixture_id": None,
         }
         for csv_col, out_col in CSV_STAT_MAP.items():
-            val = r.get(csv_col)
-            row[out_col] = None if pd.isna(val) else float(val)
+            row[out_col] = _opt_float(r.get(csv_col))
         rows.append(row)
     log.info("csv_fixtures", league=league, season=season, n=len(rows),
              provenance=provenance)
-    return pd.DataFrame(rows, columns=OUTPUT_COLS)
+    return _as_fixtures_df(rows)
 
 
 # ---------------------------------------------------------------- FPL source
@@ -237,7 +261,7 @@ def fetch_fpl() -> pd.DataFrame:
         })
     log.info("fpl_fixtures", n=len(rows),
              finished=sum(1 for r in rows if r["status"] == "finished"))
-    return pd.DataFrame(rows, columns=OUTPUT_COLS)
+    return _as_fixtures_df(rows)
 
 
 # ---------------------------------------------------------------- ESPN source
@@ -248,12 +272,15 @@ ESPN_SEASON_START = f"{settings.live_season}-08-01"
 
 
 def _merge_csv_stats(live_df: pd.DataFrame, csv_df: pd.DataFrame) -> pd.DataFrame:
-    """Backfill shot/foul/card STAT_COLS from CSV onto matching live rows."""
+    """Backfill shot/corner/foul/card/xG STAT_COLS from CSV onto matching live rows."""
     if live_df.empty or csv_df.empty:
         return live_df
     fin_csv = csv_df[csv_df["status"] == "finished"]
     by_pair = {(r["home"], r["away"]): r for _, r in fin_csv.iterrows()}
     out = live_df.copy()
+    for c in STAT_COLS:
+        if c not in out.columns:
+            out[c] = float("nan")
     for idx, r in out.iterrows():
         if r["status"] != "finished":
             continue
@@ -261,8 +288,8 @@ def _merge_csv_stats(live_df: pd.DataFrame, csv_df: pd.DataFrame) -> pd.DataFram
         if match is None:
             continue
         for c in STAT_COLS:
-            if pd.isna(r[c]) and pd.notna(match[c]):
-                out.at[idx, c] = match[c]
+            if c in match.index and pd.isna(r[c]) and pd.notna(match[c]):
+                out.at[idx, c] = float(match[c])
     return out
 
 
@@ -296,7 +323,7 @@ def fetch_espn_results(league: str, season: str) -> pd.DataFrame:
         })
     log.info("espn_results", league=league, season=season, n=len(out),
              finished=sum(1 for r in out if r["status"] == "finished"))
-    return pd.DataFrame(out, columns=OUTPUT_COLS)
+    return _as_fixtures_df(out)
 
 
 # ---------------------------------------------------------------- per-season
@@ -423,7 +450,7 @@ def _reconstruct_missing_rounds(df: pd.DataFrame, league: str, season: str) -> p
     teams = sorted(set(live["home"]) | set(live["away"]))
     n = len(teams)
     if n < 2 or n % 2 != 0:
-        return pd.DataFrame(columns=OUTPUT_COLS)
+        return _as_fixtures_df([])
     existing = set(zip(live["home"], live["away"]))
     order = list(range(n))
     first_half: list[list[tuple[str, str]]] = []
@@ -437,7 +464,7 @@ def _reconstruct_missing_rounds(df: pd.DataFrame, league: str, season: str) -> p
     ]
     missing_rounds = [rd for rd in missing_rounds if rd]
     if not missing_rounds:
-        return pd.DataFrame(columns=OUTPUT_COLS)
+        return _as_fixtures_df([])
     last_dt = pd.to_datetime(live["date"]).max().date() if not live.empty else date.today()
     anchor = max(last_dt, date.today())
     days_ahead = (5 - anchor.weekday()) % 7 or 7
@@ -455,7 +482,7 @@ def _reconstruct_missing_rounds(df: pd.DataFrame, league: str, season: str) -> p
             })
     log.info("schedule_reconstructed", league=league, remaining=len(rows),
              from_date=start.isoformat())
-    return pd.DataFrame(rows, columns=OUTPUT_COLS)
+    return _as_fixtures_df(rows)
 
 
 def append_reconstructed_schedules(leagues: list[str]) -> None:
@@ -497,7 +524,7 @@ def append_reconstructed_schedules(leagues: list[str]) -> None:
                 "api_fixture_id": None, **{c: None for c in STAT_COLS},
             })
         if rows:
-            df = pd.concat([df, pd.DataFrame(rows, columns=OUTPUT_COLS)],
+            df = pd.concat([df, _as_fixtures_df(rows)],
                            ignore_index=True)
         recon = _reconstruct_missing_rounds(df, league, season)
         if not recon.empty:

@@ -297,17 +297,25 @@ def _flagged(el: dict) -> str | None:
     return None
 
 
-def _compute_team_drags(team_entries: list[dict], squad_pool: list[dict]) -> tuple[int, float, float]:
-    """Compute (key_absences, drag_att, drag_def) uniformly for one team."""
+def _compute_team_drags(team_entries: list[dict], squad_pool: list[dict]) -> tuple[int, int, float, float]:
+    """Compute (key_absences, doubtful_absences, drag_att, drag_def) uniformly for one team."""
     if squad_pool:
         by_usage = sorted(
             squad_pool,
-            key=lambda p: (p.get("minutes") or 0, p.get("starts") or 0, p.get("matches") or 0),
+            key=lambda p: (
+                p.get("minutes") or p.get("minutes_est") or 0,
+                p.get("starts") or 0,
+                p.get("matches") or p.get("appearances") or 0,
+            ),
             reverse=True,
         )
         starter_names = {_norm_player(p["name"]) for p in by_usage[:11] if p.get("name")}
         total_starter_usage = sum(
-            (p.get("minutes") or (p.get("starts") or p.get("matches") or 0) * 90)
+            (
+                p.get("minutes")
+                or p.get("minutes_est")
+                or (p.get("starts") or p.get("matches") or p.get("appearances") or 0) * 90
+            )
             for p in by_usage[:11]
         ) or 1.0
         team_ga = max(5.0, sum((p.get("goals") or 0) + (p.get("assists") or 0) for p in squad_pool))
@@ -319,19 +327,29 @@ def _compute_team_drags(team_entries: list[dict], squad_pool: list[dict]) -> tup
     drag_att = 0.0
     drag_def = 0.0
     key_absences = 0
+    doubtful_absences = 0
 
     for e in team_entries:
         # Infer starter status using either FPL/ESPN usage or fallback match/market-value thresholds.
         nk = _norm_player(e.get("player", ""))
-        mins = e.get("minutes") or ((e.get("matches") or 0) * 75)
+        mins = (
+            e.get("minutes")
+            or e.get("minutes_est")
+            or ((e.get("matches") or e.get("appearances") or 0) * 75)
+        )
         mv = e.get("market_value_m") or 0.0
         is_starter = bool(e.get("regular_starter")) or (nk in starter_names) or (mv >= 18.0)
         e["regular_starter"] = is_starter
-        if is_starter:
-            key_absences += 1
 
         chance = e.get("chance_this_round")
-        if e.get("bucket") == "out" or chance == 0:
+        is_out = (e.get("bucket") == "out") or (e.get("bucket") is None and chance == 0)
+        if is_starter:
+            if is_out:
+                key_absences += 1
+            else:
+                doubtful_absences += 1
+
+        if is_out or chance == 0:
             q = 1.0
         elif chance is not None:
             try:
@@ -365,7 +383,12 @@ def _compute_team_drags(team_entries: list[dict], squad_pool: list[dict]) -> tup
         elif ga > 0:
             drag_att += q * (0.5 * m_share + 0.3 * goal_share)
 
-    return key_absences, round(float(min(0.40, max(0.0, drag_att))), 4), round(float(min(0.40, max(0.0, drag_def))), 4)
+    return (
+        key_absences,
+        doubtful_absences,
+        round(float(min(0.40, max(0.0, drag_att))), 4),
+        round(float(min(0.40, max(0.0, drag_def))), 4),
+    )
 
 
 def _load_squad_context(league: str) -> dict[str, list[dict]]:
@@ -404,9 +427,16 @@ def build_team_news_pl(bootstrap: dict) -> dict:
     team_news: dict[str, dict] = {}
     for team in sorted(by_team):
         squad = by_team[team]
-        sorted_squad = sorted(squad, key=lambda e: e.get("minutes") or 0, reverse=True)
+        sorted_squad = sorted(
+            squad,
+            key=lambda e: (e.get("minutes") or e.get("minutes_est") or 0),
+            reverse=True,
+        )
         starters = {el["id"] for el in sorted_squad[:11]}
-        starter_mins = sum(el.get("minutes") or 0 for el in sorted_squad[:11]) or 1.0
+        starter_mins = sum(
+            (el.get("minutes") or el.get("minutes_est") or 0)
+            for el in sorted_squad[:11]
+        ) or 1.0
         team_goals = sum(el.get("goals_scored") or 0 for el in squad) or 1.0
         team_assists = sum(el.get("assists") or 0 for el in squad) or 1.0
 
@@ -422,6 +452,7 @@ def build_team_news_pl(bootstrap: dict) -> dict:
             kind = "suspended" if (el.get("status") == "s" or "suspend" in news_txt.lower()) else (
                 "injured" if flag == "out" else "doubtful"
             )
+            mins = el.get("minutes") or el.get("minutes_est") or 0
             entries.append({
                 "player": name,
                 "status": el.get("status"),
@@ -433,18 +464,12 @@ def build_team_news_pl(bootstrap: dict) -> dict:
                 "reason": news_txt,
                 "regular_starter": is_starter,
                 "position": pos,
-                "minutes": el.get("minutes") or 0,
+                "minutes": mins,
                 "goals": el.get("goals_scored") or 0,
                 "assists": el.get("assists") or 0,
                 "sources": ["FPL"],
             })
 
-        squad_pool = [{
-            "name": f"{el.get('first_name', '')} {el.get('second_name', '')}".strip(),
-            "minutes": el.get("minutes") or 0,
-            "goals": el.get("goals_scored") or 0,
-            "assists": el.get("assists") or 0,
-        } for el in sorted_squad]
         # Preserve exact minutes math when FPL minutes are available.
         drag_att = drag_def = 0.0
         for e in entries:
@@ -464,15 +489,18 @@ def build_team_news_pl(bootstrap: dict) -> dict:
             if e["position"] in ("MID", "FWD") and (e["regular_starter"] or mins >= 270):
                 drag_att += q * (0.6 * m_share + 0.4 * min(0.25, goal_share))
             if e["position"] in ("GK", "DEF") and (e["regular_starter"] or mins >= 270):
-                drag_def += q * m_share
+                gk_mult = 1.2 if e["position"] == "GK" else 1.0
+                drag_def += q * min(0.18, m_share * gk_mult)
 
         out = [e for e in entries if e["bucket"] == "out"]
         doubtful = [e for e in entries if e["bucket"] != "out"]
-        key_absences = sum(1 for e in entries if e["regular_starter"])
+        key_absences = sum(1 for e in out if e["regular_starter"])
+        doubtful_absences = sum(1 for e in doubtful if e["regular_starter"])
         team_news[team] = {
             "out": out,
             "doubtful": doubtful,
             "key_absences": key_absences,
+            "doubtful_absences": doubtful_absences,
             "drag_att": round(float(min(0.40, max(0.0, drag_att))), 4),
             "drag_def": round(float(min(0.40, max(0.0, drag_def))), 4),
         }
@@ -602,8 +630,9 @@ def merge_multi_source_news(
                 sp = sq_map[sk]
                 if e.get("position", "?") == "?" and sp.get("position", "?") != "?":
                     e["position"] = sp["position"]
-                if not e.get("minutes") and sp.get("minutes"):
-                    e["minutes"] = sp["minutes"]
+                sp_mins = sp.get("minutes") or sp.get("minutes_est")
+                if not e.get("minutes") and sp_mins:
+                    e["minutes"] = sp_mins
                 if not e.get("matches") and (sp.get("appearances") or sp.get("starts")):
                     e["matches"] = sp.get("appearances") or sp.get("starts") or 0
                 if not e.get("goals") and sp.get("goals"):
@@ -612,12 +641,13 @@ def merge_multi_source_news(
                     e["assists"] = sp["assists"]
 
         # Keep FPL's native drag when available on PL; add incremental non-FPL drag only via unified calc for non-PL
-        key_abs, drag_att, drag_def = _compute_team_drags(entries, sq_list)
+        key_abs, doubt_abs, drag_att, drag_def = _compute_team_drags(entries, sq_list)
         if league == "pl" and base and not any(
             s in ("SportsGambler", "Transfermarkt")
             for e in entries for s in e.get("sources", [])
         ):
             key_abs = int(base.get("key_absences", key_abs))
+            doubt_abs = int(base.get("doubtful_absences", doubt_abs))
             drag_att = float(base.get("drag_att", drag_att))
             drag_def = float(base.get("drag_def", drag_def))
 
@@ -633,6 +663,7 @@ def merge_multi_source_news(
             "out": out_list,
             "doubtful": doubt_list,
             "key_absences": key_abs,
+            "doubtful_absences": doubt_abs,
             "drag_att": drag_att,
             "drag_def": drag_def,
         }
@@ -671,10 +702,12 @@ def run_league(league: str) -> Path:
     out = settings.data_dir / f"team_news_{league}.json"
     _write_json(out, payload)
     n_key = sum(t["key_absences"] for t in payload["teams"].values())
+    n_doubt_abs = sum(t["doubtful_absences"] for t in payload["teams"].values())
     n_out = sum(len(t["out"]) for t in payload["teams"].values())
     n_doubt = sum(len(t["doubtful"]) for t in payload["teams"].values())
     log.info("team_news_done", league=league, source=payload["source"],
-             teams=len(payload["teams"]), out=n_out, doubtful=n_doubt, key_absences=n_key)
+             teams=len(payload["teams"]), out=n_out, doubtful=n_doubt,
+             key_absences=n_key, doubtful_absences=n_doubt_abs)
     return out
 
 
