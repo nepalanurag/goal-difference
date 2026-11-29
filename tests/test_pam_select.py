@@ -17,41 +17,88 @@ from etl.pam_select import (
 )
 
 
-def _real_feature_cols() -> list[str]:
-    df = pd.read_csv("data/features_pl.csv", nrows=0)
-    from etl.features import feature_columns
-    return feature_columns(df)
+def _expected_new_feature_cols() -> list[str]:
+    """Exact 117 odds-free features emitted by etl.features."""
+    sided = [
+        # form (9 * 2 = 18)
+        "w5", "d5", "l5", "ppg_l5", "gf5", "ga5", "gf_pg_l5", "ga_pg_l5", "momentum",
+        # season_ewma (9 * 2 = 18)
+        "ppg_eb", "gf_eb", "ga_eb", "cs_rate_eb", "fts_rate_eb",
+        "gf_ewma", "ga_ewma", "xg_proxy_eb", "xg_proxy_ewma",
+        # opp_adjusted (4 * 2 = 8)
+        "opp_att_goals", "opp_def_goals", "opp_att_sot", "opp_def_sot",
+        # shots_corners_gap (14 * 2 = 28)
+        "shots_eb", "shots_conc_eb", "sot_eb", "shot_diff_eb",
+        "corners_eb", "corners_conc_eb", "corner_diff_eb",
+        "shots_ewma", "sot_ewma", "corners_ewma",
+        "shot_diff_ewma", "corner_diff_ewma",
+        "gap_att_corners", "gap_def_corners",
+        # elo_pi sided (2)
+        "elo",
+        # venue (6 * 2 = 12)
+        "home_ppg_eb", "away_ppg_eb", "home_gf_eb", "home_ga_eb", "away_gf_eb", "away_ga_eb",
+        # discipline (2 * 2 = 4)
+        "fouls_eb", "cards_eb",
+        # rest_travel sided (2 * 2 = 4)
+        "rest_days", "travel_km",
+        # european (5 * 2 = 10)
+        "euro_days_since", "euro_midweek", "euro_recency", "euro_ppg", "euro_gd",
+        # squad (2 * 2 = 4)
+        "squad_top3_ga_l5", "squad_avail",
+    ]
+    exact = [
+        "elo_diff", "pi_home", "pi_away", "pi_diff",
+        "h2h_edge", "h2h_recent_edge", "h2h_venue_edge", "h2h_meetings",
+        "rest_diff",
+    ]
+    return [f"{p}{c}" for c in sided for p in ("h_", "a_")] + exact
 
 
 def test_assign_group_covers_every_real_feature():
-    cols = _real_feature_cols()
-    assert len(cols) == 86
+    cols = _expected_new_feature_cols()
+    assert len(cols) == 117
     groups = feature_groups(cols)
-    assert set(groups) <= set(GROUP_ORDER)
+    assert set(groups) == set(GROUP_ORDER)
     flat = [c for cs in groups.values() for c in cs]
     assert sorted(flat) == sorted(cols)  # no column dropped or doubled
+
+    # When post-merge data/features_pl.csv exists on disk, verify 100% coverage.
+    from pathlib import Path
+    feats_path = Path("data/features_pl.csv")
+    if feats_path.exists():
+        from etl.features import feature_columns
+        disk_cols = feature_columns(pd.read_csv(feats_path, nrows=0))
+        if "h_ppg_eb" in disk_cols:
+            disk_groups = feature_groups(disk_cols)
+            assert sorted(c for cs in disk_groups.values() for c in cs) == sorted(disk_cols)
 
 
 def test_assign_group_spot_checks():
     assert assign_group("h_w5") == "form"
     assert assign_group("a_momentum") == "form"
-    assert assign_group("h_home_ppg") == "venue"
-    assert assign_group("a_away_ga_pg") == "venue"
-    assert assign_group("h_gf_pg_l5") == "attack_defense"
-    assert assign_group("h_cs_rate") == "attack_defense"
-    assert assign_group("a_shot_diff_pg") == "shots"
-    assert assign_group("h_cards_pg") == "discipline"
+    assert assign_group("h_gf_pg_l5") == "form"
+    assert assign_group("a_ppg_eb") == "season_ewma"
+    assert assign_group("h_xg_proxy_ewma") == "season_ewma"
+    assert assign_group("h_opp_att_goals") == "opp_adjusted"
+    assert assign_group("a_opp_def_sot") == "opp_adjusted"
+    assert assign_group("h_home_ppg_eb") == "venue"
+    assert assign_group("a_away_ga_eb") == "venue"
+    assert assign_group("a_shot_diff_eb") == "shots_corners_gap"
+    assert assign_group("h_corners_ewma") == "shots_corners_gap"
+    assert assign_group("h_gap_att_corners") == "shots_corners_gap"
+    assert assign_group("h_cards_eb") == "discipline"
     assert assign_group("h2h_edge") == "h2h"
     assert assign_group("a_travel_km") == "rest_travel"
+    assert assign_group("rest_diff") == "rest_travel"
     assert assign_group("h_euro_midweek") == "european"
-    assert assign_group("a_key_absences") == "absences"
-    assert assign_group("h_injury_drag_att") == "absences"
-    assert assign_group("injury_drag_diff") == "absences"
-    assert assign_group("h_elo") == "elo"
-    assert assign_group("elo_diff") == "elo"
-    assert assign_group("effective_elo_diff") == "elo"
-    assert assign_group("odds_p_home") == "odds"
-    assert assign_group("odds_available") == "odds"
+    assert assign_group("a_euro_recency") == "european"
+    assert assign_group("h_squad_top3_ga_l5") == "squad"
+    assert assign_group("a_squad_avail") == "squad"
+    assert assign_group("h_elo") == "elo_pi"
+    assert assign_group("elo_diff") == "elo_pi"
+    assert assign_group("pi_home") == "elo_pi"
+    assert assign_group("pi_away") == "elo_pi"
+    assert assign_group("pi_diff") == "elo_pi"
 
 
 def test_decoy_is_row_permutation():
@@ -73,9 +120,9 @@ def test_group_beats_decoys_strict():
 
 
 def test_select_groups_pi_threshold():
-    freqs = {"elo": 0.9, "odds": 0.6, "form": 0.59, "venue": 0.0}
+    freqs = {"elo_pi": 0.9, "season_ewma": 0.6, "form": 0.59, "venue": 0.0}
     sel = select_groups(freqs, pi=0.6)
-    assert "elo" in sel and "odds" in sel
+    assert "elo_pi" in sel and "season_ewma" in sel
     assert "form" not in sel and "venue" not in sel
 
 
@@ -87,11 +134,11 @@ def test_jaccard():
 
 
 def _synthetic_pam_df(seed: int = 3) -> tuple[pd.DataFrame, list[str]]:
-    """One informative group (elo) plus noise; 3-class outcome."""
+    """One informative group (elo_pi) plus noise; 3-class outcome."""
     rng = np.random.default_rng(seed)
     n = 400
     cols = ["h_elo", "a_elo", "elo_diff",
-            "h_w5", "a_w5", "h_shots_pg", "a_shots_pg"]
+            "h_w5", "a_w5", "h_shots_eb", "a_shots_eb"]
     X = rng.normal(size=(n, len(cols)))
     edge = (X[:, 0] - X[:, 1]) * 2.0
     logits = np.stack([-edge, np.zeros(n), edge], axis=1)
@@ -105,18 +152,18 @@ def _synthetic_pam_df(seed: int = 3) -> tuple[pd.DataFrame, list[str]]:
 def test_selection_frequencies_finds_signal_group():
     df, cols = _synthetic_pam_df()
     groups = feature_groups(cols)
-    assert set(groups) == {"elo", "form", "shots"}
+    assert set(groups) == {"elo_pi", "form", "shots_corners_gap"}
     freqs = selection_frequencies(df, cols, groups, K=2, B=6, seed=11)
-    assert freqs["elo"] >= 0.6  # real signal beats noise decoys
+    assert freqs["elo_pi"] >= 0.6  # real signal beats noise decoys
     sel = select_groups(freqs, pi=0.6)
-    assert "elo" in sel
+    assert "elo_pi" in sel
 
 
 def test_run_pam_output_shape():
     df, cols = _synthetic_pam_df()
     res = run_pam(df, cols, K=2, B=4, pi=0.6, seed=11, stability=False)
     assert res["jaccard_stability"] is None
-    assert set(res["selection_frequency"]) == {"elo", "form", "shots"}
+    assert set(res["selection_frequency"]) == {"elo_pi", "form", "shots_corners_gap"}
     assert all(0.0 <= f <= 1.0 for f in res["selection_frequency"].values())
     assert set(res["selected_features"]) <= set(cols)
     for g in res["selected_groups"]:
@@ -129,3 +176,18 @@ def test_run_pam_stability_halves():
     assert res["jaccard_stability"] is not None
     assert 0.0 <= res["jaccard_stability"] <= 1.0
     assert set(res["stability_halves"]) == {"first", "second"}
+
+
+def test_run_pam_stability_halves_rescaled_weights():
+    """Severe recency decay must not starve the chronological first half."""
+    df, cols = _synthetic_pam_df(seed=9)
+    n = len(df)
+    # First half gets total weight ~0.04 (< min_child_weight=20 if unnormalized).
+    df["sample_weight"] = np.concatenate([
+        np.full(n // 2, 1e-4),
+        np.linspace(0.05, 1.0, n - n // 2),
+    ])
+    res = run_pam(df, cols, K=2, B=5, pi=0.6, seed=11, stability=True)
+    assert "elo_pi" in res["stability_halves"]["first"]
+    assert "elo_pi" in res["stability_halves"]["second"]
+    assert res["jaccard_stability"] > 0.0

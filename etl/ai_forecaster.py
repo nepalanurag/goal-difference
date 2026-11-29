@@ -194,12 +194,13 @@ def _walkforward_table(leagues: list[str]) -> dict:
             continue
         params = json.loads(path.read_text())
         wf = params.get("walkforward", {})
+        ml_entry = wf.get("ml") or wf.get(params.get("chosen_ml", "")) or {}
         out[league] = {
             "chosen_ml": params.get("chosen_ml"),
             "model_version": params.get("model_version"),
             "fit_date": params.get("fit_date"),
             "poisson": (wf.get("poisson") or {}).get("logloss"),
-            "ml": (wf.get(params.get("chosen_ml", "")) or {}).get("logloss"),
+            "ml": ml_entry.get("logloss"),
             "ensemble": (wf.get("ensemble") or {}).get("logloss"),
             "baseline": (wf.get("baseline") or {}).get("logloss"),
         }

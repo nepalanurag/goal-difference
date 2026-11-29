@@ -8,12 +8,14 @@ Two models per league:
                tau correction on the 0-0, 1-0, 0-1, 1-1 cells. The old
                PoissonRegressor GLM stays as a fallback if DC fails to
                converge.
-  ML           XGBoost vs LightGBM on the lagged features (now incl. Elo
-               ratings and de-vigged market odds); the better walk-forward
-               log-loss wins per league and is reported as "ML".
-  Ensemble     GBM-dominant blend (0.6 ML / 0.4 DC) of the 1X2 marginals,
-               with the DC scoreline grid reshaped to those marginals so the
-               Poisson score structure survives the blend.
+  ML           XGBoost vs LightGBM vs regularized multinomial ridge on the
+               odds-free lagged features; the better walk-forward log-loss on
+               the active (full or PAM) feature set wins per league and is
+               reported as "ML".
+  Ensemble     Causal OOF logarithmic opinion pool + temperature/bias calibrator
+               softmax(w_dc * log(p_dc) + w_ml * log(p_ml) + b), with the DC
+               scoreline grid reshaped to those marginals so the Poisson score
+               structure survives the blend.
 
 Every refresh refits on the full history with exponential recency weights,
 so the model tracks form instead of going stale.
@@ -40,11 +42,13 @@ import joblib
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
-from scipy.special import gammaln
+from scipy.special import gammaln, logsumexp, softmax
 from scipy.stats import poisson
-from sklearn.linear_model import PoissonRegressor
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression, PoissonRegressor
 from sklearn.metrics import accuracy_score, log_loss
 from sklearn.model_selection import TimeSeriesSplit
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from . import storage
@@ -57,9 +61,13 @@ log = get_logger(__name__)
 LABELS = [0, 1, 2]  # away, draw, home
 EPS = 1e-6
 
-# GBM-dominant ensemble weights.
+# Legacy linear-pool weights (kept for 2-arg blend_ensemble backward compat).
 ENSEMBLE_W_ML = 0.6
 ENSEMBLE_W_DC = 0.4
+
+DC_L2 = 0.08
+LOG_POOL_REG_W = 0.3
+LOG_POOL_REG_B = 2.5
 
 
 def brier_score_3(y: np.ndarray, p: np.ndarray) -> float:
@@ -114,17 +122,31 @@ DC_GRID_SIZE = 10
 DC_XI_CANDIDATES = (0.0005, 0.001, 0.0018, 0.003, 0.005)
 
 
+def _normalize_probs(p: np.ndarray) -> np.ndarray:
+    """Clip and row-normalize probability matrix (or 1D vector)."""
+    arr = np.asarray(p, dtype=float)
+    was_1d = arr.ndim == 1
+    if was_1d:
+        arr = arr.reshape(1, -1)
+    arr = np.clip(arr, EPS, 1.0 - EPS)
+    arr = arr / arr.sum(axis=1, keepdims=True)
+    return arr[0] if was_1d else arr
+
+
 def fit_dixon_coles(homes: list[str], aways: list[str],
                     hg: np.ndarray, ag: np.ndarray,
-                    dates: pd.Series, xi: float) -> dict | None:
-    """Weighted MLE of per-league DC params with fixed time-decay xi.
+                    dates: pd.Series, xi: float,
+                    l2: float = DC_L2) -> dict | None:
+    """Weighted MLE of per-league DC params with time-decay xi and L2 shrinkage.
 
-    xi is fixed, not optimized: fitting it inside the weighted MLE is
-    degenerate (shrinking the weights mechanically shrinks the objective).
-    Instead xi is chosen per league by walk-forward log-loss
-    (select_dc_xi). Returns the params dict, or None when the optimizer
-    fails (caller falls back to the GLM)."""
+    Time-decay weights are normalized to mean 1.0 before optimizing mean NLL
+    plus a light Gaussian L2 penalty on team attack/defense parameters, and a
+    promoted-team empirical prior (lower quartile) is stored for unseen clubs.
+    Returns the params dict, or None when the optimizer fails.
+    """
     teams = sorted(set(homes) | set(aways))
+    if not teams or len(hg) == 0:
+        return None
     tix = {t: i for i, t in enumerate(teams)}
     hi = np.array([tix[t] for t in homes])
     ai = np.array([tix[t] for t in aways])
@@ -134,6 +156,9 @@ def fit_dixon_coles(homes: list[str], aways: list[str],
     days_ago = (dts.max() - dts).dt.total_seconds().to_numpy() / 86400.0
     n = len(teams)
     w = np.exp(-xi * days_ago)
+    w_mean = float(w.mean())
+    if w_mean > 0:
+        w = w / w_mean
 
     m00 = (hg == 0) & (ag == 0)
     m10 = (hg == 1) & (ag == 0)
@@ -142,21 +167,25 @@ def fit_dixon_coles(homes: list[str], aways: list[str],
     pois_h = gammaln(hg + 1)
     pois_a = gammaln(ag + 1)
 
-    def nll(theta: np.ndarray) -> float:
+    def _weighted_ll(theta: np.ndarray) -> np.ndarray:
         ha, rho = theta[0], theta[1]
         att, dfn = theta[2:2 + n], theta[2 + n:2 + 2 * n]
         lh = np.exp(ha + att[hi] - dfn[ai])
         la = np.exp(att[ai] - dfn[hi])
         tau = np.ones_like(hg)
         tau[m00] = 1.0 - lh[m00] * la[m00] * rho
-        tau[m10] = 1.0 + lh[m10] * rho
-        tau[m01] = 1.0 + la[m01] * rho
+        tau[m10] = 1.0 + la[m10] * rho
+        tau[m01] = 1.0 + lh[m01] * rho
         tau[m11] = 1.0 - rho
         tau = np.clip(tau, 1e-9, None)
-        ll = (hg * np.log(np.clip(lh, EPS, None)) - lh - pois_h
-              + ag * np.log(np.clip(la, EPS, None)) - la - pois_a
-              + np.log(tau))
-        return float(-np.sum(w * ll))
+        return (hg * np.log(np.clip(lh, EPS, None)) - lh - pois_h
+                + ag * np.log(np.clip(la, EPS, None)) - la - pois_a
+                + np.log(tau))
+
+    def nll(theta: np.ndarray) -> float:
+        att, dfn = theta[2:2 + n], theta[2 + n:2 + 2 * n]
+        pen = 0.5 * l2 * float(np.mean(att ** 2) + np.mean(dfn ** 2))
+        return float(-np.mean(w * _weighted_ll(theta))) + pen
 
     x0 = np.zeros(2 + 2 * n)
     x0[0], x0[1] = 0.2, -0.05
@@ -172,14 +201,21 @@ def fit_dixon_coles(homes: list[str], aways: list[str],
     # home_adv so every lambda is unchanged.
     raw_att, raw_dfn = res.x[2:2 + n], res.x[2 + n:2 + 2 * n]
     ma, md = float(raw_att.mean()), float(raw_dfn.mean())
+    att_dict = {t: float(v) for t, v in zip(teams, raw_att - ma)}
+    dfn_dict = {t: float(v) for t, v in zip(teams, raw_dfn - md)}
+    prior_att = float(np.quantile(list(att_dict.values()), 0.25))
+    prior_dfn = float(np.quantile(list(dfn_dict.values()), 0.25))
     return {
         "teams": teams,
-        "attack": {t: float(v) for t, v in zip(teams, raw_att - ma)},
-        "defense": {t: float(v) for t, v in zip(teams, raw_dfn - md)},
+        "attack": att_dict,
+        "defense": dfn_dict,
         "home_adv": float(res.x[0] + ma - md),
         "rho": float(res.x[1]),
         "xi": float(xi),
-        "neg_loglik": float(res.fun),
+        "l2": float(l2),
+        "prior_attack": prior_att,
+        "prior_defense": prior_dfn,
+        "neg_loglik": float(-np.sum(w * _weighted_ll(res.x))),
         "n_matches": int(len(hg)),
     }
 
@@ -187,21 +223,18 @@ def fit_dixon_coles(homes: list[str], aways: list[str],
 def select_dc_xi(df: pd.DataFrame,
                  candidates: tuple[float, ...] = DC_XI_CANDIDATES,
                  n_splits: int = 3) -> float:
-    """Pick the per-league time-decay xi by walk-forward DC log-loss.
-
-    This is hyperparameter selection, so the chosen xi has seen the
-    walk-forward test folds; the reported walk-forward metrics stay honest
-    because every model is still scored out-of-sample per fold."""
+    """Pick time-decay xi on `df` via inner TimeSeriesSplit DC log-loss."""
+    if len(df) < 60:
+        return 0.0018
+    eff_splits = min(n_splits, max(2, len(df) // 40))
     y = df["result"].to_numpy()
-    tscv = TimeSeriesSplit(n_splits=n_splits)
+    tscv = TimeSeriesSplit(n_splits=eff_splits)
     scores: dict[float, list[float]] = {xi: [] for xi in candidates}
     for tr, te in tscv.split(df):
         for xi in candidates:
             m = DixonColesModel()
             if m.fit(df.iloc[tr], xi=xi):
-                p = m.predict_proba(df.iloc[te])
-                p = np.clip(p, EPS, 1.0 - EPS)
-                p = p / p.sum(axis=1, keepdims=True)
+                p = _normalize_probs(m.predict_proba(df.iloc[te]))
                 scores[xi].append(log_loss(y[te], p, labels=LABELS))
     mean = {xi: float(np.mean(v)) for xi, v in scores.items() if v}
     if not mean:
@@ -216,16 +249,18 @@ def select_dc_xi(df: pd.DataFrame,
 def dc_scoreline_grid(lh: float, la: float, rho: float,
                       size: int = DC_GRID_SIZE) -> np.ndarray:
     """10x10 scoreline grid with the Dixon-Coles tau correction on the four
-    low-score cells."""
+    low-score cells, normalized to sum to 1.0."""
     lh, la = max(float(lh), EPS), max(float(la), EPS)
     grid = np.outer(poisson.pmf(np.arange(size), lh),
                     poisson.pmf(np.arange(size), la))
     tau = np.ones_like(grid)
     tau[0, 0] = 1.0 - lh * la * rho
-    tau[1, 0] = 1.0 + lh * rho
-    tau[0, 1] = 1.0 + la * rho
+    tau[1, 0] = 1.0 + la * rho
+    tau[0, 1] = 1.0 + lh * rho
     tau[1, 1] = 1.0 - rho
-    return grid * np.clip(tau, 1e-9, None)
+    out = grid * np.clip(tau, 1e-9, None)
+    s = float(out.sum())
+    return out / s if s > 0 else out
 
 
 def grid_to_1x2(grid: np.ndarray) -> np.ndarray:
@@ -260,9 +295,72 @@ def reshape_grid_to_marginals(grid: np.ndarray,
     return out / s if s > 0 else out
 
 
-def blend_ensemble(p_dc: np.ndarray, p_ml: np.ndarray) -> np.ndarray:
-    """GBM-dominant 1X2 blend. Equals the marginals of the DC grid reshaped
-    to the ensemble target."""
+def fit_log_pool(p_dc: np.ndarray, p_ml: np.ndarray, y: np.ndarray,
+                 sample_weight: np.ndarray | None = None,
+                 reg_w: float = LOG_POOL_REG_W,
+                 reg_b: float = LOG_POOL_REG_B) -> dict:
+    """Fit regularized logarithmic opinion pool + temperature/bias calibrator:
+    softmax(w_dc * log(p_dc) + w_ml * log(p_ml) + b)."""
+    default = {"method": "log_pool", "w_dc": 0.5, "w_ml": 0.5, "b": [0.0, 0.0, 0.0]}
+    y_arr = np.asarray(y, dtype=int)
+    if len(y_arr) < 10:
+        return default
+    ldc = np.log(_normalize_probs(p_dc))
+    lml = np.log(_normalize_probs(p_ml))
+    if sample_weight is None:
+        w = np.ones(len(y_arr), dtype=float)
+    else:
+        w = np.asarray(sample_weight, dtype=float)
+        wm = float(w.mean())
+        w = w / wm if wm > 0 else np.ones(len(y_arr), dtype=float)
+
+    idx = np.arange(len(y_arr))
+
+    def obj(theta: np.ndarray) -> float:
+        wd, wm = theta[0], theta[1]
+        b = theta[2:5]
+        z = wd * ldc + wm * lml + b[None, :]
+        nll = -float(np.mean(w * (z[idx, y_arr] - logsumexp(z, axis=1))))
+        pen = (0.5 * reg_w * float((wd - 0.5) ** 2 + (wm - 0.5) ** 2)
+               + 0.5 * reg_b * float(np.sum(b ** 2)))
+        return nll + pen
+
+    x0 = np.array([0.5, 0.5, 0.0, 0.0, 0.0])
+    bounds = [(0.0, 2.0), (0.0, 2.0), (-1.0, 1.0), (-1.0, 1.0), (-1.0, 1.0)]
+    try:
+        res = minimize(obj, x0, method="L-BFGS-B", bounds=bounds)
+    except Exception:
+        return default
+    if not res.success or not np.all(np.isfinite(res.x)):
+        return default
+    return {
+        "method": "log_pool",
+        "w_dc": float(res.x[0]),
+        "w_ml": float(res.x[1]),
+        "b": [float(v) for v in res.x[2:5]],
+    }
+
+
+def apply_log_pool(p_dc: np.ndarray, p_ml: np.ndarray,
+                   calibrator: dict) -> np.ndarray:
+    """Apply fitted log-pool calibrator to base DC and ML probabilities."""
+    was_1d = np.asarray(p_dc).ndim == 1
+    dc_p = _normalize_probs(np.atleast_2d(p_dc))
+    ml_p = _normalize_probs(np.atleast_2d(p_ml))
+    b = np.asarray(calibrator.get("b", [0.0, 0.0, 0.0]), dtype=float)
+    z = (float(calibrator["w_dc"]) * np.log(dc_p)
+         + float(calibrator["w_ml"]) * np.log(ml_p)
+         + b[None, :])
+    out = _normalize_probs(softmax(z, axis=1))
+    return out[0] if was_1d else out
+
+
+def blend_ensemble(p_dc: np.ndarray, p_ml: np.ndarray,
+                   calibrator: dict | None = None) -> np.ndarray:
+    """Blend DC and ML 1X2 probabilities via log-pool calibrator if given,
+    else legacy linear pool (kept backward compatible for raw-array callers)."""
+    if calibrator is not None and "w_dc" in calibrator and "w_ml" in calibrator:
+        return apply_log_pool(p_dc, p_ml, calibrator)
     return ENSEMBLE_W_ML * p_ml + ENSEMBLE_W_DC * p_dc
 
 
@@ -272,13 +370,14 @@ class DixonColesModel:
     def __init__(self) -> None:
         self.params: dict | None = None
 
-    def fit(self, df: pd.DataFrame, xi: float = 0.0018) -> bool:
+    def fit(self, df: pd.DataFrame, xi: float = 0.0018,
+            l2: float = DC_L2) -> bool:
         """Fit on a slice with home/away/home_goals/away_goals/date cols.
         Returns True when the optimizer converged."""
         self.params = fit_dixon_coles(
             df["home"].tolist(), df["away"].tolist(),
             df["home_goals"].to_numpy(), df["away_goals"].to_numpy(),
-            df["date"], xi)
+            df["date"], xi, l2=l2)
         return self.params is not None
 
     def lambdas(self, df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
@@ -286,13 +385,15 @@ class DixonColesModel:
         assert p is not None, "DixonColesModel not fitted"
         att = p["attack"]
         dfn = p["defense"]
+        prior_att = float(p.get("prior_attack", 0.0))
+        prior_dfn = float(p.get("prior_defense", 0.0))
         homes = df["home"].tolist()
         aways = df["away"].tolist()
         lh = np.exp(p["home_adv"]
-                    + np.array([att.get(t, 0.0) for t in homes])
-                    - np.array([dfn.get(t, 0.0) for t in aways]))
-        la = np.exp(np.array([att.get(t, 0.0) for t in aways])
-                    - np.array([dfn.get(t, 0.0) for t in homes]))
+                    + np.array([att.get(t, prior_att) for t in homes])
+                    - np.array([dfn.get(t, prior_dfn) for t in aways]))
+        la = np.exp(np.array([att.get(t, prior_att) for t in aways])
+                    - np.array([dfn.get(t, prior_dfn) for t in homes]))
         return np.clip(lh, EPS, None), np.clip(la, EPS, None)
 
     def grids(self, df: pd.DataFrame) -> list[np.ndarray]:
@@ -366,6 +467,15 @@ class PoissonModel:
         return self.expected_goals(df[feature_cols])
 
 
+class WeightedPipeline(Pipeline):
+    """sklearn Pipeline forwarding sample_weight to the final estimator."""
+
+    def fit(self, X, y=None, sample_weight=None, **params):
+        if sample_weight is not None:
+            params[f"{self.steps[-1][0]}__sample_weight"] = sample_weight
+        return super().fit(X, y, **params)
+
+
 def make_ml(kind: str):
     """Named ML configs. Small-data regime: strong regularization wins
     (chosen per league by walk-forward log-loss)."""
@@ -391,13 +501,23 @@ def make_ml(kind: str):
         return LGBMClassifier(n_estimators=100, num_leaves=15,
                               learning_rate=0.05, min_child_samples=50,
                               random_state=42, n_jobs=4, verbose=-1)
-    from lightgbm import LGBMClassifier
-    return LGBMClassifier(n_estimators=200, num_leaves=31,
-                          learning_rate=0.03, min_child_samples=30,
-                          random_state=42, n_jobs=4, verbose=-1)
+    if kind == "lgbm_b":
+        from lightgbm import LGBMClassifier
+        return LGBMClassifier(n_estimators=200, num_leaves=31,
+                              learning_rate=0.03, min_child_samples=30,
+                              random_state=42, n_jobs=4, verbose=-1)
+    if kind == "multinomial_ridge":
+        return WeightedPipeline([
+            ("imputer", SimpleImputer(strategy="median")),
+            ("scaler", StandardScaler()),
+            ("clf", LogisticRegression(C=0.015, max_iter=1000)),
+        ])
+    raise ValueError(f"unknown ML config: {kind!r}")
 
 
-ML_CONFIGS = ("xgb_tiny", "xgb_reg", "xgb_base", "lgbm_a", "lgbm_b")
+ML_CONFIGS = (
+    "xgb_tiny", "xgb_reg", "xgb_base", "lgbm_a", "lgbm_b", "multinomial_ridge",
+)
 
 
 def check_feature_version(league: str) -> None:
@@ -415,8 +535,7 @@ METRICS = ("logloss", "brier", "rps", "accuracy")
 
 
 def _score(probs: np.ndarray, yte: np.ndarray) -> dict[str, float]:
-    p = np.clip(probs, EPS, 1.0 - EPS)
-    p = p / p.sum(axis=1, keepdims=True)
+    p = _normalize_probs(probs)
     return {
         "logloss": float(log_loss(yte, p, labels=LABELS)),
         "brier": brier_score_3(yte, p),
@@ -425,136 +544,218 @@ def _score(probs: np.ndarray, yte: np.ndarray) -> dict[str, float]:
     }
 
 
+def _predict_proba_3class(clf, X: pd.DataFrame) -> np.ndarray:
+    """Predict normalized (n, 3) probabilities even if a tiny slice omits a class."""
+    raw = np.asarray(clf.predict_proba(X), dtype=float)
+    classes = getattr(clf, "classes_", None)
+    if classes is not None and (len(classes) != 3 or list(classes) != LABELS):
+        full = np.full((len(X), 3), EPS, dtype=float)
+        for j, cls in enumerate(classes):
+            if int(cls) in (0, 1, 2):
+                full[:, int(cls)] = raw[:, j]
+        raw = full
+    return _normalize_probs(raw)
+
+
+def _fit_predict_dc_or_glm(league: str, df_tr: pd.DataFrame, df_te: pd.DataFrame,
+                           X_tr: pd.DataFrame, X_te: pd.DataFrame,
+                           yh_tr: np.ndarray, ya_tr: np.ndarray,
+                           w_tr: np.ndarray, xi: float) -> np.ndarray:
+    dc = DixonColesModel()
+    if dc.fit(df_tr, xi=xi):
+        return _normalize_probs(dc.predict_proba(df_te))
+    log.warning("dc_fit_failed_fallback_glm", league=league)
+    pm = PoissonModel().fit(X_tr, yh_tr, ya_tr, sample_weight=w_tr)
+    return _normalize_probs(pm.predict_proba(X_te))
+
+
+def _eval_ml_fold(Xtr: pd.DataFrame, Xte: pd.DataFrame,
+                  ytr: np.ndarray, yte: np.ndarray, wtr: np.ndarray,
+                  agg: dict[str, dict[str, list[float]]],
+                  preds_store: dict[str, list[np.ndarray]]) -> None:
+    for kind in ML_CONFIGS:
+        clf = make_ml(kind).fit(Xtr, ytr, sample_weight=wtr)
+        p = _predict_proba_3class(clf, Xte)
+        preds_store[kind].append(p)
+        for m, v in _score(p, yte).items():
+            agg[kind][m].append(v)
+
+
+def _summarize_agg(agg: dict[str, dict[str, list[float]]]) -> dict[str, dict[str, float | None]]:
+    return {
+        k: ({m: float(np.mean(v)) for m, v in d.items() if v}
+            or {m: None for m in METRICS})
+        for k, d in agg.items()
+    }
+
+
+def _odds_benchmark_slice(te_df: pd.DataFrame) -> tuple[np.ndarray | None, np.ndarray | None]:
+    """Read bench_odds_* (or legacy odds_*) purely for external benchmark scoring."""
+    for avail_col, p_cols in (
+        ("bench_odds_available", ["bench_odds_p_away", "bench_odds_p_draw", "bench_odds_p_home"]),
+        ("odds_available", ["odds_p_away", "odds_p_draw", "odds_p_home"]),
+    ):
+        if avail_col in te_df.columns and all(c in te_df.columns for c in p_cols):
+            mask = te_df[avail_col].to_numpy() == 1
+            if mask.any():
+                return te_df.loc[mask, p_cols].to_numpy(dtype=float), mask
+            return None, None
+    return None, None
+
+
+def _fit_inner_log_pool(league: str, df_tr: pd.DataFrame,
+                        active_cols: list[str], ml_best: str,
+                        fold_xi: float) -> dict:
+    """Fit log-pool calibrator strictly on expanding inner OOF folds of df_tr."""
+    if len(df_tr) < 90:
+        return fit_log_pool(np.empty((0, 3)), np.empty((0, 3)), np.empty(0, dtype=int))
+    n_inner = min(3, max(2, len(df_tr) // 60))
+    inner_cv = TimeSeriesSplit(n_splits=n_inner)
+    X_tr = df_tr[active_cols]
+    y_tr = df_tr["result"].to_numpy()
+    yh_tr = df_tr["home_goals"].to_numpy()
+    ya_tr = df_tr["away_goals"].to_numpy()
+    p_dc_in, p_ml_in, y_in = [], [], []
+    for itr, ite in inner_cv.split(X_tr):
+        if len(np.unique(y_tr[itr])) < 2:
+            continue
+        iw = recency_weights(df_tr["date"].iloc[itr])
+        p_dc_in.append(_fit_predict_dc_or_glm(
+            league, df_tr.iloc[itr], df_tr.iloc[ite],
+            X_tr.iloc[itr], X_tr.iloc[ite], yh_tr[itr], ya_tr[itr], iw, fold_xi))
+        clf = make_ml(ml_best).fit(X_tr.iloc[itr], y_tr[itr], sample_weight=iw)
+        p_ml_in.append(_predict_proba_3class(clf, X_tr.iloc[ite]))
+        y_in.append(y_tr[ite])
+    if not y_in:
+        return fit_log_pool(np.empty((0, 3)), np.empty((0, 3)), np.empty(0, dtype=int))
+    return fit_log_pool(np.vstack(p_dc_in), np.vstack(p_ml_in), np.concatenate(y_in))
+
+
 def walkforward(league: str, df: pd.DataFrame,
-                feature_cols: list[str], xi: float = 0.0018,
+                feature_cols: list[str], xi: float | None = None,
                 pam_cols: list[str] | None = None
                 ) -> tuple[dict, dict]:
     """Expanding-window walk-forward. Returns (summary, calibration-data).
 
-    The "poisson" entry is the per-league Dixon-Coles fit (fixed xi, chosen
-    per league by select_dc_xi); when the DC optimizer fails on a fold it
-    falls back to the PoissonRegressor GLM and logs a warning. "odds" is
-    the de-vigged market benchmark, scored only on test rows that actually
-    have closing odds. When pam_cols is given, xgb_tiny is also scored on
-    the PAM-selected features each fold, and summary["pam_compare"] reports
-    the honest PAM-vs-full log-loss comparison."""
+    Inside each fold, DC time-decay xi (when xi is None) and the log-pool
+    ensemble calibrator are fit strictly on that fold's training history so
+    there is zero lookahead into test folds. All ML_CONFIGS are evaluated on
+    the full feature set and (when pam_cols is a strict subset) on PAM
+    features; summary[k] and summary["ml"] report the active feature set."""
     X = df[feature_cols]
     y = df["result"].to_numpy()
     yh, ya = df["home_goals"].to_numpy(), df["away_goals"].to_numpy()
     tscv = TimeSeriesSplit(n_splits=settings.walkforward_splits)
-    names = ["poisson", *ML_CONFIGS, "ensemble", "baseline", "odds"]
+    names = ["poisson", *ML_CONFIGS, "ml", "ensemble", "baseline", "odds"]
     agg: dict[str, dict[str, list[float]]] = {
         k: {m: [] for m in METRICS} for k in names}
-    pam_ll: list[float] = []
+    full_agg: dict[str, dict[str, list[float]]] = {
+        k: {m: [] for m in METRICS} for k in ML_CONFIGS}
+    pam_agg: dict[str, dict[str, list[float]]] = {
+        k: {m: [] for m in METRICS} for k in ML_CONFIGS}
     use_pam_compare = bool(pam_cols) and set(pam_cols) < set(feature_cols)
     odds_rows = 0
     folds: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+    fold_xis: list[float] = []
     p_dc_folds: list[np.ndarray] = []
-    p_ml_folds: dict[str, list[np.ndarray]] = {k: [] for k in ML_CONFIGS}
-    p_pam_folds: list[np.ndarray] = []
+    p_ml_full_folds: dict[str, list[np.ndarray]] = {k: [] for k in ML_CONFIGS}
+    p_ml_pam_folds: dict[str, list[np.ndarray]] = {k: [] for k in ML_CONFIGS}
+
     for tr, te in tscv.split(X):
         Xtr, Xte = X.iloc[tr], X.iloc[te]
         yte = y[te]
         w = recency_weights(df["date"].iloc[tr])
         folds.append((tr, te, w))
+        fold_xi = select_dc_xi(df.iloc[tr]) if xi is None else float(xi)
+        fold_xis.append(fold_xi)
 
-        dc = DixonColesModel()
-        if dc.fit(df.iloc[tr], xi=xi):
-            p_poisson = dc.predict_proba(df.iloc[te])
-        else:
-            log.warning("dc_fit_failed_fallback_glm", league=league)
-            pm = PoissonModel().fit(Xtr, yh[tr], ya[tr], sample_weight=w)
-            p_poisson = pm.predict_proba(Xte)
+        p_poisson = _fit_predict_dc_or_glm(
+            league, df.iloc[tr], df.iloc[te], Xtr, Xte,
+            yh[tr], ya[tr], w, fold_xi)
         p_dc_folds.append(p_poisson)
 
-        p_ml = {}
-        for kind in ML_CONFIGS:
-            clf = make_ml(kind)
-            clf.fit(Xtr, y[tr], sample_weight=w)
-            pred = np.clip(clf.predict_proba(Xte), EPS, 1 - EPS)
-            p_ml[kind] = pred / pred.sum(axis=1, keepdims=True)
-            p_ml_folds[kind].append(p_ml[kind])
-
+        _eval_ml_fold(Xtr, Xte, y[tr], yte, w, full_agg, p_ml_full_folds)
         if use_pam_compare:
-            clf_pam = make_ml("xgb_tiny")
-            clf_pam.fit(Xtr[pam_cols], y[tr], sample_weight=w)
-            p_pam = np.clip(clf_pam.predict_proba(Xte[pam_cols]), EPS, 1 - EPS)
-            p_pam = p_pam / p_pam.sum(axis=1, keepdims=True)
-            p_pam_folds.append(p_pam)
-            pam_ll.append(float(log_loss(yte, p_pam, labels=LABELS)))
+            _eval_ml_fold(Xtr[pam_cols], Xte[pam_cols], y[tr], yte, w,
+                          pam_agg, p_ml_pam_folds)
 
         rates = np.bincount(y[tr], minlength=3) / len(tr)
         p_base = np.tile(rates, (len(te), 1))
-
-        for name, probs in (("poisson", p_poisson),
-                            *[(k, p_ml[k]) for k in ML_CONFIGS],
-                            ("baseline", p_base)):
+        for name, probs in (("poisson", p_poisson), ("baseline", p_base)):
             for m, v in _score(probs, yte).items():
                 agg[name][m].append(v)
 
-        # De-vigged odds benchmark: only rows with real closing odds.
-        te_df = df.iloc[te]
-        mask = te_df["odds_available"].to_numpy() == 1
-        if mask.any():
-            p_odds = te_df.loc[mask, ["odds_p_away", "odds_p_draw",
-                                      "odds_p_home"]].to_numpy()
+        p_odds, mask = _odds_benchmark_slice(df.iloc[te])
+        if p_odds is not None and mask is not None:
             for m, v in _score(p_odds, yte[mask]).items():
                 agg["odds"][m].append(v)
             odds_rows += int(mask.sum())
 
-    summary = {k: ({m: float(np.mean(v)) for m, v in d.items() if v}
-                   or {m: None for m in METRICS})
-               for k, d in agg.items()}
-    summary["odds_rows"] = odds_rows
-    summary["always_home_accuracy"] = float(np.mean(y == 2))
-    ml_best = min(ML_CONFIGS, key=lambda k: summary[k]["logloss"])
-    summary["chosen_ml"] = ml_best
+    full_summary = _summarize_agg(full_agg)
+    full_best = min(ML_CONFIGS, key=lambda k: full_summary[k]["logloss"])
+    full_ll = float(full_summary[full_best]["logloss"])
 
     pam_wins = False
+    pam_summary: dict = {}
+    pam_best = full_best
     if use_pam_compare:
-        full_ll = float(np.mean([v for v in agg["xgb_tiny"]["logloss"]]))
-        pam_mean = float(np.mean(pam_ll))
-        pam_wins = pam_mean < full_ll
-        summary["pam_compare"] = {
-            "pam_logloss": pam_mean,
-            "full_logloss": full_ll,
-            "pam_wins": pam_wins,
-            "n_pam_features": len(pam_cols),
-            "n_full_features": len(feature_cols),
-        }
+        pam_summary = _summarize_agg(pam_agg)
+        pam_best = min(ML_CONFIGS, key=lambda k: pam_summary[k]["logloss"])
+        pam_ll = float(pam_summary[pam_best]["logloss"])
+        pam_wins = pam_ll < full_ll
         log.info("pam_compare", league=league,
-                 pam_logloss=round(pam_mean, 4), full_logloss=round(full_ll, 4),
+                 pam_logloss=round(pam_ll, 4), full_logloss=round(full_ll, 4),
+                 pam_best_ml=pam_best, full_best_ml=full_best,
                  pam_wins=pam_wins)
 
-    # Score the ensemble using the actual deployed ML config and feature set.
-    if pam_wins and ml_best == "xgb_tiny":
-        active_ml_folds = p_pam_folds
-    elif pam_wins:
-        active_ml_folds = []
-        for tr, te, w in folds:
-            clf_act = make_ml(ml_best)
-            clf_act.fit(X.iloc[tr][pam_cols], y[tr], sample_weight=w)
-            pred = np.clip(clf_act.predict_proba(X.iloc[te][pam_cols]), EPS, 1 - EPS)
-            active_ml_folds.append(pred / pred.sum(axis=1, keepdims=True))
-    else:
-        active_ml_folds = p_ml_folds[ml_best]
+    ml_best = pam_best if pam_wins else full_best
+    active_cols = pam_cols if pam_wins else feature_cols
+    active_summary = pam_summary if pam_wins else full_summary
+    active_ml_folds = p_ml_pam_folds[ml_best] if pam_wins else p_ml_full_folds[ml_best]
 
     cal_y: list[np.ndarray] = []
     cal_p: list[np.ndarray] = []
-    for (_, te, _), p_poisson, p_act in zip(folds, p_dc_folds, active_ml_folds):
+    for (tr, te, _), fold_xi, p_poisson, p_act in zip(
+            folds, fold_xis, p_dc_folds, active_ml_folds):
         yte = y[te]
-        p_ens = blend_ensemble(p_poisson, p_act)
-        p_ens = p_ens / p_ens.sum(axis=1, keepdims=True)
+        fold_cal = _fit_inner_log_pool(
+            league, df.iloc[tr], active_cols, ml_best, fold_xi)
+        p_ens = apply_log_pool(p_poisson, p_act, fold_cal)
         cal_y.append(yte)
         cal_p.append(p_ens)
         for m, v in _score(p_ens, yte).items():
             agg["ensemble"][m].append(v)
-    summary["ensemble"] = {m: float(np.mean(v)) for m, v in agg["ensemble"].items()}
+
+    summary = _summarize_agg(agg)
+    for k in ML_CONFIGS:
+        summary[k] = active_summary[k]
+    summary["ml"] = active_summary[ml_best]
+    summary["chosen_ml"] = ml_best
+    summary["active_feature_source"] = "pam" if pam_wins else "full"
+    summary["odds_rows"] = odds_rows
+    summary["always_home_accuracy"] = float(np.mean(y == 2))
+    if use_pam_compare:
+        summary["pam_compare"] = {
+            "pam_logloss": float(pam_summary[pam_best]["logloss"]),
+            "full_logloss": full_ll,
+            "pam_best_ml": pam_best,
+            "full_best_ml": full_best,
+            "pam_wins": pam_wins,
+            "n_pam_features": len(pam_cols),
+            "n_full_features": len(feature_cols),
+        }
+
+    y_oof = np.concatenate(cal_y)
+    deployed_log_pool = fit_log_pool(
+        np.vstack(p_dc_folds), np.vstack(active_ml_folds), y_oof)
     log.info("walkforward", league=league, **{k: round(v["logloss"], 4)
                for k, v in summary.items() if isinstance(v, dict)
                and v.get("logloss") is not None})
-    calib = {"y_true": np.concatenate(cal_y).tolist(),
-             "p_ensemble": np.concatenate(cal_p).tolist()}
+    calib = {
+        "y_true": y_oof.tolist(),
+        "p_ensemble": np.concatenate(cal_p).tolist(),
+        "log_pool": deployed_log_pool,
+    }
     return summary, calib
 
 
@@ -629,7 +830,8 @@ def fit_league(league: str, skip_walkforward: bool = False) -> dict:
         params={
             "seed": settings.simulation_seed,
             "skip_walkforward": skip_walkforward,
-            "ensemble_weights": {"ml": ENSEMBLE_W_ML, "dc": ENSEMBLE_W_DC},
+            "ensemble_method": "log_pool",
+            "dc_l2": DC_L2,
             "ml_configs": list(ML_CONFIGS),
             "walkforward_splits": settings.walkforward_splits,
             "recency_half_life_days": settings.recency_half_life_days,
@@ -667,23 +869,24 @@ def _fit_league_body(league: str, df: pd.DataFrame, feature_cols: list[str],
     if skip_walkforward:
         xi = float((existing_params.get("dc") or {}).get("xi", 0.0018))
         wf = existing_params.get("walkforward", {})
+        log_pool = existing_params.get("log_pool")
         calib = None
     else:
-        xi = select_dc_xi(df)
-        wf, calib = walkforward(league, df, feature_cols, xi=xi,
+        wf, calib = walkforward(league, df, feature_cols, xi=None,
                                 pam_cols=pam_cols)
+        xi = select_dc_xi(df)
+        log_pool = calib.get("log_pool") if calib else None
     chosen_ml = wf.get("chosen_ml", existing_params.get("chosen_ml", "xgb_tiny"))
 
     # Honest call: PAM features train the final model only if they beat the
-    # full set walk-forward (xgb_tiny log-loss). Otherwise the full set
-    # stays and the comparison is recorded in params.
+    # full set walk-forward across ML_CONFIGS. Otherwise the full set stays.
     pam_compare = wf.get("pam_compare") if wf else existing_params.get("feature_mask", {}).get("pam_compare")
     use_pam = bool(pam_compare and pam_compare.get("pam_wins"))
     if pam_cols and not use_pam:
         log.warning("pam_not_better_fallback_full", league=league,
                     **({k: round(v, 4) for k, v in pam_compare.items()
                         if isinstance(v, float)} if pam_compare else {}))
-    final_feature_cols = pam_cols if use_pam else feature_cols
+    final_feature_cols = pam_cols if (use_pam and pam_cols) else feature_cols
     X = df[final_feature_cols]
     y = df["result"].to_numpy()
 
@@ -712,8 +915,23 @@ def _fit_league_body(league: str, df: pd.DataFrame, feature_cols: list[str],
                      "reg_h": poisson_model.reg_h,
                      "reg_a": poisson_model.reg_a},
                     models_dir / f"{league}_poisson.joblib")
-    joblib.dump(ml_model, models_dir / f"{league}_{chosen_ml}.joblib")
+    ml_to_save = (Pipeline(ml_model.steps)
+                  if isinstance(ml_model, WeightedPipeline) else ml_model)
+    joblib.dump(ml_to_save, models_dir / f"{league}_{chosen_ml}.joblib")
     joblib.dump(final_feature_cols, models_dir / f"{league}_features.joblib")
+
+    ensemble_weights = (
+        {
+            "method": "log_pool",
+            "w_dc": log_pool["w_dc"],
+            "w_ml": log_pool["w_ml"],
+            "b": log_pool["b"],
+            "dc": log_pool["w_dc"],
+            "ml": log_pool["w_ml"],
+        }
+        if log_pool
+        else {"ml": ENSEMBLE_W_ML, "dc": ENSEMBLE_W_DC}
+    )
 
     model_version = f"v{date.today().isoformat()}"
     params = {
@@ -727,7 +945,7 @@ def _fit_league_body(league: str, df: pd.DataFrame, feature_cols: list[str],
         "feature_cols": final_feature_cols,
         "chosen_ml": chosen_ml,
         "feature_mask": {
-            "source": "pam" if use_pam else "full",
+            "source": "pam" if (use_pam and pam_cols) else "full",
             "n_full_features": len(feature_cols),
             "pam_selected_groups": pam["selected_groups"] if pam else existing_params.get("feature_mask", {}).get("pam_selected_groups"),
             "pam_jaccard_stability": pam.get("jaccard_stability") if pam else existing_params.get("feature_mask", {}).get("pam_jaccard_stability"),
@@ -735,7 +953,8 @@ def _fit_league_body(league: str, df: pd.DataFrame, feature_cols: list[str],
         },
         "dc": dc_params,
         "poisson_fallback": poisson_fallback,
-        "ensemble_weights": {"ml": ENSEMBLE_W_ML, "dc": ENSEMBLE_W_DC},
+        "log_pool": log_pool,
+        "ensemble_weights": ensemble_weights,
         "walkforward": wf,
     }
     (settings.data_dir / f"params_{league}.json").write_text(json.dumps(params, indent=1))
@@ -798,22 +1017,27 @@ def predict_upcoming(league: str, pred_df: pd.DataFrame | None = None) -> pd.Dat
     if pred_df.empty:
         return pred_df
     X = pred_df[feature_cols]
-    p_ml = np.clip(ml_model.predict_proba(X), EPS, 1 - EPS)
+    p_ml = _predict_proba_3class(ml_model, X)
     xg_h, xg_a = poisson_model.expected_goals_df(pred_df, feature_cols)
 
-    # Scale expected goals by pre-match player availability / injury drag
-    # Attacking drag reduces scoring potency; opponent defensive drag increases scoring opportunity.
-    def _safe_drag(col: str) -> np.ndarray:
-        if col in pred_df.columns:
-            s = pred_df[col]
-            if isinstance(s, pd.Series):
-                return np.clip(pd.to_numeric(s, errors="coerce").fillna(0.0).to_numpy(dtype=float), 0.0, 0.40)
+    # Scale expected goals by pre-match player availability / injury drag.
+    # Reads ctx_inj_* (horizon-gated by features.py) with fallback to legacy
+    # h_injury_drag_* / a_injury_drag_* columns in mocks.
+    def _safe_drag(primary: str, legacy: str) -> np.ndarray:
+        for col in (primary, legacy):
+            if col in pred_df.columns:
+                s = pred_df[col]
+                if isinstance(s, pd.Series):
+                    return np.clip(
+                        pd.to_numeric(s, errors="coerce").fillna(0.0).to_numpy(dtype=float),
+                        0.0, 0.40,
+                    )
         return np.zeros(len(pred_df), dtype=float)
 
-    h_drag_att = _safe_drag("h_injury_drag_att")
-    h_drag_def = _safe_drag("h_injury_drag_def")
-    a_drag_att = _safe_drag("a_injury_drag_att")
-    a_drag_def = _safe_drag("a_injury_drag_def")
+    h_drag_att = _safe_drag("ctx_inj_att_home", "h_injury_drag_att")
+    h_drag_def = _safe_drag("ctx_inj_def_home", "h_injury_drag_def")
+    a_drag_att = _safe_drag("ctx_inj_att_away", "a_injury_drag_att")
+    a_drag_def = _safe_drag("ctx_inj_def_away", "a_injury_drag_def")
 
     xg_h_adj = np.clip(xg_h * (1.0 - h_drag_att) * (1.0 + a_drag_def), 0.0, None)
     xg_a_adj = np.clip(xg_a * (1.0 - a_drag_att) * (1.0 + h_drag_def), 0.0, None)
@@ -828,12 +1052,11 @@ def predict_upcoming(league: str, pred_df: pd.DataFrame | None = None) -> pd.Dat
         else:
             pa, pd_, ph = scoreline_to_1x2(lh, la)
         p_pois_list.append([pa, pd_, ph])
-    p_poisson = np.array(p_pois_list)
-    p_poisson = p_poisson / p_poisson.sum(axis=1, keepdims=True)
-    p_ml = p_ml / p_ml.sum(axis=1, keepdims=True)
+    p_poisson = _normalize_probs(np.array(p_pois_list))
 
-    p_ens = blend_ensemble(p_poisson, p_ml)
-    p_ens = p_ens / p_ens.sum(axis=1, keepdims=True)
+    p_ens = _normalize_probs(
+        blend_ensemble(p_poisson, p_ml, calibrator=params.get("log_pool"))
+    )
 
     out = pred_df[["fixture_id", "date", "home", "away"]].copy()
     out["p_away_poisson"], out["p_draw_poisson"], out["p_home_poisson"] = p_poisson.T

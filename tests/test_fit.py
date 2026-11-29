@@ -6,16 +6,22 @@ import pandas as pd
 
 from etl.features import elo_update, load_devigged_odds
 from etl.fit import (
+    ML_CONFIGS,
+    apply_log_pool,
     blend_ensemble,
     brier_score_3,
     build_calibration_table,
     dc_scoreline_grid,
     DixonColesModel,
+    fit_dixon_coles,
+    fit_log_pool,
     grid_to_1x2,
+    make_ml,
     ranked_probability_score,
     recency_weights,
     reshape_grid_to_marginals,
     scoreline_to_1x2,
+    walkforward,
 )
 
 
@@ -147,8 +153,10 @@ def test_devigged_odds_sum_to_one(tmp_path, monkeypatch):
     for probs in odds.values():
         assert abs(sum(probs) - 1.0) < 1e-9
         assert all(0 < p < 1 for p in probs)
-    # Closing odds preferred: 1/1.8 / (1/1.8+1/3.6+1/4.5) = 0.526
-    assert abs(odds[("Arsenal", "Chelsea", "2025-08-16")][0] - 0.5263) < 1e-3
+    # Closing odds preferred (supports both proportional pre-merge and Shin de-vig).
+    p_ars = odds[("Arsenal", "Chelsea", "2025-08-16")]
+    assert 0.525 <= p_ars[0] <= 0.545
+    assert p_ars[0] > p_ars[1] > p_ars[2]
 
 
 def test_calibration_buckets_cover_all_samples():
@@ -254,5 +262,210 @@ def test_predict_upcoming_preserves_dc_rho(tmp_path, monkeypatch):
     indep = scoreline_to_1x2(lh, la)
     assert np.isclose(out.iloc[0]["p_draw_poisson"], expected[1], atol=1e-6)
     assert abs(out.iloc[0]["p_draw_poisson"] - indep[1]) > 1e-3
+
+
+def test_dc_tau_orientation_and_sum_to_one():
+    from scipy.stats import poisson
+    lh, la, rho = 2.0, 1.0, -0.05
+    grid = dc_scoreline_grid(lh, la, rho)
+    assert abs(grid.sum() - 1.0) < 1e-6
+    grid20 = dc_scoreline_grid(lh, la, rho, size=20)
+    assert abs(grid20.sum() - 1.0) < 1e-6
+    indep20 = np.outer(poisson.pmf(np.arange(20), lh),
+                       poisson.pmf(np.arange(20), la))
+    assert np.isclose(grid20[1, 0] / indep20[1, 0], 1.0 + la * rho, atol=1e-5)
+    assert np.isclose(grid20[0, 1] / indep20[0, 1], 1.0 + lh * rho, atol=1e-5)
+
+
+def test_dc_l2_shrinkage_and_promoted_prior():
+    df = _synthetic_league()
+    extra = pd.DataFrame([
+        {"home": "NEW", "away": "D", "home_goals": 5, "away_goals": 0,
+         "date": df["date"].max() + pd.Timedelta(days=1)},
+        {"home": "C", "away": "NEW", "home_goals": 0, "away_goals": 4,
+         "date": df["date"].max() + pd.Timedelta(days=2)},
+    ])
+    full = pd.concat([df, extra], ignore_index=True)
+    p_unreg = fit_dixon_coles(
+        full["home"].tolist(), full["away"].tolist(),
+        full["home_goals"].to_numpy(), full["away_goals"].to_numpy(),
+        full["date"], xi=0.0018, l2=0.0)
+    p_reg = fit_dixon_coles(
+        full["home"].tolist(), full["away"].tolist(),
+        full["home_goals"].to_numpy(), full["away_goals"].to_numpy(),
+        full["date"], xi=0.0018, l2=0.5)
+    assert p_unreg is not None and p_reg is not None
+    assert abs(p_reg["attack"]["NEW"]) < abs(p_unreg["attack"]["NEW"])
+    assert "prior_attack" in p_reg and "prior_defense" in p_reg
+
+    m = DixonColesModel()
+    m.params = p_reg
+    unseen_df = pd.DataFrame([{"home": "PROMOTED", "away": "A"}])
+    lh_unseen, _ = m.lambdas(unseen_df)
+    expected_lh = np.exp(p_reg["home_adv"] + p_reg["prior_attack"] - p_reg["defense"]["A"])
+    assert np.isclose(lh_unseen[0], expected_lh, atol=1e-9)
+
+
+def test_multinomial_ridge_handles_nans_and_recovers_signal():
+    assert "multinomial_ridge" in ML_CONFIGS
+    rng = np.random.default_rng(19)
+    n = 300
+    x1 = rng.normal(size=n)
+    x2 = rng.normal(size=n)
+    logits = np.stack([-1.5 * x1, np.zeros(n), 1.5 * x1], axis=1)
+    probs = np.exp(logits) / np.exp(logits).sum(axis=1, keepdims=True)
+    y = np.array([rng.choice(3, p=p) for p in probs])
+    X = pd.DataFrame({"f1": x1, "f2": x2})
+    X.loc[:10, "f2"] = np.nan
+    w = np.linspace(0.2, 1.0, n)
+
+    clf = make_ml("multinomial_ridge")
+    clf.fit(X.iloc[:220], y[:220], sample_weight=w[:220])
+    pred = clf.predict_proba(X.iloc[220:])
+    assert pred.shape == (80, 3)
+    assert np.allclose(pred.sum(axis=1), 1.0)
+    from sklearn.metrics import log_loss
+    assert log_loss(y[220:], pred, labels=[0, 1, 2]) < 1.0
+
+
+def test_log_pool_oof_stacker_and_calibrator():
+    rng = np.random.default_rng(42)
+    n = 400
+    z = rng.normal(size=n)
+    true_logits = np.stack([-1.4 * z, np.full(n, -0.3), 1.4 * z], axis=1)
+    p_true = np.exp(true_logits) / np.exp(true_logits).sum(axis=1, keepdims=True)
+    y = np.array([rng.choice(3, p=p) for p in p_true])
+
+    # Case 1: informative ML vs noisy non-uniform DC -> w_ml > w_dc
+    p_ml = p_true
+    noise_logits = rng.normal(scale=0.8, size=(n, 3))
+    p_dc = np.exp(noise_logits) / np.exp(noise_logits).sum(axis=1, keepdims=True)
+
+    cal = fit_log_pool(p_dc[:250], p_ml[:250], y[:250])
+    assert cal["method"] == "log_pool"
+    assert cal["w_ml"] > cal["w_dc"]
+    p_cal = apply_log_pool(p_dc[250:], p_ml[250:], cal)
+    assert p_cal.shape == (150, 3)
+    assert np.allclose(p_cal.sum(axis=1), 1.0)
+    assert np.allclose(blend_ensemble(p_dc[250:], p_ml[250:], calibrator=cal), p_cal)
+    from sklearn.metrics import log_loss
+    assert log_loss(y[250:], p_cal, labels=[0, 1, 2]) < log_loss(y[250:], p_dc[250:], labels=[0, 1, 2])
+
+    # Case 2: overconfident base models -> log-pool cools temperature (w_dc + w_ml < 1.0)
+    p_over = np.exp(2.5 * true_logits) / np.exp(2.5 * true_logits).sum(axis=1, keepdims=True)
+    cal_cool = fit_log_pool(p_over[:250], p_over[:250], y[:250])
+    assert cal_cool["w_dc"] + cal_cool["w_ml"] < 0.9
+    p_cooled = apply_log_pool(p_over[250:], p_over[250:], cal_cool)
+    assert log_loss(y[250:], p_cooled, labels=[0, 1, 2]) < log_loss(y[250:], p_over[250:], labels=[0, 1, 2])
+
+
+def test_walkforward_bench_odds_active_ml_and_log_pool(tmp_path, monkeypatch):
+    import json
+    from etl import ai_forecaster, config as cfg
+    rng = np.random.default_rng(123)
+    n = 240
+    teams = ["T1", "T2", "T3", "T4", "T5", "T6"]
+    base = pd.Timestamp("2024-01-01")
+    rows = []
+    for i in range(n):
+        h = teams[i % len(teams)]
+        a = teams[(i + 1 + (i // len(teams)) % (len(teams) - 1)) % len(teams)]
+        edge = rng.normal()
+        logits = np.array([-1.2 * edge, -0.2, 1.2 * edge])
+        probs = np.exp(logits) / np.exp(logits).sum()
+        res = int(rng.choice(3, p=probs))
+        hg, ag = (2, 0) if res == 2 else ((1, 1) if res == 1 else (0, 2))
+        rows.append({
+            "date": base + pd.Timedelta(days=i),
+            "home": h, "away": a,
+            "home_goals": hg, "away_goals": ag, "result": res,
+            "sig_1": edge, "sig_2": edge * 0.8 + rng.normal(scale=0.2),
+            "noise_1": rng.normal(), "noise_2": rng.normal(),
+            "noise_3": rng.normal(), "noise_4": rng.normal(),
+            "bench_odds_p_away": float(probs[0]),
+            "bench_odds_p_draw": float(probs[1]),
+            "bench_odds_p_home": float(probs[2]),
+            "bench_odds_available": 1,
+        })
+    df = pd.DataFrame(rows)
+    monkeypatch.setattr(cfg.settings, "walkforward_splits", 3)
+    fcols = ["sig_1", "sig_2", "noise_1", "noise_2", "noise_3", "noise_4"]
+    pam_cols = ["sig_1", "sig_2"]
+    summary, calib = walkforward("pl", df, fcols, pam_cols=pam_cols)
+
+    assert summary["chosen_ml"] in ML_CONFIGS
+    assert summary["odds_rows"] > 0
+    assert summary["odds"]["logloss"] is not None
+    assert summary["ml"]["logloss"] == summary[summary["chosen_ml"]]["logloss"]
+    assert "pam_compare" in summary
+    assert summary["pam_compare"]["pam_best_ml"] in ML_CONFIGS
+    assert "log_pool" in calib and "w_dc" in calib["log_pool"]
+
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    (tmp_path / "params_pl.json").write_text(json.dumps({
+        "chosen_ml": summary["chosen_ml"],
+        "model_version": "vtest",
+        "fit_date": "2026-11-29T00:00:00Z",
+        "walkforward": summary,
+    }))
+    tbl = ai_forecaster._walkforward_table(["pl"])
+    assert tbl["pl"]["ml"] == summary["ml"]["logloss"]
+
+
+def test_predict_upcoming_ctx_injury_and_saved_log_pool(tmp_path, monkeypatch):
+    import json
+    import joblib
+    from sklearn.pipeline import Pipeline
+    from etl import config as cfg
+    from etl.fit import predict_upcoming
+
+    rng = np.random.default_rng(5)
+    fcols = ["sig_a", "sig_b"]
+    Xtr = pd.DataFrame(rng.normal(size=(120, 2)), columns=fcols)
+    ytr = rng.integers(0, 3, size=120)
+    wp = make_ml("multinomial_ridge").fit(Xtr, ytr)
+    plain_pipe = Pipeline(wp.steps)
+    models_dir = tmp_path / "models"
+    models_dir.mkdir()
+    joblib.dump(plain_pipe, models_dir / "pl_multinomial_ridge.joblib")
+    joblib.dump(fcols, models_dir / "pl_features.joblib")
+
+    dc_params = {
+        "teams": ["Arsenal", "Chelsea"],
+        "attack": {"Arsenal": 0.3, "Chelsea": -0.3},
+        "defense": {"Arsenal": 0.2, "Chelsea": -0.2},
+        "home_adv": 0.25,
+        "rho": -0.06,
+        "xi": 0.0018,
+        "prior_attack": -0.2,
+        "prior_defense": -0.1,
+    }
+    log_pool = {"method": "log_pool", "w_dc": 0.7, "w_ml": 0.3, "b": [0.0, 0.05, -0.05]}
+    (tmp_path / "params_pl.json").write_text(json.dumps({
+        "league": "pl", "model_version": "vtest",
+        "chosen_ml": "multinomial_ridge", "dc": dc_params, "log_pool": log_pool,
+    }))
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+
+    pred_df = pd.DataFrame([
+        {"fixture_id": "f1", "date": "2026-12-01", "home": "Arsenal", "away": "Chelsea",
+         "sig_a": 0.5, "sig_b": -0.2,
+         "ctx_inj_att_home": 0.20, "ctx_inj_def_home": 0.0,
+         "ctx_inj_att_away": 0.0, "ctx_inj_def_away": 0.10},
+        {"fixture_id": "f2", "date": "2027-03-01", "home": "Arsenal", "away": "Chelsea",
+         "sig_a": 0.5, "sig_b": -0.2,
+         "ctx_inj_att_home": 0.0, "ctx_inj_def_home": 0.0,
+         "ctx_inj_att_away": 0.0, "ctx_inj_def_away": 0.0},
+    ])
+    out = predict_upcoming("pl", pred_df=pred_df)
+    assert len(out) == 2
+    base_lh = np.exp(0.25 + 0.3 - (-0.2))
+    assert np.isclose(out.iloc[1]["xg_home"], base_lh, atol=1e-6)
+    assert np.isclose(out.iloc[0]["xg_home"], base_lh * 0.80 * 1.10, atol=1e-6)
+    p_pois = out[["p_away_poisson", "p_draw_poisson", "p_home_poisson"]].to_numpy()
+    p_ml = out[["p_away_ml", "p_draw_ml", "p_home_ml"]].to_numpy()
+    p_ens = out[["p_away_ens", "p_draw_ens", "p_home_ens"]].to_numpy()
+    assert np.allclose(p_ens, apply_log_pool(p_pois, p_ml, log_pool), atol=1e-6)
+
 
 

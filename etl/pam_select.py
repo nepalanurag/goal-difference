@@ -8,12 +8,12 @@ knockoffs. A feature is finally selected when it is picked in >= cutoff
 fraction of the permutations, with Jaccard similarity of the selected
 sets across runs reported as the stability measure.
 
-Adaptations for this project (multinomial 1X2 outcome, ~74 features in
-11 natural groups, XGBoost as the ML workhorse):
+Adaptations for this project (multinomial 1X2 outcome, 117 features in
+11 natural odds-free groups, XGBoost as the ML workhorse):
 
-* Groups are the natural feature families (form, venue, attack/defense,
-  shots, discipline, h2h, rest/travel, european, absences, elo, odds)
-  instead of correlation-clustered groups.
+* Groups are the natural feature families (elo_pi, season_ewma, opp_adjusted,
+  shots_corners_gap, venue, form, discipline, h2h, rest_travel, european,
+  squad) instead of correlation-clustered groups.
 * Each group gets K row-permuted decoy copies (rows permuted independently
   per decoy). One xgb_tiny fit per permutation on [real + decoys].
 * A group "beats its decoys" in a permutation when its total gain
@@ -48,46 +48,67 @@ from .logging_setup import get_logger
 log = get_logger(__name__)
 
 # ----------------------------------------------------------------------------
-# Feature groups. Columns are matched on the side-stripped name (h_/a_ prefix
-# removed); h2h_edge / elo_diff / odds_* match on the full name.
+# Feature groups. Side-prefixed features are matched after stripping h_/a_;
+# match-level / exact features match on the full name.
 # ----------------------------------------------------------------------------
+EXACT_GROUP_KEYS = frozenset({
+    "elo_diff", "pi_home", "pi_away", "pi_diff",
+    "h2h_edge", "h2h_recent_edge", "h2h_venue_edge", "h2h_meetings",
+    "rest_diff",
+})
+
 GROUP_RULES: list[tuple[str, set[str]]] = [
-    ("elo", {"elo", "elo_diff", "effective_elo_diff"}),
-    ("odds", {"odds_p_home", "odds_p_draw", "odds_p_away", "odds_available"}),
-    ("form", {"w5", "d5", "l5", "ppg_l5", "momentum"}),
-    ("venue", {"ppg", "home_ppg", "away_ppg", "home_gf_pg", "home_ga_pg",
-               "away_gf_pg", "away_ga_pg"}),
-    ("attack_defense", {"gf_pg", "ga_pg", "gf_pg_l5", "ga_pg_l5",
-                        "gf5", "ga5", "cs_rate", "fts_rate"}),
-    ("shots", {"shots_pg", "shots_conc_pg", "sot_pg", "shot_diff_pg"}),
-    ("discipline", {"fouls_pg", "cards_pg"}),
+    ("elo_pi", {"elo", "elo_diff", "pi_home", "pi_away", "pi_diff"}),
+    ("season_ewma", {
+        "ppg_eb", "gf_eb", "ga_eb", "cs_rate_eb", "fts_rate_eb",
+        "gf_ewma", "ga_ewma", "xg_proxy_eb", "xg_proxy_ewma",
+    }),
+    ("opp_adjusted", {
+        "opp_att_goals", "opp_def_goals", "opp_att_sot", "opp_def_sot",
+    }),
+    ("shots_corners_gap", {
+        "shots_eb", "shots_conc_eb", "sot_eb", "shot_diff_eb",
+        "corners_eb", "corners_conc_eb", "corner_diff_eb",
+        "shots_ewma", "sot_ewma", "corners_ewma",
+        "shot_diff_ewma", "corner_diff_ewma",
+        "gap_att_corners", "gap_def_corners",
+    }),
+    ("venue", {
+        "home_ppg_eb", "away_ppg_eb",
+        "home_gf_eb", "home_ga_eb", "away_gf_eb", "away_ga_eb",
+    }),
+    ("form", {
+        "w5", "d5", "l5", "ppg_l5", "gf5", "ga5",
+        "gf_pg_l5", "ga_pg_l5", "momentum",
+    }),
+    ("discipline", {"fouls_eb", "cards_eb"}),
     ("h2h", {"h2h_edge", "h2h_recent_edge", "h2h_venue_edge", "h2h_meetings"}),
     ("rest_travel", {"rest_days", "rest_diff", "travel_km"}),
-    ("european", {"euro_days_since", "euro_midweek", "euro_ppg", "euro_gd"}),
-    ("squad", {"squad_top3_ga_l5"}),
-    ("absences", {"key_absences", "injury_drag_att", "injury_drag_def", "injury_drag_diff"}),
+    ("european", {
+        "euro_days_since", "euro_midweek", "euro_recency", "euro_ppg", "euro_gd",
+    }),
+    ("squad", {"squad_top3_ga_l5", "squad_avail"}),
 ]
 
 GROUP_ORDER = [name for name, _ in GROUP_RULES]
 
 GROUP_LABELS = {
-    "elo": "Elo ratings",
-    "odds": "Market odds",
-    "form": "Recent form",
+    "elo_pi": "Elo & Pi ratings",
+    "season_ewma": "Season-shrunk & EWMA strength",
+    "opp_adjusted": "Opponent-adjusted attack / defense",
+    "shots_corners_gap": "Shots, corners, xG proxy & GAP",
     "venue": "Venue splits",
-    "attack_defense": "Attack / defense",
-    "shots": "Shot dominance",
+    "form": "Recent 5-match form",
     "discipline": "Discipline",
     "h2h": "Head-to-head edge",
     "rest_travel": "Rest diff and travel",
     "european": "European congestion (UCL/UEL)",
-    "squad": "Squad recent attack form",
-    "absences": "Key absences and injury drag",
+    "squad": "Squad availability & top-3 attack",
 }
 
 
 def strip_side(col: str) -> str:
-    """Remove the h_/a_ side prefix; h2h_edge has none and is untouched."""
+    """Remove the h_/a_ side prefix; match-level features are untouched."""
     if col.startswith(("h_", "a_")):
         return col[2:]
     return col
@@ -95,7 +116,7 @@ def strip_side(col: str) -> str:
 
 def assign_group(col: str) -> str:
     """Map one feature column to its group. Raises KeyError if unmapped."""
-    key = col if col in ("h2h_edge", "elo_diff", "effective_elo_diff", "injury_drag_diff") or col.startswith("odds_") else strip_side(col)
+    key = col if col in EXACT_GROUP_KEYS else strip_side(col)
     for name, members in GROUP_RULES:
         if key in members:
             return name
@@ -199,6 +220,12 @@ def run_pam(df: pd.DataFrame, feature_cols: list[str], K: int = 5,
         mid = len(df) // 2
         halves = {}
         for name, part in (("first", df.iloc[:mid]), ("second", df.iloc[mid:])):
+            part = part.copy()
+            if "sample_weight" in part and len(part):
+                part_w = part["sample_weight"].to_numpy(dtype=float)
+                pw_mean = float(part_w.mean())
+                if pw_mean > 0:
+                    part["sample_weight"] = part_w / pw_mean
             f = selection_frequencies(part, feature_cols, groups, K, B, seed + 1000)
             halves[name] = select_groups(f, pi)
         stab = jaccard(halves["first"], halves["second"])
