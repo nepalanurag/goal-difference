@@ -87,6 +87,34 @@ stages:
       - data/features_bundesliga.csv
       - data/features_seriea.csv
       - data/features_ligue1.csv
+      - data/features_pl.meta.json
+      - data/features_laliga.meta.json
+      - data/features_bundesliga.meta.json
+      - data/features_seriea.meta.json
+      - data/features_ligue1.meta.json
+  pam_select:
+    cmd: python -m etl.pam_select
+    deps:
+      - etl/pam_select.py
+      - etl/features.py
+      - etl/fit.py
+      - etl/config.py
+      - data/features_pl.csv
+      - data/features_laliga.csv
+      - data/features_bundesliga.csv
+      - data/features_seriea.csv
+      - data/features_ligue1.csv
+      - data/features_pl.meta.json
+      - data/features_laliga.meta.json
+      - data/features_bundesliga.meta.json
+      - data/features_seriea.meta.json
+      - data/features_ligue1.meta.json
+    outs:
+      - data/pam_selection_pl.json
+      - data/pam_selection_laliga.json
+      - data/pam_selection_bundesliga.json
+      - data/pam_selection_seriea.json
+      - data/pam_selection_ligue1.json
   h2h:
     cmd: python -m etl.h2h
     deps:
@@ -105,12 +133,23 @@ stages:
     deps:
       - etl/fit.py
       - etl/pam_select.py
+      - etl/features.py
       - etl/config.py
       - data/features_pl.csv
       - data/features_laliga.csv
       - data/features_bundesliga.csv
       - data/features_seriea.csv
       - data/features_ligue1.csv
+      - data/features_pl.meta.json
+      - data/features_laliga.meta.json
+      - data/features_bundesliga.meta.json
+      - data/features_seriea.meta.json
+      - data/features_ligue1.meta.json
+      - data/pam_selection_pl.json
+      - data/pam_selection_laliga.json
+      - data/pam_selection_bundesliga.json
+      - data/pam_selection_seriea.json
+      - data/pam_selection_ligue1.json
       - data/team_news_pl.json
     outs:
       - data/params_pl.json
@@ -166,6 +205,11 @@ stages:
       - data/params_bundesliga.json
       - data/params_seriea.json
       - data/params_ligue1.json
+      - data/pam_selection_pl.json
+      - data/pam_selection_laliga.json
+      - data/pam_selection_bundesliga.json
+      - data/pam_selection_seriea.json
+      - data/pam_selection_ligue1.json
       - data/h2h_pl.json
       - data/h2h_laliga.json
       - data/h2h_bundesliga.json
@@ -173,6 +217,10 @@ stages:
       - data/h2h_ligue1.json
       - data/players_pl.json
       - data/team_news_pl.json
+      - data/team_news_laliga.json
+      - data/team_news_bundesliga.json
+      - data/team_news_seriea.json
+      - data/team_news_ligue1.json
       - data/odds_pl.csv
       - data/odds_laliga.csv
       - data/odds_bundesliga.csv

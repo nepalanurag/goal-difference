@@ -10,6 +10,7 @@ Usage: python -m etl.build_site
 from __future__ import annotations
 
 import html
+import inspect
 import json
 import re
 from datetime import date
@@ -67,6 +68,53 @@ def _fmt(v: object, spec: str) -> str:
     if v is None or pd.isna(v):
         return "-"
     return format(float(v), spec)
+
+
+def _first_finite(d: dict, *keys: str, default: float | None = None) -> float | None:
+    """Return the first non-null finite float found for ``keys`` in ``d``."""
+    for k in keys:
+        v = d.get(k)
+        if v is None or pd.isna(v):
+            continue
+        try:
+            fv = float(v)
+        except (TypeError, ValueError):
+            continue
+        if np.isfinite(fv):
+            return fv
+    return default
+
+
+def _pick_team_stat(feats: dict, tf: dict, prefix: str,
+                    *keys: str, default: float | None = None) -> tuple[float | None, str | None]:
+    """Look up the first finite stat across fixture ``feats`` (prefixed) then
+    ``latest_team_features`` dict ``tf`` (unprefixed). Returns (value, key)."""
+    for k in keys:
+        for container, full_key in ((feats, f"{prefix}{k}"), (tf, k)):
+            if not container:
+                continue
+            v = container.get(full_key)
+            if v is None or pd.isna(v):
+                continue
+            try:
+                fv = float(v)
+            except (TypeError, ValueError):
+                continue
+            if np.isfinite(fv):
+                return fv, k
+    return default, None
+
+
+def _ml_display_name(chosen_ml: str | None) -> str:
+    if not chosen_ml:
+        return "ML model"
+    if chosen_ml == "multinomial_ridge":
+        return "Multinomial Ridge"
+    if chosen_ml.startswith("xgb"):
+        return f"XGBoost ({chosen_ml})"
+    if chosen_ml.startswith("lgbm"):
+        return f"LightGBM ({chosen_ml})"
+    return chosen_ml
 
 
 def prob_bar(ph: float, pd_: float, pa: float, labels: bool = True) -> str:
@@ -804,7 +852,7 @@ APP_JS = """
       var row = document.createElement('div');
       row.className = 'toggle-row';
       row.setAttribute('role', 'tablist');
-      var labels = {poisson: 'Poisson', ml: 'Gradient boosting', ensemble: 'Ensemble'};
+      var labels = {poisson: 'Poisson', ml: 'ML model', ensemble: 'Ensemble'};
       views.forEach(function (v) {
         var key = v.getAttribute('data-view');
         var b = document.createElement('button');
@@ -921,7 +969,7 @@ ESPN team rosters/boxscores. Injury and suspension news aggregates FPL (PL),
 SportsGambler, and Transfermarkt across all 5 leagues (unofficial feeds with no
 SLA).</div>
 <div class="footer">Goal Difference &middot; weekly model-driven matchday
-analysis for Europe's top 5 leagues &middot; Poisson + gradient-boosted
+analysis for Europe's top 5 leagues &middot; Dixon-Coles + odds-free ML
 models, refit weekly &middot; updated {esc(updated)} &middot;
 <a href="{SITE_BASE}/methodology.html">How the models work</a></div>
 </div><script src="{SITE_BASE}/app.js" defer></script></body></html>"""
@@ -1056,25 +1104,35 @@ class LeagueData:
         if not hasattr(self, "_team_states"):
             histories: dict[str, TeamHistory] = {}
             num = lambda v: None if pd.isna(v) else float(v)
+            accepts_season = "season" in inspect.signature(TeamHistory.add).parameters
             for _, r in self.finished.sort_values("date").iterrows():
                 datestr = str(r["date"])[:10]
                 hg, ag = int(r["home_goals"]), int(r["away_goals"])
                 h_stats = {
                     "shots": num(r.get("hs")), "shots_conc": num(r.get("as_")),
-                    "sot": num(r.get("hst")), "fouls": num(r.get("hf")),
+                    "sot": num(r.get("hst")), "corners": num(r.get("hc")),
+                    "corners_conc": num(r.get("ac")), "xg": num(r.get("hxg")),
+                    "fouls": num(r.get("hf")),
                     "cards": (num(r.get("hy")) or 0.0) + (num(r.get("hr")) or 0.0) * 2.0
                     if pd.notna(r.get("hy")) or pd.notna(r.get("hr")) else None,
                 }
                 a_stats = {
                     "shots": num(r.get("as_")), "shots_conc": num(r.get("hs")),
-                    "sot": num(r.get("ast")), "fouls": num(r.get("af")),
+                    "sot": num(r.get("ast")), "corners": num(r.get("ac")),
+                    "corners_conc": num(r.get("hc")), "xg": num(r.get("axg")),
+                    "fouls": num(r.get("af")),
                     "cards": (num(r.get("ay")) or 0.0) + (num(r.get("ar")) or 0.0) * 2.0
                     if pd.notna(r.get("ay")) or pd.notna(r.get("ar")) else None,
                 }
+                extra = (
+                    {"season": str(r["season"])}
+                    if accepts_season and pd.notna(r.get("season")) and str(r.get("season")).strip()
+                    else {}
+                )
                 histories.setdefault(r["home"], TeamHistory()).add(
-                    datestr, "H", hg, ag, h_stats, r["away"])
+                    datestr, "H", hg, ag, h_stats, r["away"], **extra)
                 histories.setdefault(r["away"], TeamHistory()).add(
-                    datestr, "A", ag, hg, a_stats, r["home"])
+                    datestr, "A", ag, hg, a_stats, r["home"], **extra)
             self._team_states = {t: h.features() for t, h in histories.items()}
         return dict(self._team_states.get(team, {}))
 
@@ -1430,7 +1488,7 @@ def team_depth_data(ld: LeagueData) -> dict[str, dict]:
                          "actual_pts": int(pts)}
         try:
             from .fit import blend_ensemble, load_models
-            poisson_model, ml_model, feature_cols, _ = load_models(ld.league)
+            poisson_model, ml_model, feature_cols, params = load_models(ld.league)
             feats = ld.features[ld.features["season"].astype(str)
                                 == str(settings.live_season)]
             feats = feats.drop_duplicates("fixture_id", keep="last")
@@ -1438,7 +1496,15 @@ def team_depth_data(ld: LeagueData) -> dict[str, dict]:
                 p_dc = np.asarray(
                     poisson_model.predict_proba_df(feats, feature_cols))
                 p_ml = np.asarray(ml_model.predict_proba(feats[feature_cols]))
-                p_ens = blend_ensemble(p_dc, p_ml)
+                calibrator = (params or {}).get("log_pool")
+                if calibrator is None:
+                    ew = (params or {}).get("ensemble_weights") or {}
+                    if isinstance(ew, dict) and ew.get("method") == "log_pool":
+                        calibrator = ew
+                try:
+                    p_ens = blend_ensemble(p_dc, p_ml, calibrator=calibrator)
+                except TypeError:
+                    p_ens = blend_ensemble(p_dc, p_ml)
                 home_exp_acc: dict[str, float] = {}
                 away_exp_acc: dict[str, float] = {}
                 for (_, r), probs in zip(feats.iterrows(), p_ens):
@@ -1479,8 +1545,10 @@ def _depth_html(team: str, f: dict, dd: dict) -> str:
     else:
         exp_rows = (f"<tr><td class='muted'>Actual points</td>"
                     f"<td class='num'><b>{actual}</b></td></tr>")
-    gf, gf5 = f.get("gf_pg", 0), f.get("gf_pg_l5", 0)
-    ga, ga5 = f.get("ga_pg", 0), f.get("ga_pg_l5", 0)
+    gf = _first_finite(f, "gf_eb", "gf_pg", default=0.0) or 0.0
+    gf5 = _first_finite(f, "gf_pg_l5", default=0.0) or 0.0
+    ga = _first_finite(f, "ga_eb", "ga_pg", default=0.0) or 0.0
+    ga5 = _first_finite(f, "ga_pg_l5", default=0.0) or 0.0
     a_arrow, a_cls = _trend_arrow(gf5, gf)
     d_arrow, d_cls = _trend_arrow(ga5, ga, lower_is_better=True)
     return f"""<h2>Depth check</h2><div class="grid g3">
@@ -1574,8 +1642,9 @@ def build_index(datas: dict[str, LeagueData],
     body = f"""<div class="hero">
 <h1>What the models see this week</h1>
 <p class="lede">Weekly model-driven matchday analysis for Europe's top 5
-leagues. Poisson and gradient-boosted models on four seasons of results,
-refit every matchday. Numbers first.</p>
+leagues. Dixon-Coles Poisson and odds-free fundamentals ML models across
+2015/16&ndash;2026/27, calibrated via out-of-fold log-pool and refit every
+matchday. Numbers first.</p>
 <p class="small muted">{esc(LIMITS_NOTE)}</p></div>
 <h2>Leagues</h2>{league_cards}
 <h2>In-form teams</h2>
@@ -1679,29 +1748,51 @@ def _format_absence_line(p: object, default_status: str) -> str:
     return f"<div class='small'><b>{esc(name)}</b> <span class='badge {tag}'>{esc(tag)}</span>{meta_s}{reason_s}</div>"
 
 
-def team_news_box(league: str, ld: LeagueData, home: str, away: str) -> str:
-    tn = ld.team_news
-    if not tn:
-        return ""
+def team_news_box(league: str, ld: LeagueData, home: str, away: str,
+                  feats: dict | None = None) -> str:
+    tn = ld.team_news or {}
+    feats = feats or {}
     source = esc(tn.get("source", ""))
     teams = tn.get("teams", {})
     parts = []
-    for team in (home, away):
+    for team, side, legacy_pfx in ((home, "home", "h_"), (away, "away", "a_")):
         info = teams.get(team, {})
-        if not info:
-            continue
-        out = info.get("out", [])
-        doubtful = info.get("doubtful", [])
-        absent = info.get("absent", [])
+        out = info.get("out", []) if info else []
+        doubtful = info.get("doubtful", []) if info else []
+        absent = info.get("absent", []) if info else []
         lines = (
             [_format_absence_line(p, "out") for p in out[:8]]
             + [_format_absence_line(p, "doubtful") for p in doubtful[:6]]
             + [_format_absence_line(p, "absent") for p in absent[:4]]
         )
+        ctx_att = _first_finite(feats, f"ctx_inj_att_{side}", f"{legacy_pfx}injury_drag_att")
+        ctx_def = _first_finite(feats, f"ctx_inj_def_{side}", f"{legacy_pfx}injury_drag_def")
+        ctx_abs = _first_finite(feats, f"ctx_key_abs_{side}", f"{legacy_pfx}key_absences")
+        raw_att = (_first_finite(info, "drag_att", default=0.0) or 0.0) if info else 0.0
+        raw_def = (_first_finite(info, "drag_def", default=0.0) or 0.0) if info else 0.0
+
+        drag_s = ""
+        if ctx_att is not None or ctx_def is not None:
+            eff_att = ctx_att or 0.0
+            eff_def = ctx_def or 0.0
+            if eff_att > 0.0 or eff_def > 0.0:
+                abs_bit = f", {int(round(ctx_abs))} key out" if ctx_abs and ctx_abs > 0 else ""
+                drag_s = f" <span class='small muted'>(att -{eff_att*100:.0f}%, def +{eff_def*100:.0f}%{abs_bit})</span>"
+            elif raw_att > 0.0 or raw_def > 0.0:
+                drag_s = (
+                    f" <span class='small muted'>(0% match scaling &mdash; &gt;21d / prior return; "
+                    f"current squad att -{raw_att*100:.0f}%, def +{raw_def*100:.0f}%)</span>"
+                )
+        elif raw_att > 0.0 or raw_def > 0.0:
+            raw_abs = _first_finite(info, "key_absences") if info else None
+            abs_bit = f", {int(round(raw_abs))} key out" if raw_abs and raw_abs > 0 else ""
+            drag_s = f" <span class='small muted'>(att -{raw_att*100:.0f}%, def +{raw_def*100:.0f}%{abs_bit})</span>"
+
+        if not lines and ((ctx_att or 0.0) > 0.0 or (ctx_def or 0.0) > 0.0 or (ctx_abs or 0.0) > 0.0):
+            n_abs = int(round(ctx_abs or 0.0))
+            lines = [f"<div class='small muted'>{n_abs} key absence(s) in pre-match availability context.</div>"]
+
         if lines:
-            drag_att = info.get("drag_att", 0.0)
-            drag_def = info.get("drag_def", 0.0)
-            drag_s = f" <span class='small muted'>(att -{drag_att*100:.0f}%, def +{drag_def*100:.0f}%)</span>" if (drag_att or drag_def) else ""
             parts.append(f"<div><h3>{esc(team)}{drag_s}</h3>{''.join(lines)}</div>")
     availability = tn.get("availability")
     inner = "".join(parts)
@@ -1709,19 +1800,20 @@ def team_news_box(league: str, ld: LeagueData, home: str, away: str) -> str:
         inner = f"<p class='muted small'>{esc(availability)}</p>"
     if not inner:
         return ""
-    return (f"<h2>Team news</h2><div class='card'><div class='grid g2'>{inner}</div>"
-            f"<p class='small faint' style='margin-bottom:0'>Sources: {source}</p></div>")
+    src_foot = f"<p class='small faint' style='margin-bottom:0'>Sources: {source}</p>" if source else ""
+    return f"<h2>Team news</h2><div class='card'><div class='grid g2'>{inner}</div>{src_foot}</div>"
 
 
 def euro_note(league: str, ld: LeagueData, home: str, away: str,
               feats: dict) -> str:
     notes = []
     for team, prefix in ((home, "h_"), (away, "a_")):
-        gap = feats.get(prefix + "euro_days_since", 999)
-        if gap != 999 and gap <= 4:
-            notes.append(f"{team} played in Europe {int(gap)} days ago - rotation risk.")
-        elif gap != 999 and gap <= 7:
-            notes.append(f"{team} played in Europe {int(gap)} days ago.")
+        gap = _first_finite(feats, prefix + "euro_days_since")
+        if gap is not None and gap < 90:
+            if gap <= 4:
+                notes.append(f"{team} played in Europe {int(gap)} days ago - rotation risk.")
+            elif gap <= 7:
+                notes.append(f"{team} played in Europe {int(gap)} days ago.")
     if not notes:
         return ""
     return ("<div class='card'><h3>European congestion</h3><p class='small'>"
@@ -1738,21 +1830,29 @@ def build_fixture(league: str, ld: LeagueData, row: pd.Series,
     def form_section(team: str, f: dict) -> str:
         l5 = ld.last5(team)
         mw, cls = momentum_word(f.get("momentum", 0))
+        att_s = _first_finite(f, "gf_eb", "gf_pg", default=0.0)
+        def_s = _first_finite(f, "ga_eb", "ga_pg", default=0.0)
+        sd_val = _first_finite(f, "shot_diff_ewma", "shot_diff_eb", "shot_diff_pg")
+        sot_val = _first_finite(f, "sot_ewma", "sot_eb", "sot_pg")
+        cs_val = _first_finite(f, "cs_rate_eb", "cs_rate", default=0.0)
+        fts_val = _first_finite(f, "fts_rate_eb", "fts_rate", default=0.0)
+        fouls_val = _first_finite(f, "fouls_eb", "fouls_pg")
+        cards_val = _first_finite(f, "cards_eb", "cards_pg")
         return f"""<div class="card"><h3>{esc(team)}</h3>
 {form_badges(l5, team)}{last5_scores(l5, team)}
 <table class="small">
-<tr><td class="muted">Attack (goals/game)</td><td class="num">{_fmt(f.get('gf_pg', 0), '.2f')}</td>
+<tr><td class="muted">Attack (goals/game)</td><td class="num">{_fmt(att_s, '.2f')}</td>
 <td class="muted">last-5</td><td class="num">{_fmt(f.get('gf_pg_l5', 0), '.2f')}</td></tr>
-<tr><td class="muted">Defense (conceded/game)</td><td class="num">{_fmt(f.get('ga_pg', 0), '.2f')}</td>
+<tr><td class="muted">Defense (conceded/game)</td><td class="num">{_fmt(def_s, '.2f')}</td>
 <td class="muted">last-5</td><td class="num">{_fmt(f.get('ga_pg_l5', 0), '.2f')}</td></tr>
-<tr><td class="muted">Shot dominance / game</td><td class="num">{_fmt(f.get('shot_diff_pg'), '+.1f')}</td>
-<td class="muted">on target / game</td><td class="num">{_fmt(f.get('sot_pg'), '.1f')}</td></tr>
-<tr><td class="muted">Clean sheets</td><td class="num">{pct(f.get('cs_rate', 0))}</td>
-<td class="muted">Failed to score</td><td class="num">{pct(f.get('fts_rate', 0))}</td></tr>
+<tr><td class="muted">Shot dominance / game</td><td class="num">{_fmt(sd_val, '+.1f')}</td>
+<td class="muted">on target / game</td><td class="num">{_fmt(sot_val, '.1f')}</td></tr>
+<tr><td class="muted">Clean sheets</td><td class="num">{pct(cs_val or 0.0)}</td>
+<td class="muted">Failed to score</td><td class="num">{pct(fts_val or 0.0)}</td></tr>
 <tr><td class="muted">Momentum</td><td colspan="3" class="num"><span class="{cls}">{mw}</span>
 <span class="faint">({_fmt(f.get('momentum', 0), '+.2f')} PPG vs avg)</span></td></tr>
-<tr><td class="muted">Discipline</td><td class="num">{_fmt(f.get('fouls_pg'), '.1f')} fouls</td>
-<td class="muted">cards / game</td><td class="num">{_fmt(f.get('cards_pg'), '.1f')}</td></tr>
+<tr><td class="muted">Discipline</td><td class="num">{_fmt(fouls_val, '.1f')} fouls</td>
+<td class="muted">cards / game</td><td class="num">{_fmt(cards_val, '.1f')}</td></tr>
 </table></div>"""
 
     # H2H.
@@ -1827,11 +1927,12 @@ def build_fixture(league: str, ld: LeagueData, row: pd.Series,
 </div>
 <div class="h2h-matches">{matches_list}</div>"""
 
+    ml_label = _ml_display_name((ld.params or {}).get("chosen_ml"))
     probs = f"""<div class="card" id="probviews"><h3>Model probabilities</h3>
 <table><tr><th></th><th class="num">Home</th><th class="num">Draw</th><th class="num">Away</th></tr>
 <tr><td>Poisson</td><td class="num">{pct(row.p_home_poisson)}</td>
 <td class="num">{pct(row.p_draw_poisson)}</td><td class="num">{pct(row.p_away_poisson)}</td></tr>
-<tr><td>Gradient boosting</td><td class="num">{pct(row.p_home_ml)}</td>
+<tr><td>{esc(ml_label)}</td><td class="num">{pct(row.p_home_ml)}</td>
 <td class="num">{pct(row.p_draw_ml)}</td><td class="num">{pct(row.p_away_ml)}</td></tr>
 <tr><td><b>Ensemble</b></td><td class="num"><b>{pct(row.p_home_ens)}</b></td>
 <td class="num"><b>{pct(row.p_draw_ens)}</b></td><td class="num"><b>{pct(row.p_away_ens)}</b></td></tr>
@@ -1841,7 +1942,7 @@ def build_fixture(league: str, ld: LeagueData, row: pd.Series,
 <p class="small muted" style="margin-top:4px">Poisson (Dixon-Coles) only.</p></div>
 <div class="probview" data-view="ml" hidden>
 {prob_bar(row.p_home_ml, row.p_draw_ml, row.p_away_ml)}
-<p class="small muted" style="margin-top:4px">Gradient boosting only.</p></div>
+<p class="small muted" style="margin-top:4px">{esc(ml_label)} (odds-free fundamentals) only.</p></div>
 <div class="probview" data-view="ensemble">
 {prob_bar(row.p_home_ens, row.p_draw_ens, row.p_away_ens)}
 {prob_legend(home, away)}
@@ -1862,16 +1963,49 @@ Each row sums to 100%.</p></div></div>"""
     g14_a_s = str(int(a_g14)) if a_g14 is not None and not pd.isna(a_g14) else "-"
     gk_h_s = f"{float(h_gk) * 100:.0f}%" if h_gk is not None and not pd.isna(h_gk) else "-"
     gk_a_s = f"{float(a_gk) * 100:.0f}%" if a_gk is not None and not pd.isna(a_gk) else "-"
+
+    h_att, h_att_k = _pick_team_stat(feats, hf, "h_", "gf_eb", "gf_ewma", "gf_pg", "gf_pg_l5", default=0.0)
+    a_def, a_def_k = _pick_team_stat(feats, af, "a_", "ga_eb", "ga_ewma", "ga_pg", "ga_pg_l5", default=0.0)
+    h_ewma, _ = _pick_team_stat(feats, hf, "h_", "gf_ewma")
+    a_ewma, _ = _pick_team_stat(feats, af, "a_", "ga_ewma")
+    h_opp_att, _ = _pick_team_stat(feats, hf, "h_", "opp_att_goals")
+    a_opp_def, _ = _pick_team_stat(feats, af, "a_", "opp_def_goals")
+
+    def _rate_lbl(k: str | None) -> str:
+        if k in ("gf_eb", "ga_eb"):
+            return "season-shrunk"
+        if k in ("gf_ewma", "ga_ewma"):
+            return "EWMA"
+        if k in ("gf_pg", "ga_pg"):
+            return "season avg"
+        return "last-5"
+
+    att_bits = []
+    if h_ewma is not None and a_ewma is not None and (h_att_k != "gf_ewma" or a_def_k != "ga_ewma"):
+        att_bits.append(f"EWMA {h_ewma:.2f} vs {a_ewma:.2f}")
+    if h_opp_att is not None and a_opp_def is not None:
+        att_bits.append(f"opp-adj {h_opp_att:+.2f} / {a_opp_def:+.2f}")
+    att_extra = f" <span class='faint'>({'; '.join(att_bits)})</span>" if att_bits else ""
+
+    h_sd, _ = _pick_team_stat(feats, hf, "h_", "shot_diff_ewma", "shot_diff_eb", "shot_diff_pg")
+    a_sd, _ = _pick_team_stat(feats, af, "a_", "shot_diff_ewma", "shot_diff_eb", "shot_diff_pg")
+    h_xgp, _ = _pick_team_stat(feats, hf, "h_", "xg_proxy_ewma", "xg_proxy_eb")
+    a_xgp, _ = _pick_team_stat(feats, af, "a_", "xg_proxy_ewma", "xg_proxy_eb")
+    sd_extra = (
+        f" &middot; xG proxy <span class='mono'>{h_xgp:.2f}</span> vs <span class='mono'>{a_xgp:.2f}</span>"
+        if h_xgp is not None and a_xgp is not None else ""
+    )
+
     expect = f"""<div class="card"><h3>What to expect</h3><table class="small">
 <tr><td class="muted">Headline</td><td><b>{esc(home if row.p_home_ens >= row.p_away_ens else away)}</b>
 <span class="muted">favored at</span> <b>{pct(max(row.p_home_ens, row.p_away_ens))}</b>
 <span class="muted">(ensemble)</span></td></tr>
 <tr><td class="muted">Attack vs defense</td><td>{esc(home)} score
-<span class="mono">{hf.get('gf_pg_l5', 0):.2f}</span>/game lately; {esc(away)} concede
-<span class="mono">{af.get('ga_pg_l5', 0):.2f}</span>/game lately</td></tr>
-<tr><td class="muted">Shot dominance</td><td>{esc(home)} <span class="mono">{_fmt(hf.get('shot_diff_pg'), '+.1f')}</span>
-vs {esc(away)} <span class="mono">{_fmt(af.get('shot_diff_pg'), '+.1f')}</span> per game
-<span class="faint">(shot-based)</span></td></tr>
+<span class="mono">{h_att:.2f}</span>/game ({_rate_lbl(h_att_k)}); {esc(away)} concede
+<span class="mono">{a_def:.2f}</span>/game ({_rate_lbl(a_def_k)}){att_extra}</td></tr>
+<tr><td class="muted">Shot dominance</td><td>{esc(home)} <span class="mono">{_fmt(h_sd, '+.1f')}</span>
+vs {esc(away)} <span class="mono">{_fmt(a_sd, '+.1f')}</span> per game
+<span class="faint">(shot-based{sd_extra})</span></td></tr>
 <tr><td class="muted">Head-to-head edge</td><td>{esc(home)}
 <span class="mono">{pct(edge)}</span> points expectation (W + 0.5&times;D)</td></tr>
 <tr><td class="muted">Rest &amp; turnaround</td><td><b>{esc(home)}:</b> {h_rest_lbl} <span class="faint">({h_turn}d gap &middot; {h_desc})</span><br><b>{esc(away)}:</b> {a_rest_lbl} <span class="faint">({a_turn}d gap &middot; {a_desc})</span></td></tr>
@@ -1886,7 +2020,7 @@ vs {esc(away)} <span class="mono">{_fmt(af.get('shot_diff_pg'), '+.1f')}</span> 
 <div class="grid g2">{form_section(home, hf)}{form_section(away, af)}</div>
 {euro_note(league, ld, home, away, feats)}
 <h2>Head to head</h2><div class="card">{h2h_html}</div>
-{team_news_box(league, ld, home, away)}
+{team_news_box(league, ld, home, away, feats=feats)}
 <h2>Prediction</h2><div class="grid g2">{probs}{expect}</div>
 <h2>Players to watch</h2><div class="card">{watch_html(row.fixture_id, n=5, scorers=scorers) or "<p class='muted'>No scorer data for this fixture.</p>"}</div>"""
     return page_shell(f"{home} v {away}", body, league=league, updated=updated)
@@ -2016,21 +2150,21 @@ def build_team(league: str, ld: LeagueData, team: str,
 <h2>Rolling form</h2><div class="card">{form_badges(l5, team)}{last5_scores(l5, team)}</div>
 <h2>Season dashboard</h2><div class="grid g2">
 <div class="card"><h3>Home / away splits</h3><table class="small">
-<tr><td class="muted">Home PPG</td><td class="num">{f.get('home_ppg', 0):.2f}</td>
-<td class="muted">Away PPG</td><td class="num">{f.get('away_ppg', 0):.2f}</td></tr>
-<tr><td class="muted">Home goals for/against</td><td class="num">{f.get('home_gf_pg', 0):.2f} / {f.get('home_ga_pg', 0):.2f}</td>
-<td class="muted">Away</td><td class="num">{f.get('away_gf_pg', 0):.2f} / {f.get('away_ga_pg', 0):.2f}</td></tr>
+<tr><td class="muted">Home PPG</td><td class="num">{(_first_finite(f, 'home_ppg_eb', 'home_ppg', default=0.0) or 0.0):.2f}</td>
+<td class="muted">Away PPG</td><td class="num">{(_first_finite(f, 'away_ppg_eb', 'away_ppg', default=0.0) or 0.0):.2f}</td></tr>
+<tr><td class="muted">Home goals for/against</td><td class="num">{(_first_finite(f, 'home_gf_eb', 'home_gf_pg', default=0.0) or 0.0):.2f} / {(_first_finite(f, 'home_ga_eb', 'home_ga_pg', default=0.0) or 0.0):.2f}</td>
+<td class="muted">Away</td><td class="num">{(_first_finite(f, 'away_gf_eb', 'away_gf_pg', default=0.0) or 0.0):.2f} / {(_first_finite(f, 'away_ga_eb', 'away_ga_pg', default=0.0) or 0.0):.2f}</td></tr>
 </table></div>
 <div class="card stat-toggle"><h3>Attack / defense</h3><table class="small">
-<tr><td class="muted">Scored / game</td><td class="num" data-stat="season">{_fmt(f.get('gf_pg', 0), '.2f')}</td>
+<tr><td class="muted">Scored / game</td><td class="num" data-stat="season">{_fmt(_first_finite(f, 'gf_eb', 'gf_pg', default=0.0), '.2f')}</td>
 <td class="num" data-stat="last5">{_fmt(f.get('gf_pg_l5', 0), '.2f')}</td></tr>
-<tr><td class="muted">Conceded / game</td><td class="num" data-stat="season">{_fmt(f.get('ga_pg', 0), '.2f')}</td>
+<tr><td class="muted">Conceded / game</td><td class="num" data-stat="season">{_fmt(_first_finite(f, 'ga_eb', 'ga_pg', default=0.0), '.2f')}</td>
 <td class="num" data-stat="last5">{_fmt(f.get('ga_pg_l5', 0), '.2f')}</td></tr>
-<tr><td class="muted">Shot dominance</td><td class="num">{_fmt(f.get('shot_diff_pg'), '+.1f')}</td></tr>
-<tr><td class="muted">Shots on target</td><td class="num">{_fmt(f.get('sot_pg'), '.1f')}/g</td></tr>
-<tr><td class="muted">Clean sheets</td><td class="num">{pct(f.get('cs_rate', 0))}</td></tr>
-<tr><td class="muted">Failed to score</td><td class="num">{pct(f.get('fts_rate', 0))}</td></tr>
-<tr><td class="muted">Discipline</td><td class="num">{_fmt(f.get('fouls_pg'), '.1f')} fouls/g &middot; {_fmt(f.get('cards_pg'), '.1f')} cards/g</td></tr>
+<tr><td class="muted">Shot dominance</td><td class="num">{_fmt(_first_finite(f, 'shot_diff_ewma', 'shot_diff_eb', 'shot_diff_pg'), '+.1f')}</td></tr>
+<tr><td class="muted">Shots on target</td><td class="num">{_fmt(_first_finite(f, 'sot_ewma', 'sot_eb', 'sot_pg'), '.1f')}/g</td></tr>
+<tr><td class="muted">Clean sheets</td><td class="num">{pct(_first_finite(f, 'cs_rate_eb', 'cs_rate', default=0.0) or 0.0)}</td></tr>
+<tr><td class="muted">Failed to score</td><td class="num">{pct(_first_finite(f, 'fts_rate_eb', 'fts_rate', default=0.0) or 0.0)}</td></tr>
+<tr><td class="muted">Discipline</td><td class="num">{_fmt(_first_finite(f, 'fouls_eb', 'fouls_pg'), '.1f')} fouls/g &middot; {_fmt(_first_finite(f, 'cards_eb', 'cards_pg'), '.1f')} cards/g</td></tr>
 </table></div></div>
 <div class="grid g2">{next_opp}{difficulty}</div>
 {_depth_html(team, f, depth.get(team, {}) if depth else {})}
@@ -2311,21 +2445,31 @@ def build_track_record(datas: dict[str, LeagueData], updated: str) -> str:
                             "<p class='muted'>Models not fitted yet.</p>")
             continue
         rows = ""
-        for model in ("poisson", "xgb_tiny", "xgb_reg", "xgb_base", "lgbm_a",
-                      "lgbm_b", "ensemble", "baseline"):
+        display_names = {
+            "poisson": "poisson (Dixon-Coles)",
+            "odds": "odds (Shin closing benchmark)",
+            "ensemble": "ensemble (log-pool)",
+        }
+        for model in ("poisson", "multinomial_ridge", "xgb_tiny", "xgb_reg",
+                      "xgb_base", "lgbm_a", "lgbm_b", "ensemble", "odds",
+                      "baseline"):
             m = wf.get(model, {})
-            if not m:
+            if not isinstance(m, dict) or m.get("logloss") is None:
                 continue
             star = " *" if wf.get("chosen_ml") == model else ""
-            rows += (f"<tr><td>{esc(model)}{star}</td>"
+            label = display_names.get(model, model)
+            rows += (f"<tr><td>{esc(label)}{star}</td>"
                      f"<td class='num'>{m.get('logloss', 0):.4f}</td>"
                      f"<td class='num'>{pct(m.get('accuracy', 0))}</td></tr>")
         ah = wf.get("always_home_accuracy")
         note = (f"<p class='small faint'>Always-pick-home accuracy: {pct(ah)}. "
-                f"Baseline log-loss uses each league's historical outcome rates. "
-                f"* = the ML config used for this league's headline probabilities.</p>"
+                f"ML configs train strictly on odds-free fundamentals; "
+                f"* = active ML config feeding the calibrated log-pool ensemble. "
+                f"Baseline uses each league's historical outcome rates; odds "
+                f"benchmark uses Shin de-vigged sharp closing odds.</p>"
                 if ah else "")
-        contenders = [m for m in ("poisson", "ensemble") if wf.get(m)]
+        contenders = [m for m in ("poisson", "ensemble")
+                      if isinstance(wf.get(m), dict) and wf[m].get("logloss") is not None]
         best = min(contenders, key=lambda m: wf[m]["logloss"])
         verdict = ("The ensemble beats the naive baseline here." if
                    wf[best]["logloss"] < wf["baseline"]["logloss"]
@@ -2382,8 +2526,9 @@ Lower log-loss is better. {esc(verdict)}</p>
                      "appear here as the season's predictions complete.</p>")
 
     body = ('<div class="hero"><h1>Track record</h1><p class="lede">'
-            'Every model scored walk-forward against a naive baseline. '
-            'No cherry-picking.</p></div>' + "".join(sections)
+            'Odds-free fundamentals and calibrated log-pool ensemble scored '
+            'walk-forward against a naive baseline and Shin de-vigged closing '
+            'odds. No cherry-picking.</p></div>' + "".join(sections)
             + _calibration_html() + ledger_html + live_html)
     return page_shell("Track record", body, updated=updated)
 
@@ -2400,15 +2545,20 @@ def build_model_insights(datas: dict[str, "LeagueData"], updated: str) -> str:
     """Per-league PAM feature-selection tables and the PAM-vs-full verdict."""
     from .pam_select import GROUP_LABELS, GROUP_ORDER
     sections = []
-    method = ('<p class="small muted">Feature groups are tested against '
+    method = ('<p class="small muted">Only causal, odds-free fundamentals enter '
+              'ML selection (closing market odds are held strictly as an '
+              'external benchmark, and near-term injury scaling is applied at '
+              'inference rather than tree-split on zero-in-train history). '
+              'Feature groups are tested against '
               'row-permuted decoy copies of themselves: each group is fitted '
               'alongside 5 shuffled copies, and it "wins" a round when its '
               'real features carry more model importance than every copy. '
               'A group is kept when it wins at least 60% of 20 rounds. '
               'Stability is the Jaccard similarity of the kept sets on two '
-              'halves of the data. The kept set trains the final ML model '
-              'only if it beats the full feature set walk-forward; otherwise '
-              'the full set stays.</p>')
+              'halves of the data (sample weights normalized per half). The kept '
+              'set trains the final ML model only if the best ML config on it '
+              'beats the best ML config on the full feature set walk-forward; '
+              'otherwise the full set stays.</p>')
     for league in settings.league_order:
         pam_path = settings.data_dir / f"pam_selection_{league}.json"
         fm = ((datas[league].params or {}).get("feature_mask") or {})
@@ -2440,7 +2590,19 @@ def build_model_insights(datas: dict[str, "LeagueData"], updated: str) -> str:
                        "final model." if fm.get("source") == "pam"
                        else "The full feature set won walk-forward, so it "
                             "trains the final model.")
-            comp = (f"<p class='small'>Walk-forward log-loss, xgb_tiny: "
+            pam_ml = cmp_.get("pam_best_ml")
+            full_ml = cmp_.get("full_best_ml")
+            if pam_ml and full_ml and pam_ml != full_ml:
+                ml_txt = f"selected {esc(pam_ml)} vs full {esc(full_ml)}"
+            else:
+                ml_name = (
+                    pam_ml
+                    or cmp_.get("chosen_ml")
+                    or (datas[league].params or {}).get("chosen_ml")
+                    or "best ML"
+                )
+                ml_txt = esc(ml_name)
+            comp = (f"<p class='small'>Walk-forward log-loss ({ml_txt}): "
                     f"selected features <b>{cmp_['pam_logloss']:.4f}</b> vs "
                     f"full set <b>{cmp_['full_logloss']:.4f}</b>. {verdict}</p>")
         else:
@@ -2467,7 +2629,7 @@ def build_methodology(datas: dict[str, "LeagueData"], updated: str) -> str:
 
     # Per-league Dixon-Coles params.
     dc_rows = []
-    ens_w = {}
+    pool_bits = []
     ml_cfgs = {}
     for league in settings.league_order:
         p = (datas[league].params or {})
@@ -2478,10 +2640,22 @@ def build_methodology(datas: dict[str, "LeagueData"], updated: str) -> str:
             f"<td class='num'>{dc.get('home_adv', 0):.3f}</td>"
             f"<td class='num'>{dc.get('rho', 0):+.3f}</td>"
             f"<td class='num muted'>{dc.get('n_matches', 0):,}</td></tr>")
-        if league == "pl":
-            ens_w = p.get("ensemble_weights", {})
-        ml_cfgs[LEAGUE_NAMES[league]] = p.get("chosen_ml", "gradient boosting")
+        lp = p.get("log_pool") or p.get("ensemble_weights") or {}
+        if "w_dc" in lp and "w_ml" in lp:
+            pool_bits.append(
+                f"{LEAGUE_NAMES[league]}: w_dc={float(lp['w_dc']):.2f}, w_ml={float(lp['w_ml']):.2f}"
+            )
+        elif "dc" in lp and "ml" in lp:
+            pool_bits.append(
+                f"{LEAGUE_NAMES[league]}: w_dc={float(lp['dc']):.2f}, w_ml={float(lp['ml']):.2f}"
+            )
+        ml_cfgs[LEAGUE_NAMES[league]] = _ml_display_name(p.get("chosen_ml"))
     ml_note = ", ".join(f"{lg}: {esc(cfg)}" for lg, cfg in ml_cfgs.items())
+    pool_note = (
+        "; ".join(esc(b) for b in pool_bits)
+        if pool_bits
+        else "fitted causally per league on inner walk-forward OOF predictions"
+    )
     dc_table = (f"<table><tr><th>League</th>"
                 f"<th class='num'>Time decay (xi)</th>"
                 f"<th class='num'>Home advantage</th>"
@@ -2529,54 +2703,70 @@ def build_methodology(datas: dict[str, "LeagueData"], updated: str) -> str:
                   f"<th class='num'>Market RPS</th></tr>"
                   f"{''.join(eval_rows)}</table>")
 
-    w_ml = ens_w.get("ml", 0.6) if ens_w else 0.6
-    w_dc = ens_w.get("dc", 0.4) if ens_w else 0.4
     body = f"""<div class="hero"><h1>Methodology</h1>
-<p class="lede">How the predictions are made, what goes in, how they score,
-and where they fall short.</p></div>
+<p class="lede">Odds-free fundamentals, Dixon-Coles goal modeling, and
+out-of-fold log-pool calibration &mdash; scored against a Shin de-vigged
+closing-odds benchmark.</p></div>
 
 <h2>The model</h2>
 <div class="card"><p style="margin-top:0">Each league is fitted separately.
-Two models run side by side and are blended into one headline probability:</p>
+Two odds-free models run side by side and are combined via a calibrated
+logarithmic opinion pool:</p>
 <ul>
-<li><b>Dixon-Coles Poisson.</b> A per-league Poisson goal model with a time
-decay parameter (recent matches weigh more), an estimated home advantage,
-and a rho term adjusting for correlated low scores. Fitted by maximum
-likelihood on the finished fixtures.</li>
-<li><b>Gradient boosting.</b> Trained on the selected feature set from
-permutation-assisted selection (PAM), which keeps only feature groups that
-beat shuffled decoy copies. Config per league: {ml_note}.</li>
-<li><b>Ensemble.</b> The headline probability is {w_ml:g} x ML plus
-{w_dc:g} x Dixon-Coles. The weights are fixed, not tuned per matchday.</li>
+<li><b>Dixon-Coles Poisson.</b> A per-league bivariate goal model with normalized
+time-decay weights (xi selected inside each fold's history), L2 shrinkage on
+team attack/defense parameters plus a promoted-team empirical prior, an
+estimated home advantage, and the exact Dixon-Coles low-score correlation
+correction (rho).</li>
+<li><b>Odds-free fundamentals ML.</b> Trained strictly on causal lagged match
+fundamentals &mdash; never on closing betting odds or zero-in-train injury
+columns. Candidate models (regularized multinomial ridge regression, XGBoost,
+and LightGBM) are compared across both full and PAM-selected feature sets.
+Active config per league: {ml_note}.</li>
+<li><b>Calibrated log-pool ensemble.</b> Headline 1X2 probabilities come from
+a regularized multinomial logarithmic opinion pool
+(<code>softmax(w_dc * log(p_dc) + w_ml * log(p_ml) + b)</code>) fitted
+strictly on causal inner out-of-fold predictions per league ({pool_note}).</li>
+<li><b>Season simulations.</b> 10,000 Monte Carlo season run-outs sample exact
+scorelines from each fixture's Dixon-Coles grid reshaped to match the
+calibrated ensemble 1X2 marginals.</li>
 </ul></div>
 
 <h2>Inputs</h2>
 <div class="card"><ul style="margin:0">{feat_items}</ul>
-<p class="small muted" style="margin-bottom:0">Team news aggregates FPL (PL),
-SportsGambler, and Transfermarkt across all 5 leagues; UCL and UEL histories
-feed rest days and 14-day congestion load; ESPN rosters/lineups track squad
-form and goalkeeper save rate. Forecasts freeze before kickoff; ledgers keep
-every miss.</p></div>
+<p class="small muted" style="margin-bottom:0">Includes Empirical-Bayes
+season-shrunk rates (prior weight K=6), cross-season EWMA (half-life 15
+matches), causal opponent-adjusted goal/SoT ratings, Wheatcroft GAP corner
+ratings, dynamic Pi-ratings, and inter-season mean-reverting Elo. Team news
+aggregates FPL (PL), SportsGambler, and Transfermarkt across all 5 leagues and
+scales expected goals only within a 21-day kickoff horizon; UCL/UEL histories
+feed rest days, 14-day load, and bounded European recency (days capped at 90);
+ESPN rosters/lineups track squad form and goalkeeper save rate. Forecasts freeze
+before kickoff; ledgers keep every miss.</p></div>
 
 <h2>Dixon-Coles parameters</h2>
 {dc_table}
 <p class="small muted">Xi is the per-day time decay; home advantage and rho
-are on the goal scale. Fitted on all finished fixtures in the data window.</p>
+are on the goal scale. Fitted on all finished fixtures in the data window with
+L2 regularization.</p>
 
 <h2>Evaluation</h2>
 {eval_table}
 <p class="small muted">Walk-forward (time-series split) on all finished
 fixtures. Lower is better for log-loss, Brier and RPS. The market benchmark
-is de-vigged closing odds: the raw home/draw/away odds with the bookmaker
-margin removed, scored on the same walk-forward splits. See the
+uses Shin (2014) de-vigged sharp closing odds (prioritizing Betfair Exchange
+BFECH, Pinnacle PSCH, AvgCH, and B365CH to remove favorite-longshot bias),
+scored strictly as an external benchmark on the same walk-forward splits and
+excluded from ML training. See the
 <a href="{{BASE}}/track-record.html">track record</a> page for per-model
 tables and calibration by confidence bucket.</p>
 
 <h2>Honest limitations</h2>
 <div class="limit"><ul style="margin:0">
 <li><b>The market is a hard benchmark.</b>
-{" ".join(esc(n) for n in notes) if notes else "The de-vigged market odds score close to the ensemble on most leagues."}
-Odds compilers see team sheets, weather and late money; this model does not.</li>
+{" ".join(esc(n) for n in notes) if notes else "Shin de-vigged closing odds remain a strong benchmark on most leagues."}
+Odds compilers see confirmed team sheets, weather and late market information;
+our fundamentals models stay odds-free.</li>
 <li><b>Feature selection stability varies.</b> PAM selection run on two
 chronological halves of the data can pick different sparse subsets under
 correlation, so treat individual "kept" group draws carefully. See

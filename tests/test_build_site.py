@@ -166,3 +166,303 @@ def test_build_europe_filters_to_top5_ucl_uel(tmp_path, monkeypatch):
     ]) + "\n")
     html = build_site.build_europe({}, "2026-11-25")
     assert "Arsenal" in html and "Roma" in html and "Champions League" in html and "Europa League" in html
+
+
+def test_dvc_yaml_valid_and_pam_before_fit():
+    import yaml
+
+    doc = yaml.safe_load((cfg.settings.repo_root / "dvc.yaml").read_text())
+    stages = doc["stages"]
+    order = list(stages.keys())
+    assert order.index("features") < order.index("pam_select") < order.index("fit")
+
+    pam_deps = set(stages["pam_select"]["deps"])
+    assert "etl/features.py" in pam_deps
+    assert "etl/pam_select.py" in pam_deps
+    assert "data/features_pl.csv" in pam_deps
+
+    pam_outs = set(stages["pam_select"]["outs"])
+    fit_deps = set(stages["fit"]["deps"])
+    for lg in cfg.settings.league_order:
+        assert f"data/pam_selection_{lg}.json" in pam_outs
+        assert f"data/pam_selection_{lg}.json" in fit_deps
+
+
+def _seed_refresh_dir(tmp_path, feature_logic_ver="v2abcdef1234",
+                      params_ver="v2abcdef1234", pam_ver="v2abcdef1234",
+                      pam_cols=("h_gf_pg", "a_gf_pg"),
+                      csv_cols=("fixture_id", "h_gf_pg", "a_gf_pg"),
+                      missing_pam=()):
+    from datetime import datetime, timezone
+    now_iso = datetime.now(timezone.utc).isoformat()
+    for lg in cfg.settings.league_order:
+        pd.DataFrame([{
+            "fixture_id": f"{lg}_1", "date": "2026-10-10", "season": "2026",
+            "home": "A", "away": "B", "home_goals": 1, "away_goals": 0, "status": "finished",
+        }]).to_csv(tmp_path / f"fixtures_{lg}.csv", index=False)
+        pd.DataFrame(columns=list(csv_cols)).to_csv(tmp_path / f"features_{lg}.csv", index=False)
+        (tmp_path / f"features_{lg}.meta.json").write_text(json.dumps({
+            "feature_logic_version": feature_logic_ver,
+        }))
+        (tmp_path / f"params_{lg}.json").write_text(json.dumps({
+            "feature_logic_version": params_ver,
+            "feature_set_version": params_ver[:8],
+        }))
+        (tmp_path / f"calibration_{lg}.json").write_text(json.dumps({
+            "computed_at": now_iso,
+        }))
+        if lg not in missing_pam:
+            pam_payload = {
+                "computed_at": now_iso,
+                "groups": {"attack_defense": list(pam_cols)},
+            }
+            if pam_ver is not None:
+                pam_payload["feature_set_version"] = pam_ver[:8]
+                pam_payload["feature_logic_version"] = pam_ver
+            (tmp_path / f"pam_selection_{lg}.json").write_text(json.dumps(pam_payload))
+
+
+def test_refresh_runs_pam_select_before_fit_when_feature_version_changes(tmp_path, monkeypatch):
+    import argparse
+    from etl import refresh
+
+    _seed_refresh_dir(
+        tmp_path,
+        feature_logic_ver="newver123456",
+        params_ver="oldver000000",
+        pam_ver="oldver000000",
+    )
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    calls = []
+    monkeypatch.setattr(refresh, "write_manifest", lambda: {})
+    monkeypatch.setattr(refresh, "run_module", lambda cmd: calls.append(list(cmd)))
+
+    code, _ = refresh._refresh(argparse.Namespace(force=True))
+    assert code == 0
+
+    modules = [c[0] for c in calls]
+    assert "pam_select" in modules
+    assert modules.index("features") < modules.index("pam_select") < modules.index("fit")
+    pam_cmd = calls[modules.index("pam_select")]
+    assert "--leagues" in pam_cmd
+    for lg in cfg.settings.league_order:
+        assert lg in pam_cmd
+    fit_cmd = calls[modules.index("fit")]
+    assert "--skip-walkforward" not in fit_cmd
+
+
+def test_refresh_skips_pam_select_when_fresh_and_matching_version(tmp_path, monkeypatch):
+    import argparse
+    from etl import refresh
+
+    _seed_refresh_dir(tmp_path)
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    calls = []
+    monkeypatch.setattr(refresh, "write_manifest", lambda: {})
+    monkeypatch.setattr(refresh, "run_module", lambda cmd: calls.append(list(cmd)))
+
+    code, _ = refresh._refresh(argparse.Namespace(force=True))
+    assert code == 0
+
+    modules = [c[0] for c in calls]
+    assert "pam_select" not in modules
+    fit_cmd = calls[modules.index("fit")]
+    assert "--skip-walkforward" in fit_cmd
+
+
+def test_refresh_runs_pam_select_only_for_missing_league(tmp_path, monkeypatch):
+    import argparse
+    from etl import refresh
+
+    _seed_refresh_dir(tmp_path, missing_pam=("pl",))
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    calls = []
+    monkeypatch.setattr(refresh, "write_manifest", lambda: {})
+    monkeypatch.setattr(refresh, "run_module", lambda cmd: calls.append(list(cmd)))
+
+    refresh._refresh(argparse.Namespace(force=True))
+    modules = [c[0] for c in calls]
+    pam_cmd = calls[modules.index("pam_select")]
+    assert pam_cmd == ["pam_select", "--leagues", "pl"]
+    fit_cmd = calls[modules.index("fit")]
+    assert "--skip-walkforward" not in fit_cmd
+
+
+def _seed_site_league(tmp_path, league="pl", params=None, team_news=None, pam=None):
+    pd.DataFrame([
+        {"fixture_id": "f_fin", "date": "2026-10-10", "season": "2026",
+         "home": "Arsenal", "away": "Chelsea", "home_goals": 2, "away_goals": 1, "status": "finished"},
+        {"fixture_id": "f_up", "date": "2026-10-25", "season": "2026",
+         "home": "Arsenal", "away": "Chelsea", "home_goals": None, "away_goals": None, "status": "scheduled"},
+    ]).to_csv(tmp_path / f"fixtures_{league}.csv", index=False)
+    pd.DataFrame([
+        {"fixture_id": "f_fin", "season": "2026", "home": "Arsenal", "away": "Chelsea"},
+    ]).to_csv(tmp_path / f"features_{league}.csv", index=False)
+    (tmp_path / f"h2h_{league}.json").write_text("{}")
+    if params is not None:
+        (tmp_path / f"params_{league}.json").write_text(json.dumps(params))
+    if team_news is not None:
+        (tmp_path / f"team_news_{league}.json").write_text(json.dumps(team_news))
+    if pam is not None:
+        (tmp_path / f"pam_selection_{league}.json").write_text(json.dumps(pam))
+
+
+def test_build_fixture_what_to_expect_prefers_shrunk_ewma_and_injury_ctx(tmp_path, monkeypatch):
+    from etl import build_site
+
+    _seed_site_league(
+        tmp_path,
+        league="pl",
+        params={"chosen_ml": "multinomial_ridge"},
+        team_news={
+            "source": "FPL",
+            "teams": {
+                "Arsenal": {
+                    "out": [{"player": "Bukayo Saka", "kind": "injured", "regular_starter": True}],
+                    "doubtful": [],
+                    "drag_att": 0.12,
+                    "drag_def": 0.0,
+                }
+            },
+        },
+    )
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    ld = LeagueData("pl")
+    row = pd.Series({
+        "fixture_id": "f_up", "date": "2026-10-25", "home": "Arsenal", "away": "Chelsea",
+        "p_home_poisson": 0.50, "p_draw_poisson": 0.25, "p_away_poisson": 0.25,
+        "p_home_ml": 0.55, "p_draw_ml": 0.25, "p_away_ml": 0.20,
+        "p_home_ens": 0.53, "p_draw_ens": 0.25, "p_away_ens": 0.22,
+        "xg_home": 1.75, "xg_away": 1.05,
+    })
+
+    # New feature columns present (season-shrunk, EWMA, opp-adj, ctx_inj_*, capped euro=90).
+    feats_new = {
+        "h_gf_eb": 1.85, "a_ga_eb": 1.12,
+        "h_gf_ewma": 1.92, "a_ga_ewma": 1.05,
+        "h_opp_att_goals": 0.41, "a_opp_def_goals": -0.18,
+        "h_shot_diff_ewma": 4.2, "a_shot_diff_ewma": -1.1,
+        "h_xg_proxy_ewma": 1.88, "a_xg_proxy_ewma": 1.04,
+        "h_euro_days_since": 90, "a_euro_days_since": 90,
+        "ctx_inj_att_home": 0.12, "ctx_inj_def_home": 0.0, "ctx_key_abs_home": 2,
+        "ctx_inj_att_away": 0.0, "ctx_inj_def_away": 0.0, "ctx_key_abs_away": 0,
+        "ctx_games14_home": 2, "ctx_games14_away": 1,
+        "ctx_gk_save_home": 0.74, "ctx_gk_save_away": 0.69,
+        "h_squad_top3_ga_l5": 5, "a_squad_top3_ga_l5": 3,
+    }
+    html_new = build_site.build_fixture("pl", ld, row, feats_new, "2026-10-20")
+    assert "season-shrunk" in html_new
+    assert "1.85" in html_new and "1.12" in html_new
+    assert "EWMA 1.92 vs 1.05" in html_new
+    assert "opp-adj +0.41 / -0.18" in html_new
+    assert "xG proxy" in html_new
+    assert "att -12%" in html_new and "2 key out" in html_new
+    assert "Multinomial Ridge" in html_new
+    assert "European congestion" not in html_new  # capped at 90 must not trigger alert
+    import re
+    assert not re.search(r"\bnan\b", html_new.lower())
+
+    # Distant (>21d) fixture where ctx_inj_att_home is gated to 0.0 while team_news has drag_att=0.12.
+    feats_far = dict(feats_new, ctx_inj_att_home=0.0, ctx_key_abs_home=0)
+    html_far = build_site.build_fixture("pl", ld, row, feats_far, "2026-10-20")
+    assert "0% match scaling" in html_far
+
+    # Legacy fallback when feats omits new cols and latest_team_features only has legacy keys.
+    monkeypatch.setattr(ld, "latest_team_features", lambda t: {
+        "gf_pg_l5": 1.40 if t == "Arsenal" else 1.00,
+        "ga_pg_l5": 0.80 if t == "Arsenal" else 1.60,
+        "shot_diff_pg": 2.0,
+    })
+    html_legacy = build_site.build_fixture("pl", ld, row, {
+        "h_injury_drag_att": 0.08, "h_injury_drag_def": 0.0, "h_key_absences": 1,
+    }, "2026-10-20")
+    assert "1.40" in html_legacy and "1.60" in html_legacy and "last-5" in html_legacy
+    assert "att -8%" in html_legacy and "1 key out" in html_legacy
+
+
+def test_build_track_record_methodology_and_insights_reflect_log_pool_and_ridge(tmp_path, monkeypatch):
+    from etl import build_site
+
+    params = {
+        "chosen_ml": "multinomial_ridge",
+        "log_pool": {"method": "log_pool", "w_dc": 0.45, "w_ml": 0.55, "b": [0.0, 0.0, 0.0]},
+        "dc": {"xi": 0.002, "home_adv": 0.31, "rho": -0.06, "n_matches": 1000},
+        "feature_mask": {
+            "source": "pam",
+            "pam_compare": {
+                "pam_best_ml": "multinomial_ridge",
+                "full_best_ml": "xgb_tiny",
+                "pam_logloss": 0.9912,
+                "full_logloss": 1.0234,
+                "pam_wins": True,
+            },
+        },
+        "walkforward": {
+            "poisson": {"logloss": 1.0100, "brier": 0.60, "rps": 0.21, "accuracy": 0.50},
+            "multinomial_ridge": {"logloss": 0.9912, "brier": 0.59, "rps": 0.20, "accuracy": 0.52},
+            "xgb_tiny": {"logloss": 1.0234, "brier": 0.61, "rps": 0.21, "accuracy": 0.49},
+            "ensemble": {"logloss": 0.9750, "brier": 0.58, "rps": 0.195, "accuracy": 0.54},
+            "odds": {"logloss": 0.9550, "brier": 0.56, "rps": 0.190, "accuracy": 0.55},
+            "baseline": {"logloss": 1.0700, "brier": 0.65, "rps": 0.23, "accuracy": 0.44},
+            "chosen_ml": "multinomial_ridge",
+            "always_home_accuracy": 0.44,
+        },
+    }
+    pam = {
+        "groups": {"elo_pi": ["h_elo", "a_elo", "pi_diff"]},
+        "selection_frequency": {"elo_pi": 0.95},
+        "selected_groups": ["elo_pi"],
+        "jaccard_stability": 0.85,
+    }
+    for lg in cfg.settings.league_order:
+        _seed_site_league(tmp_path, league=lg, params=params, pam=pam)
+
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    datas = {lg: LeagueData(lg) for lg in cfg.settings.league_order}
+
+    tr_html = build_site.build_track_record(datas, "2026-10-20")
+    assert "multinomial_ridge *" in tr_html
+    assert "odds (Shin closing benchmark)" in tr_html
+    assert "log-pool" in tr_html
+
+    meth_html = build_site.build_methodology(datas, "2026-10-20")
+    assert "w_dc=0.45, w_ml=0.55" in meth_html
+    assert "Multinomial Ridge" in meth_html
+    assert "Shin (2014)" in meth_html
+    assert "10,000 Monte Carlo" in meth_html
+
+    ins_html = build_site.build_model_insights(datas, "2026-10-20")
+    assert "selected multinomial_ridge vs full xgb_tiny" in ins_html
+    assert "0.9912" in ins_html and "1.0234" in ins_html
+
+
+def test_team_depth_data_passes_log_pool_calibrator(tmp_path, monkeypatch):
+    import numpy as np
+    from etl import build_site, fit
+
+    build_site._depth_cache.clear()
+    _seed_site_league(tmp_path, league="pl")
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    ld = LeagueData("pl")
+
+    class _DummyPoisson:
+        def predict_proba_df(self, df, cols):
+            return np.full((len(df), 3), [0.2, 0.3, 0.5])
+
+    class _DummyML:
+        def predict_proba(self, X):
+            return np.full((len(X), 3), [0.25, 0.25, 0.5])
+
+    cal = {"method": "log_pool", "w_dc": 0.4, "w_ml": 0.6, "b": [0.0, 0.0, 0.0]}
+    monkeypatch.setattr(fit, "load_models", lambda lg: (_DummyPoisson(), _DummyML(), [], {"log_pool": cal}))
+
+    seen = {}
+    def _fake_blend(p_dc, p_ml, calibrator=None):
+        seen["calibrator"] = calibrator
+        return 0.5 * p_dc + 0.5 * p_ml
+
+    monkeypatch.setattr(fit, "blend_ensemble", _fake_blend, raising=False)
+    out = build_site.team_depth_data(ld)
+    assert seen["calibrator"] == cal
+    assert out["Arsenal"]["exp_pts"] > 0
+    build_site._depth_cache.clear()
