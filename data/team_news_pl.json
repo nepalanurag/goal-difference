@@ -2,7 +2,7 @@
  "league": "pl",
  "source": "FPL API + SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-11-28T21:39:45.971646+00:00",
+ "fetched_at": "2026-11-29T21:39:51.175585+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Arsenal": {
@@ -48,52 +48,49 @@
      ],
      "expected_return": "2026-12-13",
      "matches": 7
-    },
-    {
-     "player": "Max Dowman",
-     "bucket": "out",
-     "kind": "suspended",
-     "position": "MID",
-     "matches": 2,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Red card (direct)",
-     "news": "Red card (direct)",
-     "expected_return": "2026-11-29",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 19
     }
    ],
    "doubtful": [
     {
      "player": "David Raya Martín",
-     "status": "d",
+     "status": "a",
      "kind": "doubtful",
      "bucket": "doubtful",
      "chance_this_round": 75,
-     "chance_next_round": 75,
-     "news": "Shoulder injury - 75% chance of playing",
-     "reason": "Shoulder injury - 75% chance of playing",
+     "chance_next_round": 100,
+     "news": "",
+     "reason": "",
      "regular_starter": true,
      "position": "GK",
-     "minutes": 969,
+     "minutes": 1059,
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-30",
-     "matches": 11
+      "FPL"
+     ]
+    },
+    {
+     "player": "Declan Rice",
+     "status": "d",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": 100,
+     "chance_next_round": 75,
+     "news": "Leg injury - 75% chance of playing",
+     "reason": "Leg injury - 75% chance of playing",
+     "regular_starter": true,
+     "position": "MID",
+     "minutes": 912,
+     "goals": 0,
+     "assists": 5,
+     "sources": [
+      "FPL"
+     ]
     }
    ],
-   "key_absences": 2,
-   "drag_att": 0.0857,
-   "drag_def": 0.0344
+   "key_absences": 3,
+   "drag_att": 0.0785,
+   "drag_def": 0.035
   },
   "Aston Villa": {
    "out": [
@@ -146,6 +143,24 @@
   },
   "Bournemouth": {
    "out": [
+    {
+     "player": "Justin Kluivert",
+     "status": "s",
+     "kind": "suspended",
+     "bucket": "out",
+     "chance_this_round": 100,
+     "chance_next_round": 0,
+     "news": "Suspended until 5 Dec",
+     "reason": "Suspended until 5 Dec",
+     "regular_starter": true,
+     "position": "MID",
+     "minutes": 616,
+     "goals": 3,
+     "assists": 2,
+     "sources": [
+      "FPL"
+     ]
+    },
     {
      "player": "Alex Tóth",
      "status": "i",
@@ -202,10 +217,8 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29"
+      "FPL"
+     ]
     }
    ],
    "doubtful": [
@@ -229,42 +242,25 @@
     },
     {
      "player": "Junior Kroupi",
-     "status": "d",
+     "status": "a",
      "kind": "doubtful",
      "bucket": "doubtful",
      "chance_this_round": 75,
-     "chance_next_round": 75,
-     "news": "Illness - 75% chance of playing",
-     "reason": "Illness - 75% chance of playing",
+     "chance_next_round": 100,
+     "news": "",
+     "reason": "",
      "regular_starter": false,
      "position": "MID",
-     "minutes": 68,
+     "minutes": 127,
      "goals": 0,
      "assists": 1,
      "sources": [
       "FPL"
      ]
-    },
-    {
-     "player": "Veljko Milosavljevic",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Knee",
-     "news": "Knee",
-     "expected_return": "2026-11-29",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
     }
    ],
-   "key_absences": 0,
-   "drag_att": 0.0,
+   "key_absences": 1,
+   "drag_att": 0.0943,
    "drag_def": 0.0
   },
   "Brentford": {
@@ -424,8 +420,10 @@
      "goals": 2,
      "assists": 0,
      "sources": [
-      "FPL"
-     ]
+      "FPL",
+      "SportsGambler"
+     ],
+     "matches": 9
     },
     {
      "player": "Yehor Yarmoliuk",
@@ -447,11 +445,29 @@
     }
    ],
    "key_absences": 1,
-   "drag_att": 0.0987,
+   "drag_att": 0.1126,
    "drag_def": 0.0648
   },
   "Brighton": {
    "out": [
+    {
+     "player": "Olivier Boscagli",
+     "status": "s",
+     "kind": "suspended",
+     "bucket": "out",
+     "chance_this_round": 75,
+     "chance_next_round": 0,
+     "news": "Suspended until 5 Dec",
+     "reason": "Suspended until 5 Dec",
+     "regular_starter": true,
+     "position": "DEF",
+     "minutes": 893,
+     "goals": 0,
+     "assists": 1,
+     "sources": [
+      "FPL"
+     ]
+    },
     {
      "player": "Costinha",
      "bucket": "out",
@@ -491,13 +507,13 @@
     },
     {
      "player": "João Pedro Loureiro da Costa",
-     "status": "s",
-     "kind": "suspended",
+     "status": "a",
+     "kind": "injured",
      "bucket": "out",
      "chance_this_round": 0,
-     "chance_next_round": 0,
-     "news": "Suspended until 2 Dec",
-     "reason": "Suspended until 2 Dec",
+     "chance_next_round": 100,
+     "news": "",
+     "reason": "",
      "regular_starter": false,
      "position": "DEF",
      "minutes": 442,
@@ -565,13 +581,13 @@
     },
     {
      "player": "Stefanos Tzimas",
-     "status": "i",
+     "status": "d",
      "kind": "injured",
      "bucket": "out",
      "chance_this_round": 0,
-     "chance_next_round": 0,
-     "news": "Knee injury - Unknown return date",
-     "reason": "Knee injury - Unknown return date",
+     "chance_next_round": 25,
+     "news": "Lack of match fitness - 25% chance of playing",
+     "reason": "Lack of match fitness - 25% chance of playing",
      "regular_starter": false,
      "position": "FWD",
      "minutes": 0,
@@ -606,46 +622,76 @@
    ],
    "doubtful": [
     {
-     "player": "Olivier Boscagli",
+     "player": "Lewis Dunk",
      "status": "d",
      "kind": "doubtful",
      "bucket": "doubtful",
-     "chance_this_round": 75,
-     "chance_next_round": 75,
-     "news": "Illness - 75% chance of playing",
-     "reason": "Illness - 75% chance of playing",
-     "regular_starter": true,
-     "position": "DEF",
-     "minutes": 848,
-     "goals": 0,
-     "assists": 1,
-     "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29",
-     "matches": 11
-    },
-    {
-     "player": "Jaouen Hadjam",
-     "status": "d",
-     "kind": "doubtful",
-     "bucket": "doubtful",
-     "chance_this_round": 75,
+     "chance_this_round": 100,
      "chance_next_round": 75,
      "news": "Unspecified injury - 75% chance of playing",
      "reason": "Unspecified injury - 75% chance of playing",
+     "regular_starter": true,
+     "position": "DEF",
+     "minutes": 839,
+     "goals": 1,
+     "assists": 0,
+     "sources": [
+      "FPL"
+     ]
+    },
+    {
+     "player": "Luka Vušković",
+     "status": "d",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": null,
+     "chance_next_round": 75,
+     "news": "Ankle injury - 75% chance of playing",
+     "reason": "Ankle injury - 75% chance of playing",
+     "regular_starter": true,
+     "position": "DEF",
+     "minutes": 1020,
+     "goals": 1,
+     "assists": 2,
+     "sources": [
+      "FPL"
+     ]
+    },
+    {
+     "player": "Jaouen Hadjam",
+     "status": "a",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": 75,
+     "chance_next_round": 100,
+     "news": "",
+     "reason": "",
      "regular_starter": false,
      "position": "DEF",
      "minutes": 37,
      "goals": 1,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29",
-     "matches": 3
+      "FPL"
+     ]
+    },
+    {
+     "player": "Mats Wieffer",
+     "status": "d",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": 100,
+     "chance_next_round": 75,
+     "news": "Ankle injury - 75% chance of playing",
+     "reason": "Ankle injury - 75% chance of playing",
+     "regular_starter": false,
+     "position": "DEF",
+     "minutes": 259,
+     "goals": 0,
+     "assists": 0,
+     "sources": [
+      "FPL"
+     ]
     },
     {
      "player": "Matt O'Riley",
@@ -666,9 +712,9 @@
      ]
     }
    ],
-   "key_absences": 1,
-   "drag_att": 0.0382,
-   "drag_def": 0.1551
+   "key_absences": 3,
+   "drag_att": 0.0367,
+   "drag_def": 0.2595
   },
   "Chelsea": {
    "out": [
@@ -986,13 +1032,13 @@
    "out": [
     {
      "player": "Yéremy Pino Santos",
-     "status": "s",
+     "status": "a",
      "kind": "suspended",
      "bucket": "out",
      "chance_this_round": 0,
-     "chance_next_round": 0,
-     "news": "Suspended until 2 Dec",
-     "reason": "Suspended until 2 Dec",
+     "chance_next_round": 100,
+     "news": "",
+     "reason": "Yellow cards",
      "regular_starter": true,
      "position": "MID",
      "minutes": 762,
@@ -1051,8 +1097,8 @@
      "bucket": "out",
      "chance_this_round": 0,
      "chance_next_round": 0,
-     "news": "Groin injury - Expected back 29 Nov",
-     "reason": "Groin injury - Expected back 29 Nov",
+     "news": "Groin injury - Expected back 2 Dec",
+     "reason": "Groin injury - Expected back 2 Dec",
      "regular_starter": false,
      "position": "MID",
      "minutes": 15,
@@ -1067,13 +1113,13 @@
     },
     {
      "player": "Jean-Philippe Mateta",
-     "status": "s",
+     "status": "a",
      "kind": "suspended",
      "bucket": "out",
      "chance_this_round": 0,
-     "chance_next_round": 0,
-     "news": "Suspended until 2 Dec",
-     "reason": "Suspended until 2 Dec",
+     "chance_next_round": 100,
+     "news": "",
+     "reason": "Red card (direct)",
      "regular_starter": false,
      "position": "FWD",
      "minutes": 164,
@@ -1093,8 +1139,8 @@
      "bucket": "out",
      "chance_this_round": 0,
      "chance_next_round": 0,
-     "news": "Calf injury - Expected back 29 Nov",
-     "reason": "Calf injury - Expected back 29 Nov",
+     "news": "Calf injury - Expected back 2 Dec",
+     "reason": "Calf injury - Expected back 2 Dec",
      "regular_starter": false,
      "position": "DEF",
      "minutes": 189,
@@ -1108,10 +1154,29 @@
      "matches": 4
     }
    ],
-   "doubtful": [],
-   "key_absences": 1,
-   "drag_att": 0.154,
-   "drag_def": 0.0228
+   "doubtful": [
+    {
+     "player": "Axel Disasi",
+     "status": "n",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": 100,
+     "chance_next_round": 0,
+     "news": "Ineligible to face parent club - Expected back 5 Dec",
+     "reason": "Ineligible to face parent club - Expected back 5 Dec",
+     "regular_starter": true,
+     "position": "DEF",
+     "minutes": 589,
+     "goals": 0,
+     "assists": 0,
+     "sources": [
+      "FPL"
+     ]
+    }
+   ],
+   "key_absences": 2,
+   "drag_att": 0.1361,
+   "drag_def": 0.0211
   },
   "Everton": {
    "out": [
@@ -1140,10 +1205,28 @@
    "doubtful": [],
    "key_absences": 1,
    "drag_att": 0.0,
-   "drag_def": 0.1025
+   "drag_def": 0.0964
   },
   "Fulham": {
    "out": [
+    {
+     "player": "Oscar Bobb",
+     "status": "i",
+     "kind": "injured",
+     "bucket": "out",
+     "chance_this_round": null,
+     "chance_next_round": 0,
+     "news": "Groin injury - Unknown return date",
+     "reason": "Groin injury - Unknown return date",
+     "regular_starter": true,
+     "position": "MID",
+     "minutes": 805,
+     "goals": 1,
+     "assists": 1,
+     "sources": [
+      "FPL"
+     ]
+    },
     {
      "player": "Benjamin Lecomte",
      "status": "i",
@@ -1179,11 +1262,8 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29",
-     "matches": 4
+      "FPL"
+     ]
     },
     {
      "player": "Joachim Andersen",
@@ -1208,9 +1288,9 @@
     }
    ],
    "doubtful": [],
-   "key_absences": 0,
-   "drag_att": 0.0026,
-   "drag_def": 0.0204
+   "key_absences": 1,
+   "drag_att": 0.0903,
+   "drag_def": 0.019
   },
   "Hull City": {
    "out": [
@@ -1254,26 +1334,6 @@
      ],
      "expected_return": "2026-12-14",
      "matches": 5
-    },
-    {
-     "player": "Ilyas Ansah",
-     "status": "d",
-     "kind": "injured",
-     "bucket": "out",
-     "chance_this_round": 50,
-     "chance_next_round": 50,
-     "news": "Back injury - 50% chance of playing",
-     "reason": "Back injury - 50% chance of playing",
-     "regular_starter": false,
-     "position": "FWD",
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-12-14"
     },
     {
      "player": "Joe Gelhardt",
@@ -1355,10 +1415,8 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29"
+      "FPL"
+     ]
     },
     {
      "player": "Darko Gyabi",
@@ -1375,14 +1433,30 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29"
+      "FPL"
+     ]
+    },
+    {
+     "player": "Ilyas Ansah",
+     "status": "a",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": 50,
+     "chance_next_round": 100,
+     "news": "",
+     "reason": "",
+     "regular_starter": false,
+     "position": "FWD",
+     "minutes": 6,
+     "goals": 0,
+     "assists": 0,
+     "sources": [
+      "FPL"
+     ]
     }
    ],
    "key_absences": 0,
-   "drag_att": 0.0906,
+   "drag_att": 0.0797,
    "drag_def": 0.0
   },
   "Ipswich Town": {
@@ -1557,36 +1631,30 @@
      "goals": 0,
      "assists": 1,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29",
-     "matches": 7
+      "FPL"
+     ]
     },
     {
      "player": "Victor Munoz",
-     "status": "d",
+     "status": "a",
      "kind": "doubtful",
      "bucket": "doubtful",
      "chance_this_round": 75,
-     "chance_next_round": 75,
-     "news": "Knee injury - 75% chance of playing",
-     "reason": "Knee injury - 75% chance of playing",
+     "chance_next_round": 100,
+     "news": "",
+     "reason": "",
      "regular_starter": false,
      "position": "MID",
-     "minutes": 473,
+     "minutes": 489,
      "goals": 3,
      "assists": 1,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29",
-     "matches": 10
+      "FPL"
+     ]
     }
    ],
    "key_absences": 1,
-   "drag_att": 0.1304,
+   "drag_att": 0.1218,
    "drag_def": 0.0
   },
   "Man City": {
@@ -1600,7 +1668,7 @@
      "chance_next_round": 0,
      "news": "Knee injury - Expected back 2 Dec",
      "reason": "Knee injury - Expected back 2 Dec",
-     "regular_starter": true,
+     "regular_starter": false,
      "position": "MID",
      "minutes": 553,
      "goals": 2,
@@ -1628,12 +1696,12 @@
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 91
+     "minutes": 104
     }
    ],
    "doubtful": [],
-   "key_absences": 1,
-   "drag_att": 0.1021,
+   "key_absences": 0,
+   "drag_att": 0.0944,
    "drag_def": 0.0
   },
   "Man United": {
@@ -1842,29 +1910,62 @@
    "doubtful": [
     {
      "player": "Lewis Hall",
-     "status": "d",
+     "status": "a",
      "kind": "doubtful",
      "bucket": "doubtful",
      "chance_this_round": 75,
-     "chance_next_round": 75,
-     "news": "Unspecified injury - 75% chance of playing",
-     "reason": "Unspecified injury - 75% chance of playing",
+     "chance_next_round": 100,
+     "news": "",
+     "reason": "",
      "regular_starter": true,
      "position": "DEF",
-     "minutes": 989,
+     "minutes": 1079,
      "goals": 1,
      "assists": 1,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29",
-     "matches": 11
+      "FPL"
+     ]
+    },
+    {
+     "player": "Matias Fernandez-Pardo",
+     "status": "d",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": 100,
+     "chance_next_round": 75,
+     "news": "Unspecified injury - 75% chance of playing",
+     "reason": "Unspecified injury - 75% chance of playing",
+     "regular_starter": false,
+     "position": "FWD",
+     "minutes": 318,
+     "goals": 0,
+     "assists": 0,
+     "sources": [
+      "FPL"
+     ]
+    },
+    {
+     "player": "Sean Steur",
+     "status": "d",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": null,
+     "chance_next_round": 75,
+     "news": "Illness - 75% chance of playing",
+     "reason": "Illness - 75% chance of playing",
+     "regular_starter": false,
+     "position": "MID",
+     "minutes": 372,
+     "goals": 0,
+     "assists": 0,
+     "sources": [
+      "FPL"
+     ]
     }
    ],
    "key_absences": 1,
-   "drag_att": 0.0427,
-   "drag_def": 0.0305
+   "drag_att": 0.0514,
+   "drag_def": 0.031
   },
   "Nott'm Forest": {
    "out": [
@@ -1960,6 +2061,24 @@
      "matches": 10
     },
     {
+     "player": "Thomas Meunier",
+     "status": "s",
+     "kind": "suspended",
+     "bucket": "out",
+     "chance_this_round": 100,
+     "chance_next_round": 0,
+     "news": "Suspended until 20 Dec",
+     "reason": "Suspended until 20 Dec",
+     "regular_starter": true,
+     "position": "DEF",
+     "minutes": 635,
+     "goals": 0,
+     "assists": 1,
+     "sources": [
+      "FPL"
+     ]
+    },
+    {
      "player": "Daniel Ballard",
      "status": "i",
      "kind": "injured",
@@ -2003,13 +2122,13 @@
     },
     {
      "player": "Kevin Danso",
-     "status": "n",
+     "status": "a",
      "kind": "injured",
      "bucket": "out",
      "chance_this_round": 0,
-     "chance_next_round": 0,
-     "news": "Ineligible to face parent club - Expected back 2 Dec",
-     "reason": "Ineligible to face parent club - Expected back 2 Dec",
+     "chance_next_round": 100,
+     "news": "",
+     "reason": "",
      "regular_starter": false,
      "position": "DEF",
      "minutes": 376,
@@ -2043,61 +2162,40 @@
    ],
    "doubtful": [
     {
-     "player": "Dayann Méthalie",
+     "player": "Enzo Le Fée",
      "status": "d",
      "kind": "doubtful",
      "bucket": "doubtful",
+     "chance_this_round": null,
+     "chance_next_round": 25,
+     "news": "Knee injury - 25% chance of playing",
+     "reason": "Knee injury - 25% chance of playing",
+     "regular_starter": true,
+     "position": "MID",
+     "minutes": 1021,
+     "goals": 3,
+     "assists": 1,
+     "sources": [
+      "FPL"
+     ]
+    },
+    {
+     "player": "Dayann Méthalie",
+     "status": "a",
+     "kind": "doubtful",
+     "bucket": "doubtful",
      "chance_this_round": 75,
-     "chance_next_round": 75,
-     "news": "Illness - 75% chance of playing",
-     "reason": "Illness - 75% chance of playing",
+     "chance_next_round": 100,
+     "news": "",
+     "reason": "",
      "regular_starter": false,
      "position": "DEF",
      "minutes": 107,
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29",
-     "matches": 2
-    },
-    {
-     "player": "Juan Riquelme Angulo",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 1,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Knock",
-     "news": "Knock",
-     "expected_return": "2026-11-29",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 9
-    },
-    {
-     "player": "Omar Alderete",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 4,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2026-11-29",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 209
+      "FPL"
+     ]
     },
     {
      "player": "Simon Adingra",
@@ -2117,9 +2215,9 @@
      ]
     }
    ],
-   "key_absences": 2,
-   "drag_att": 0.2585,
-   "drag_def": 0.112
+   "key_absences": 4,
+   "drag_att": 0.3268,
+   "drag_def": 0.1636
   },
   "Tottenham": {
    "out": [
@@ -2132,7 +2230,7 @@
      "chance_next_round": 0,
      "news": "Ankle injury - Expected back 6 Dec",
      "reason": "Ankle injury - Expected back 6 Dec",
-     "regular_starter": true,
+     "regular_starter": false,
      "position": "MID",
      "minutes": 477,
      "goals": 1,
@@ -2241,24 +2339,6 @@
    ],
    "doubtful": [
     {
-     "player": "Sandro Tonali",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 10,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Illness",
-     "news": "Illness",
-     "expected_return": "2026-11-29",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 877
-    },
-    {
      "player": "Kevin Danso",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -2290,11 +2370,8 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29",
-     "matches": 5
+      "FPL"
+     ]
     },
     {
      "player": "Savio",
@@ -2328,16 +2405,13 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-11-29",
-     "matches": 2
+      "FPL"
+     ]
     }
    ],
-   "key_absences": 2,
-   "drag_att": 0.1423,
-   "drag_def": 0.0237
+   "key_absences": 0,
+   "drag_att": 0.0869,
+   "drag_def": 0.0215
   }
  }
 }

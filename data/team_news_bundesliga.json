@@ -2,7 +2,7 @@
  "league": "bundesliga",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-11-28T21:39:46.099641+00:00",
+ "fetched_at": "2026-11-29T21:39:52.352198+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Augsburg": {
@@ -43,23 +43,6 @@
     }
    ],
    "doubtful": [
-    {
-     "player": "Calvin Brackelmann",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 7,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Head",
-     "news": "Head",
-     "expected_return": "2026-11-29",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
     {
      "player": "Chrislain Matsima",
      "bucket": "doubtful",
@@ -146,9 +129,9 @@
      ]
     }
    ],
-   "key_absences": 3,
+   "key_absences": 2,
    "drag_att": 0.0368,
-   "drag_def": 0.1296
+   "drag_def": 0.0972
   },
   "Bayern Munich": {
    "out": [
@@ -163,6 +146,23 @@
      "reason": "Ankle",
      "news": "Ankle",
      "expected_return": null,
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "Joshua Kimmich",
+     "bucket": "out",
+     "kind": "suspended",
+     "position": "DEF",
+     "matches": 10,
+     "goals": 1,
+     "assists": 3,
+     "reason": "Red card (direct)",
+     "news": "Red card (direct)",
+     "expected_return": "2026-12-13",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
@@ -206,15 +206,15 @@
    ],
    "doubtful": [
     {
-     "player": "Ismael Saibari",
+     "player": "Konrad Laimer",
      "bucket": "doubtful",
      "kind": "doubtful",
      "position": "MID",
      "matches": 8,
-     "goals": 2,
-     "assists": 3,
-     "reason": "Ankle",
-     "news": "Ankle",
+     "goals": 1,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": true,
@@ -257,6 +257,23 @@
      ]
     },
     {
+     "player": "Ismael Saibari",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 8,
+     "goals": 2,
+     "assists": 3,
+     "reason": "Ankle",
+     "news": "Ankle",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
      "player": "Jamal Musiala",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -291,9 +308,9 @@
      ]
     }
    ],
-   "key_absences": 3,
-   "drag_att": 0.3059,
-   "drag_def": 0.1029
+   "key_absences": 4,
+   "drag_att": 0.3215,
+   "drag_def": 0.1916
   },
   "Dortmund": {
    "out": [
@@ -456,7 +473,7 @@
    ],
    "key_absences": 0,
    "drag_att": 0.0,
-   "drag_def": 0.043
+   "drag_def": 0.0389
   },
   "FC Koln": {
    "out": [
@@ -566,45 +583,11 @@
     }
    ],
    "key_absences": 0,
-   "drag_att": 0.1069,
+   "drag_att": 0.0861,
    "drag_def": 0.0
   },
   "Freiburg": {
    "out": [
-    {
-     "player": "Berkay Yilmaz",
-     "bucket": "out",
-     "kind": "suspended",
-     "position": "DEF",
-     "matches": 1,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Red card (direct)",
-     "news": "Red card (direct)",
-     "expected_return": "2026-11-29",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
-     "player": "Bruno Ogbus",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2026-11-29",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
     {
      "player": "Florent Muslija",
      "bucket": "out",
@@ -660,7 +643,7 @@
      "news": "Knee",
      "expected_return": null,
      "chance_this_round": 0,
-     "regular_starter": true,
+     "regular_starter": false,
      "sources": [
       "SportsGambler"
      ]
@@ -753,9 +736,9 @@
      ]
     }
    ],
-   "key_absences": 3,
-   "drag_att": 0.1262,
-   "drag_def": 0.0595
+   "key_absences": 2,
+   "drag_att": 0.1186,
+   "drag_def": 0.0546
   },
   "Hoffenheim": {
    "out": [
@@ -974,6 +957,23 @@
    "out": [],
    "doubtful": [
     {
+     "player": "Kacper Potulski",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 11,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
      "player": "Dominik Kohr",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -991,9 +991,9 @@
      ]
     }
    ],
-   "key_absences": 0,
+   "key_absences": 1,
    "drag_att": 0.0,
-   "drag_def": 0.0
+   "drag_def": 0.0454
   },
   "Paderborn": {
    "out": [],
@@ -1255,8 +1255,8 @@
     }
    ],
    "key_absences": 1,
-   "drag_att": 0.0085,
-   "drag_def": 0.0663
+   "drag_att": 0.0078,
+   "drag_def": 0.0608
   },
   "Stuttgart": {
    "out": [
@@ -1298,7 +1298,7 @@
     }
    ],
    "key_absences": 0,
-   "drag_att": 0.0234,
+   "drag_att": 0.0211,
    "drag_def": 0.0
   },
   "Union Berlin": {
@@ -1342,7 +1342,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "DEF",
-     "matches": 5,
+     "matches": 6,
      "goals": 0,
      "assists": 0,
      "reason": "Yellow cards",
@@ -1391,23 +1391,6 @@
      ]
     },
     {
-     "player": "Livan Burcu",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 8,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Low back",
-     "news": "Low back",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "Rani Khedira",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1442,6 +1425,23 @@
      ]
     },
     {
+     "player": "Livan Burcu",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 8,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Low back",
+     "news": "Low back",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
      "player": "Robert Skov",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1459,9 +1459,9 @@
      ]
     }
    ],
-   "key_absences": 4,
-   "drag_att": 0.1118,
-   "drag_def": 0.1771
+   "key_absences": 3,
+   "drag_att": 0.101,
+   "drag_def": 0.1744
   },
   "Werder Bremen": {
    "out": [

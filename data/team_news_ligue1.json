@@ -2,7 +2,7 @@
  "league": "ligue1",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-11-28T21:39:46.275470+00:00",
+ "fetched_at": "2026-11-29T21:39:54.035916+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Angers": {
@@ -12,7 +12,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "MID",
-     "matches": 11,
+     "matches": 12,
      "goals": 0,
      "assists": 0,
      "reason": "Yellow cards",
@@ -27,7 +27,7 @@
    ],
    "doubtful": [],
    "key_absences": 1,
-   "drag_att": 0.0545,
+   "drag_att": 0.055,
    "drag_def": 0.0
   },
   "Auxerre": {
@@ -156,9 +156,9 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "MID",
-     "matches": 9,
+     "matches": 10,
      "goals": 0,
-     "assists": 0,
+     "assists": 1,
      "reason": "Yellow cards",
      "news": "Yellow cards",
      "expected_return": null,
@@ -173,7 +173,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "MID",
-     "matches": 10,
+     "matches": 11,
      "goals": 0,
      "assists": 0,
      "reason": "Yellow cards",
@@ -184,60 +184,26 @@
      "sources": [
       "SportsGambler"
      ]
-    }
-   ],
-   "doubtful": [
+    },
     {
-     "player": "Rassoul Ndiaye",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 8,
-     "goals": 0,
+     "player": "Mbwana Samatta",
+     "bucket": "out",
+     "kind": "suspended",
+     "position": "FWD",
+     "matches": 12,
+     "goals": 2,
      "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": null,
-     "chance_this_round": 50,
+     "reason": "Red card (direct)",
+     "news": "Red card (direct)",
+     "expected_return": "2026-12-12",
+     "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
       "SportsGambler"
      ]
-    },
-    {
-     "player": "Joan Tincres",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
-     "player": "Sota Nakamura",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 9,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
+    }
+   ],
+   "doubtful": [
     {
      "player": "Timothee Pembele",
      "bucket": "doubtful",
@@ -257,8 +223,8 @@
     }
    ],
    "key_absences": 3,
-   "drag_att": 0.1688,
-   "drag_def": 0.014
+   "drag_att": 0.2469,
+   "drag_def": 0.013
   },
   "Le Mans": {
    "out": [],
@@ -283,7 +249,7 @@
    ],
    "key_absences": 0,
    "drag_att": 0.0,
-   "drag_def": 0.0242
+   "drag_def": 0.0217
   },
   "Lens": {
    "out": [
@@ -342,29 +308,11 @@
     }
    ],
    "key_absences": 0,
-   "drag_att": 0.0496,
+   "drag_att": 0.0446,
    "drag_def": 0.0
   },
   "Lille": {
-   "out": [
-    {
-     "player": "Hamza Igamane",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Cruciate ligame",
-     "news": "Cruciate ligame",
-     "expected_return": "2026-11-29",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
+   "out": [],
    "doubtful": [
     {
      "player": "Tiago Santos",
@@ -403,7 +351,7 @@
    ],
    "key_absences": 1,
    "drag_att": 0.0,
-   "drag_def": 0.0488
+   "drag_def": 0.0454
   },
   "Lorient": {
    "out": [],
@@ -445,7 +393,7 @@
    ],
    "key_absences": 0,
    "drag_att": 0.0,
-   "drag_def": 0.0405
+   "drag_def": 0.0375
   },
   "Lyon": {
    "out": [
@@ -747,28 +695,10 @@
      ]
     }
    ],
-   "doubtful": [
-    {
-     "player": "Mohamed Abdelmonem",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 10,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
+   "doubtful": [],
    "key_absences": 0,
    "drag_att": 0.0,
-   "drag_def": 0.0667
+   "drag_def": 0.0231
   },
   "Paris FC": {
    "out": [
@@ -834,7 +764,7 @@
    ],
    "doubtful": [],
    "key_absences": 1,
-   "drag_att": 0.1477,
+   "drag_att": 0.137,
    "drag_def": 0.0
   },
   "Rennes": {
@@ -874,27 +804,9 @@
      ]
     }
    ],
-   "doubtful": [
-    {
-     "player": "Valentin Rongier",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 11,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
-   "key_absences": 3,
-   "drag_att": 0.1448,
+   "doubtful": [],
+   "key_absences": 2,
+   "drag_att": 0.1077,
    "drag_def": 0.1034
   },
   "Strasbourg": {
@@ -919,15 +831,15 @@
    ],
    "doubtful": [
     {
-     "player": "Giovanni Reyna",
+     "player": "Ismael Doukoure",
      "bucket": "doubtful",
      "kind": "doubtful",
-     "position": "MID",
-     "matches": 10,
-     "goals": 3,
+     "position": "DEF",
+     "matches": 7,
+     "goals": 0,
      "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
+     "reason": "Other",
+     "news": "Other",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": true,
@@ -971,8 +883,8 @@
     }
    ],
    "key_absences": 2,
-   "drag_att": 0.0626,
-   "drag_def": 0.0392
+   "drag_att": 0.011,
+   "drag_def": 0.0687
   },
   "Toulouse": {
    "out": [
@@ -994,28 +906,10 @@
      ]
     }
    ],
-   "doubtful": [
-    {
-     "player": "Mark McKenzie",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 11,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
-   "key_absences": 1,
+   "doubtful": [],
+   "key_absences": 0,
    "drag_att": 0.0559,
-   "drag_def": 0.0482
+   "drag_def": 0.0
   },
   "Troyes": {
    "out": [],
@@ -1040,7 +934,7 @@
    ],
    "key_absences": 0,
    "drag_att": 0.0,
-   "drag_def": 0.0181
+   "drag_def": 0.0167
   }
  }
 }
