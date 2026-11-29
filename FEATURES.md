@@ -1,161 +1,157 @@
 # Feature documentation
 
-How every model feature in `data/features_{league}.csv` is built, what it
-means, and how missing values are handled. One code path builds features
-for training and prediction (`etl.features.build_features`), so the
-columns documented here are exactly what the models train on.
+How every column in `data/features_{league}.csv` is built, what it means,
+and how missing values are handled. One strictly causal code path builds
+features for training and prediction (`etl.features.build_features`).
 
-Global rule: every feature is lagged. A fixture's row only uses matches
-played **before** its date (shift(1) histories, chronologically updated
-ratings, closing odds known pre-kickoff). A fixture never sees its own
-result.
+Global rule: every feature is lagged (`shift(1)`). A fixture's row only uses
+matches played **before** its date (chronologically updated histories,
+ratings, and pre-kickoff context). A fixture never sees its own result.
 
 Versioning: `feature_logic_version()` is the sha1 of `etl/features.py`
 (first 12 chars). The 8-char prefix names the versioned Parquet snapshot
 `data/lake/features/{league}/features_v{VERSION}.parquet`. `etl.fit`
 refuses to train on a features CSV built by a different version.
 
-Feature logic: `etl/features.py` (`TeamHistory`, `build_features`).
+Feature logic: `etl/features.py` (`TeamHistory`, `PiRatings`,
+`OnlineOpponentAdjustedRatings`, `build_features`).
 Model column selection: `etl.features.feature_columns`.
-Consumers: `etl/fit.py` (XGBoost/LightGBM), `etl/predict.py` (upcoming
-fixtures), site pages read the same CSVs.
 
-## Row-level columns (not model features)
+## Row-level, context, and benchmark columns (excluded from `feature_columns()`)
 
-| Column | Meaning |
+| Column | Meaning | Mode |
+|---|---|---|
+| `fixture_id` | Stable id for the fixture | Both |
+| `date` | Kickoff date (ISO) | Both |
+| `season` | Season the fixture belongs to, e.g. `"2025"` | Both |
+| `home`, `away` | Canonical team names | Both |
+| `home_goals`, `away_goals` | Final score | Train only |
+| `result` | 2 = home win, 1 = draw, 0 = away win | Train only |
+| `ctx_games14_home`, `ctx_games14_away` | Matches played in past 14 days (domestic + UCL/UEL) | Both |
+| `ctx_gk_save_home`, `ctx_gk_save_away` | Lagged GK save % over last 5 lined-up matches | Both |
+| `ctx_inj_att_home`, `ctx_inj_def_home`, `ctx_inj_att_away`, `ctx_inj_def_away` | Live attacking/defensive injury drag factors used to scale Dixon-Coles expected goals (`0.0` in train; horizon-gated in predict: `1.0` within 7d, linear taper `(22-h)/15` over 8-21d, `0.0` beyond 21d, excluding players with `expected_return < kickoff`) | Both |
+| `ctx_key_abs_home`, `ctx_key_abs_away` | Regular-starter out count (horizon-gated `<= 21` days and `expected_return >= kickoff`) | Both |
+| `bench_odds_p_home`, `bench_odds_p_draw`, `bench_odds_p_away` | Shin de-vigged sharp closing odds (`BFECH -> PSCH -> AvgCH -> B365CH -> B365H`, per Štrumbelj 2014) for external walk-forward benchmarking only — never fed to ML | Both (`1/3` when unavailable) |
+| `bench_odds_available` | `1` when closing/opening benchmark odds were matched (`+-1d` UTC fallback), else `0` | Both |
+
+## Model features (`feature_columns(df)` — 117 features in 11 PAM groups)
+
+### 1. Short form (`form`, per team `h_` / `a_`)
+
+Isolated 5-match recent form so `pam_select` can prune noisy short streaks
+independently of structural strength.
+
+| Feature | Definition | Cold start (MD1) |
+|---|---|---|
+| `w5`, `d5`, `l5` | Wins, draws, losses over last 5 matches | `0.0` |
+| `gf5`, `ga5` | Goals for / against over last 5 matches | `0.0` |
+| `ppg_l5` | Points per game over last 5 matches | Causal league PPG prior |
+| `gf_pg_l5`, `ga_pg_l5` | Goals for / against per game over last 5 matches | Causal league GF/GA prior |
+| `momentum` | `ppg_l5 - ppg_eb` | `0.0` |
+
+### 2. Season Empirical-Bayes & Cross-Season EWMA (`season_ewma`, per team `h_` / `a_`)
+
+Replaces unbounded multi-year averages with season-bounded Empirical-Bayes
+shrunk rates (`(K * prior + season_sum) / (K + n_season)` with `K = 6` toward
+the team's shrunk prior-season mean or causal league mean) plus cross-season
+EWMA (`half-life = 15` matches, `alpha = 1 - 0.5^(1/15)`).
+
+| Feature | Definition |
 |---|---|
-| fixture_id | Stable id for the fixture |
-| date | Kickoff date (ISO) |
-| season | Season the fixture belongs to, e.g. "2025" |
-| home, away | Canonical team names |
-| home_goals, away_goals | Final score (train mode only) |
-| result | 2 = home win, 1 = draw, 0 = away win (train mode only) |
+| `ppg_eb` | EB-shrunk season-to-date points per game |
+| `gf_eb`, `ga_eb` | EB-shrunk season-to-date goals for / against per game |
+| `cs_rate_eb`, `fts_rate_eb` | EB-shrunk clean-sheet and failed-to-score rates |
+| `gf_ewma`, `ga_ewma` | Cross-season EWMA goals for / against (`HL=15`) |
+| `xg_proxy_eb`, `xg_proxy_ewma` | EB-shrunk season and cross-season EWMA of causal `xg_proxy` (`hxg`/`axg` when populated, else `0.05*shots + 0.15*sot + 0.02*corners`) |
 
-## Form features (per team, h_ / a_ prefix)
+### 3. Opponent-adjusted attack & defense (`opp_adjusted`, per team `h_` / `a_`)
 
-Computed by `TeamHistory.features()` in `etl/features.py` from the team's
-own chronological history, excluding the current fixture.
+Strictly causal `shift(1)` online residual ratings (`OnlineOpponentAdjustedRatings`)
+updated after each finished match relative to causal venue-specific league
+baselines, with `0.75` inter-season persistence. Higher `opp_def_*` indicates
+stronger defense (fewer goals / SoT conceded than expected).
 
-| Feature | Definition | Window |
-|---|---|---|
-| w5, d5, l5 | Wins, draws, losses | Last 5 matches |
-| gf5, ga5 | Goals for, goals against | Last 5 matches |
-| ppg_l5 | Points per game | Last 5 matches |
-| ppg | Points per game | Whole season to date |
-| gf_pg, ga_pg | Goals for/against per game | Whole season to date |
-| gf_pg_l5, ga_pg_l5 | Goals for/against per game | Last 5 matches |
-| home_ppg | Points per game at home | Season to date, home matches |
-| away_ppg | Points per game away | Season to date, away matches |
-| home_gf_pg, home_ga_pg | Goals for/against per home game | Season to date, home matches |
-| away_gf_pg, away_ga_pg | Goals for/against per away game | Season to date, away matches |
-| cs_rate | Share of matches with 0 goals conceded | Season to date |
-| fts_rate | Share of matches with 0 goals scored | Season to date |
-| momentum | ppg_l5 minus ppg (form vs season average) | 5-match vs season |
+| Feature | Definition |
+|---|---|
+| `opp_att_goals`, `opp_def_goals` | Online opponent-adjusted goal attack and defense (`lr=0.06`) |
+| `opp_att_sot`, `opp_def_sot` | Online opponent-adjusted SoT attack and defense (`lr=0.08`) |
 
-Null handling: teams with no history yet (first fixtures of a season)
-get neutral imputation, see "Global null handling" below. Venue-split
-features fall back to the overall season value when the team has not
-played at that venue yet.
+### 4. Shots, corners & Wheatcroft GAP (`shots_corners_gap`, per team `h_` / `a_`)
 
-## Shot and discipline features (per team, h_ / a_ prefix)
+Corner counts (`hc`/`ac`) and real xG (`hxg`/`axg`) are loaded from
+`fixtures_{league}.csv` with automatic fallback to raw `data/raw/csv_{league}_{season}.csv`
+(`HC`/`AC`/`HxG`/`AxG`).
 
-From `stats_for()` in `etl/features.py`, averaged per game over the
-team's season history. These are shot-based stats from the raw
-football-data.co.uk feed, **not** true expected goals.
+| Feature | Definition |
+|---|---|
+| `shots_eb`, `shots_conc_eb`, `sot_eb`, `shot_diff_eb` | EB-shrunk season-to-date shots, shots conceded, SoT, and shot diff (`K=6`) |
+| `corners_eb`, `corners_conc_eb`, `corner_diff_eb` | EB-shrunk season-to-date corners, corners conceded, and corner diff (`K=6`) |
+| `shots_ewma`, `sot_ewma`, `corners_ewma`, `shot_diff_ewma`, `corner_diff_ewma` | Cross-season EWMA (`HL=15`) for shots, SoT, corners, shot diff, and corner diff |
+| `gap_att_corners`, `gap_def_corners` | Wheatcroft (2020/2021) online GAP corner attack and defense ratings (`lr=0.08`) |
 
-| Feature | Definition | Window |
-|---|---|---|
-| shots_pg | Shots per game | Season to date |
-| shots_conc_pg | Shots conceded per game | Season to date |
-| shot_diff_pg | shots_pg minus shots_conc_pg | Season to date |
-| sot_pg | Shots on target per game | Season to date |
-| fouls_pg | Fouls per game | Season to date |
-| cards_pg | Cards per game (yellow = 1, red = 2) | Season to date |
+### 5. Elo & Pi-ratings (`elo_pi`)
 
-Null handling: a match with missing shot data is skipped in the average.
-If a team has no shot data at all yet, the column gets neutral
-imputation.
+| Feature | Definition |
+|---|---|
+| `h_elo`, `a_elo`, `elo_diff` | ClubElo-style rating (`k=20`, `+100` home bonus, `sqrt(margin)` weighting). Season 1 starts at `1500.0`; at each new season returning clubs mean-revert (`0.75 * elo + 0.25 * 1500.0`) and newly promoted clubs start at `1400.0`. |
+| `pi_home`, `pi_away`, `pi_diff` | Constantinou & Fenton (2013) dynamic Pi-ratings (`c=3.0`, `lambda=0.035`, `gamma=0.70`): home team's home Pi-rating, away team's away Pi-rating, and `pi_home - pi_away`. |
 
-## Ratings
+### 6. Venue splits (`venue`, per team `h_` / `a_`)
 
-| Feature | Definition | Computed by |
-|---|---|---|
-| h_elo, a_elo | ClubElo-style rating of each team | `elo_update()` in `etl/features.py` |
-| elo_diff | h_elo minus a_elo | `build_features()` |
+| Feature | Definition |
+|---|---|
+| `home_ppg_eb`, `away_ppg_eb` | EB-shrunk (`K=6`) season-to-date home and away PPG |
+| `home_gf_eb`, `home_ga_eb`, `away_gf_eb`, `away_ga_eb` | EB-shrunk (`K=6`) season-to-date home/away goals for & against |
 
-Ratings start at 1500 for new teams and are updated chronologically as
-fixtures are processed, so a row only ever sees pre-match ratings.
-Update rule: k=20, +100 home advantage, goal-margin weighting
-sqrt(margin) for decisive results (1.0 for draws). Because the update
-happens after the row is emitted, the row for fixture N never contains
-the rating change caused by fixture N.
+### 7. Discipline (`discipline`, per team `h_` / `a_`)
 
-## Head-to-head
+| Feature | Definition |
+|---|---|
+| `fouls_eb`, `cards_eb` | EB-shrunk (`K=6`) season-to-date fouls and cards (`yellow + 2*red`) per game |
+
+### 8. Head-to-head (`h2h`)
 
 Includes finished domestic fixtures (2015/16+) plus finished UCL/UEL meetings
-between domestic rivals.
-
-| Feature | Definition | Window |
-|---|---|---|
-| h2h_edge | Home team's all-time points share vs this opponent: (wins + 0.5 x draws) / total | All prior meetings |
-| h2h_recent_edge | Home team's points share across the last 5 meetings | Last 5 meetings |
-| h2h_venue_edge | Home team's points share at this specific home stadium | Prior home meetings |
-| h2h_meetings | Total prior meetings (capped at 20) | All prior meetings |
-
-Null handling: 0.5 (neutral), 0 meetings when the teams have no recorded history.
-
-## Travel and rest
+between domestic rivals strictly before `date`.
 
 | Feature | Definition | Null handling |
 |---|---|---|
-| h_travel_km | Always 0.0 (home team does not travel) | n/a |
-| a_travel_km | Haversine km between the two stadium cities (`CITY_COORDS`) | 0.0 when a city is missing |
-| h_rest_days, a_rest_days | Days since the team's previous domestic or UCL/UEL fixture | 7 for a team's first fixture; normalized at breaks (>30d -> 14d) |
-| rest_diff | h_rest_days minus a_rest_days | 0 when equal |
+| `h2h_edge` | Home team's all-time points share `(W + 0.5*D) / N` | `0.5` |
+| `h2h_recent_edge` | Points share over last 5 meetings | `0.5` |
+| `h2h_venue_edge` | Points share at this home venue | Falls back to `h2h_edge` / `0.5` |
+| `h2h_meetings` | Prior meetings count (capped at 20) | `0.0` |
 
-## European congestion and strength (UCL/UEL Top-5 clubs)
-
-From `data/european_fixtures.jsonl` (`load_european()`, `load_european_calendar()`).
-Only UCL and UEL fixtures involving Top-5 league clubs strictly before the fixture date count.
+### 9. Travel and rest (`rest_travel`)
 
 | Feature | Definition | Null handling |
 |---|---|---|
-| h_euro_days_since, a_euro_days_since | Days since the team's last UCL/UEL fixture | 999 when the team has none |
-| h_euro_midweek, a_euro_midweek | 1 when the last UCL/UEL fixture was within 4 days before kickoff | 0 when none |
-| h_euro_ppg, a_euro_ppg | Points per game in UCL/UEL this season (season starts July 1) | 1.0 when none |
-| h_euro_gd, a_euro_gd | Goal difference in UCL/UEL this season | 0 when none |
+| `h_travel_km`, `a_travel_km` | `0.0` for home; Haversine km between `CITY_COORDS` for away | `0.0` |
+| `h_rest_days`, `a_rest_days` | Days since prior domestic or UCL/UEL match (`>30d -> 14d`, capped at 21) | `7` |
+| `rest_diff` | `h_rest_days - a_rest_days` | `0` |
 
-## Squad form and key absences (all 5 leagues)
-
-| Feature | Definition | Source |
-|---|---|---|
-| h_squad_top3_ga_l5, a_squad_top3_ga_l5 | Goals + assists of each club's top-3 contributors over the last 5 finished matches | `lineups_{league}.parquet` (2023+) |
-| h_key_absences, a_key_absences | Count of regular starters unavailable or doubtful | `team_news_{league}.json` (predict mode) |
-| h_injury_drag_att/def, a_injury_drag_att/def, injury_drag_diff | Value-over-replacement attack and defense drag across FPL + SportsGambler + Transfermarkt | `team_news_{league}.json` (predict mode) |
-| effective_elo_diff | `elo_diff - 150 * injury_drag_diff` | Pre-match Elo minus absence penalty |
-
-Contextual display-only columns prefixed `ctx_` (`ctx_games14_home`, `ctx_games14_away`,
-`ctx_gk_save_home`, `ctx_gk_save_away`) are written to `features_{league}.csv` for site cards
-and excluded from `feature_columns()`.
-
-## Market odds
-
-De-vigged closing odds from the raw football-data.co.uk CSVs
-(`load_devigged_odds()` in `etl/features.py`). Closing odds
-(B365CH/CD/CA) preferred, opening odds (B365H/D/A) as fallback.
-De-vigging: p = (1/odds) / sum(1/odds), so the three sum to 1.
-Keyed by (home, away, date); odds are published before kickoff, so no
-leakage.
+### 10. European congestion & strength (`european`, per team `h_` / `a_`)
 
 | Feature | Definition | Null handling |
 |---|---|---|
-| odds_p_home, odds_p_draw, odds_p_away | De-vigged market probability | NaN when no odds row matches, then imputed to 1/3 |
-| odds_available | 1 when odds were found, else 0 | 0 |
+| `euro_days_since` | Days since last UCL/UEL fixture, capped at `90` | `90` |
+| `euro_recency` | Bounded recency `exp(-raw_gap / 7)` (`0.0` if `raw_gap > 90` or none) | `0.0` |
+| `euro_midweek` | `1` when last UCL/UEL fixture was within 4 days, else `0` | `0` |
+| `euro_ppg` | Points per game in UCL/UEL this season (from July 1) | `1.0` |
+| `euro_gd` | Goal difference in UCL/UEL this season | `0` |
 
-## Global null handling
+### 11. Squad form (`squad`, per team `h_` / `a_`)
 
-After all rows are built, every remaining NaN in a model column is
-filled: odds probabilities with 1/3 each (the neutral three-way split),
-all other columns with the column mean, or 0.0 when a column is entirely
-empty. Early-season rows therefore carry league-average values rather
-than NaN. The `result` label is never imputed.
+| Feature | Definition | Null handling |
+|---|---|---|
+| `squad_top3_ga_l5` | Goals + assists of each club's top-3 contributors over the last 5 lined-up matches (`lineups_{league}.parquet`, 2023+) | Causal expanding mean in train / observed mean in predict, falling back to `6.5` (prevents pre-2023 era proxy) |
+| `squad_avail` | Binary indicator (`1` if prior lineup history was available, else `0`) | `0` |
+
+## Global cold-start & null handling
+
+Because `OnlineLeagueStats` initializes Empirical-Bayes rates, cross-season
+EWMA states, and Matchday-1 short-form rates directly from the same causal
+league priors in both `train` and `predict` modes, cold-start teams on Matchday 1
+receive matching neutral league-average priors without `0.0` train/serve
+discontinuity or future lookahead. Any remaining `NaN` in `squad_top3_ga_l5`
+uses a causal expanding mean (train) or finished-history observed mean (predict)
+with a `6.5` domain fallback.

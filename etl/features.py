@@ -1,18 +1,37 @@
-"""Features: team-performance features for every finished fixture.
+"""Features: lagged team-performance features for every fixture.
 
-Every feature is lagged with shift(1): only matches played BEFORE the fixture
-count, so there is no leakage. Output: data/features_{league}.csv plus
-data/features_{league}.meta.json carrying FEATURE_LOGIC_VERSION (sha1 of this
-file). fit.py refuses to train on features built by another version.
+Every feature is strictly causal (shift(1)): only matches played BEFORE the
+fixture date count, so there is no lookahead leakage. Output:
+data/features_{league}.csv plus data/features_{league}.meta.json carrying
+FEATURE_LOGIC_VERSION (sha1 of this file). fit.py refuses to train on features
+built by a different version.
 
-Feature families: rolling 5-match form, venue-split expanding form, attack /
-defense ratings (season + last-5), shot dominance (labeled shot-based, never
-true xG), clean-sheet / failed-to-score rates, momentum, discipline, travel
-fatigue (stadium-city coords + rest days), H2H edge, European congestion and
-strength signals, key absences (Premier League only), ClubElo-style ratings
-(h_elo, a_elo, elo_diff; k=20, +100 home bonus, sqrt goal-margin weighting,
-computed chronologically), and de-vigged closing odds from the raw
-football-data.co.uk CSVs (odds_p_home/draw/away, odds_available flag).
+Feature families (11 groups for PAM selection):
+  form               Short 5-match counts/rates (w5, d5, l5, ppg_l5, gf5, ga5,
+                     gf_pg_l5, ga_pg_l5, momentum) isolated for PAM pruning.
+  season_ewma        Empirical-Bayes season-to-date shrunk rates (prior K=6
+                     toward prior-season/league mean) + cross-season EWMA
+                     (half-life=15 matches) for gf, ga, xg_proxy, plus EB
+                     ppg, cs_rate, fts_rate.
+  opp_adjusted       Causal shift(1) online opponent-adjusted attack & defense
+                     ratings for goals and shots on target.
+  shots_corners_gap  EB-shrunk & cross-season EWMA for shots, sot, corners,
+                     shot_diff, corner_diff + Wheatcroft GAP corner ratings.
+  elo_pi             ClubElo (inter-season 0.75 mean reversion, promoted 1400)
+                     and Constantinou & Fenton (2013) dynamic Pi-ratings.
+  venue              EB-shrunk venue-split PPG, GF, GA rates.
+  discipline         EB-shrunk fouls and cards per game.
+  h2h                Multi-horizon domestic + European rival H2H edges.
+  rest_travel        Rest days (domestic + UCL/UEL), rest diff, travel km.
+  european           Capped euro_days_since (<=90), bounded euro_recency =
+                     exp(-gap/7), euro_midweek, euro_ppg, euro_gd.
+  squad              Pre-match top-3 G+A (L5) with neutral fill + squad_avail.
+
+Non-model context/benchmark columns (excluded from feature_columns()):
+  ctx_games14_*, ctx_gk_save_*, ctx_inj_att_*, ctx_inj_def_*, ctx_key_abs_*
+  (horizon-gated <=21d and filtered by expected_return in predict mode),
+  and bench_odds_p_home/draw/away + bench_odds_available (Shin-devigged sharp
+  closing odds BFECH -> PSCH -> AvgCH -> B365CH -> B365H for benchmark only).
 
 Usage: python -m etl.features [--leagues pl laliga ...]
 """
@@ -27,16 +46,28 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import brentq
 
 from .config import settings
 from .logging_setup import get_logger
-from .storage import (features_lake_path, features_lake_versioned_path,
-                      read_parquet, write_parquet)
+from .storage import (
+    features_lake_path,
+    features_lake_versioned_path,
+    read_parquet,
+    write_parquet,
+)
 from .team_names import canonicalize
 
 log = get_logger(__name__)
 
 FORM_WINDOW = 5
+EB_PRIOR_WEIGHT = 6.0
+EWMA_HALFLIFE = 15.0
+EWMA_ALPHA = 1.0 - 0.5 ** (1.0 / EWMA_HALFLIFE)
+EURO_DAYS_CAP = 90
+INJURY_HORIZON_FULL_DAYS = 7
+INJURY_HORIZON_MAX_DAYS = 21
+SQUAD_TOP3_GA_DEFAULT = 6.5
 
 
 def feature_logic_version() -> str:
@@ -44,8 +75,7 @@ def feature_logic_version() -> str:
 
 
 # ----------------------------------------------------------------------------
-# City coordinates (stadium cities) for travel-fatigue distances. City-level
-# precision is plenty for a fatigue feature; haversine km between cities.
+# City coordinates (stadium cities) for travel-fatigue distances.
 # ----------------------------------------------------------------------------
 CITY_COORDS: dict[str, tuple[float, float]] = {
     # Premier League
@@ -149,12 +179,11 @@ def haversine_km(a: tuple[float, float], b: tuple[float, float]) -> float:
 
 
 # ----------------------------------------------------------------------------
-# ClubElo-style ratings. k=20, +100 home bonus, goal-margin weighting
-# sqrt(margin) for decisive results (draws use 1.0). New teams start at 1500.
-# Ratings are updated chronologically as fixtures are processed, so a row's
-# h_elo/a_elo only ever reflect matches played before that fixture.
+# ClubElo-style ratings with inter-season mean reversion and promoted prior.
 # ----------------------------------------------------------------------------
 ELO_START = 1500.0
+ELO_PROMOTED_START = 1400.0
+ELO_SEASON_PERSIST = 0.75
 ELO_K = 20.0
 ELO_HOME_BONUS = 100.0
 
@@ -168,16 +197,170 @@ def elo_update(rh: float, ra: float, hg: int, ag: int) -> tuple[float, float]:
 
 
 # ----------------------------------------------------------------------------
-# De-vigged market odds from the raw football-data.co.uk CSVs. Closing odds
-# (B365CH/CD/CA) preferred, opening odds (B365H/D/A) as fallback. De-vig:
-# p = (1/odds) / sum(1/odds). Keyed by (home, away, date) with canonical
-# team names; rows without odds get NaN (imputed later) and odds_available=0.
+# Constantinou & Fenton (2013) dynamic Pi-ratings.
 # ----------------------------------------------------------------------------
-ODDS_COLS = ("B365CH", "B365CD", "B365CA", "B365H", "B365D", "B365A")
+PI_C = 3.0
+PI_LAMBDA = 0.035
+PI_GAMMA = 0.70
+
+
+class PiRatings:
+    """Separate home/away ability ratings updated sequentially per match."""
+
+    def __init__(self, c: float = PI_C, lam: float = PI_LAMBDA,
+                 gamma: float = PI_GAMMA) -> None:
+        self.c = c
+        self.lam = lam
+        self.gamma = gamma
+        self.ratings: dict[str, tuple[float, float]] = {}
+
+    def get(self, home: str, away: str) -> tuple[float, float, float]:
+        """Pre-match (pi_home, pi_away, pi_diff) strictly before result."""
+        pi_h = self.ratings.get(home, (0.0, 0.0))[0]
+        pi_a = self.ratings.get(away, (0.0, 0.0))[1]
+        return float(pi_h), float(pi_a), float(pi_h - pi_a)
+
+    def _expected_gd(self, rating: float) -> float:
+        sign = 1.0 if rating >= 0.0 else -1.0
+        return sign * (10.0 ** (abs(rating) / self.c) - 1.0)
+
+    def update(self, home: str, away: str, hg: int, ag: int) -> None:
+        rh_h, rh_a = self.ratings.get(home, (0.0, 0.0))
+        ra_h, ra_a = self.ratings.get(away, (0.0, 0.0))
+        exp_diff = self._expected_gd(rh_h) - self._expected_gd(ra_a)
+        obs_diff = float(hg - ag)
+        psi = self.c * math.log10(1.0 + abs(obs_diff - exp_diff))
+        psi_h = psi if exp_diff < obs_diff else (-psi if exp_diff > obs_diff else 0.0)
+        psi_a = -psi_h
+        self.ratings[home] = (rh_h + self.lam * psi_h, rh_a + self.gamma * self.lam * psi_h)
+        self.ratings[away] = (ra_h + self.gamma * self.lam * psi_a, ra_a + self.lam * psi_a)
+
+
+# ----------------------------------------------------------------------------
+# Causal online opponent-adjusted attack & defense ratings (goals, SoT,
+# and Wheatcroft 2020/2021 GAP corners).
+# ----------------------------------------------------------------------------
+OPP_ADJ_LR = {"goals": 0.06, "sot": 0.08, "corners": 0.08}
+OPP_BASELINES = {
+    "goals": (1.50, 1.20),
+    "sot": (4.80, 3.80),
+    "corners": (5.50, 4.50),
+}
+OPP_PRIOR_WEIGHT = 10.0
+OPP_SEASON_PERSIST = 0.75
+
+
+class OnlineOpponentAdjustedRatings:
+    """Chronological residual attack/defense ratings (higher def = stronger)."""
+
+    def __init__(self) -> None:
+        self.att: dict[str, dict[str, float]] = {m: {} for m in OPP_ADJ_LR}
+        self.dfn: dict[str, dict[str, float]] = {m: {} for m in OPP_ADJ_LR}
+        self._sum_h: dict[str, float] = {m: 0.0 for m in OPP_ADJ_LR}
+        self._sum_a: dict[str, float] = {m: 0.0 for m in OPP_ADJ_LR}
+        self._cnt: dict[str, int] = {m: 0 for m in OPP_ADJ_LR}
+
+    def on_season_change(self, active_teams: set[str]) -> None:
+        for m in OPP_ADJ_LR:
+            for t in list(self.att[m]):
+                if t in active_teams:
+                    self.att[m][t] *= OPP_SEASON_PERSIST
+                    self.dfn[m][t] *= OPP_SEASON_PERSIST
+                else:
+                    self.att[m][t] = 0.0
+                    self.dfn[m][t] = 0.0
+
+    def _baselines(self, metric: str) -> tuple[float, float]:
+        p_h, p_a = OPP_BASELINES[metric]
+        n = self._cnt[metric]
+        mu_h = (OPP_PRIOR_WEIGHT * p_h + self._sum_h[metric]) / (OPP_PRIOR_WEIGHT + n)
+        mu_a = (OPP_PRIOR_WEIGHT * p_a + self._sum_a[metric]) / (OPP_PRIOR_WEIGHT + n)
+        return mu_h, mu_a
+
+    def get(self, home: str, away: str) -> dict[str, float]:
+        return {
+            "h_opp_att_goals": float(self.att["goals"].get(home, 0.0)),
+            "h_opp_def_goals": float(self.dfn["goals"].get(home, 0.0)),
+            "a_opp_att_goals": float(self.att["goals"].get(away, 0.0)),
+            "a_opp_def_goals": float(self.dfn["goals"].get(away, 0.0)),
+            "h_opp_att_sot": float(self.att["sot"].get(home, 0.0)),
+            "h_opp_def_sot": float(self.dfn["sot"].get(home, 0.0)),
+            "a_opp_att_sot": float(self.att["sot"].get(away, 0.0)),
+            "a_opp_def_sot": float(self.dfn["sot"].get(away, 0.0)),
+            "h_gap_att_corners": float(self.att["corners"].get(home, 0.0)),
+            "h_gap_def_corners": float(self.dfn["corners"].get(home, 0.0)),
+            "a_gap_att_corners": float(self.att["corners"].get(away, 0.0)),
+            "a_gap_def_corners": float(self.dfn["corners"].get(away, 0.0)),
+        }
+
+    def update(self, home: str, away: str,
+               vals_h: dict[str, float | None],
+               vals_a: dict[str, float | None]) -> None:
+        for m, lr in OPP_ADJ_LR.items():
+            yh, ya = vals_h.get(m), vals_a.get(m)
+            if yh is None or ya is None:
+                continue
+            mu_h, mu_a = self._baselines(m)
+            ah = self.att[m].get(home, 0.0)
+            dh = self.dfn[m].get(home, 0.0)
+            aa = self.att[m].get(away, 0.0)
+            da = self.dfn[m].get(away, 0.0)
+            exp_h = max(0.1, mu_h + ah - da)
+            exp_a = max(0.1, mu_a + aa - dh)
+            err_h = float(yh) - exp_h
+            err_a = float(ya) - exp_a
+            self.att[m][home] = ah + lr * err_h
+            self.dfn[m][away] = da - lr * err_h
+            self.att[m][away] = aa + lr * err_a
+            self.dfn[m][home] = dh - lr * err_a
+            self._sum_h[m] += float(yh)
+            self._sum_a[m] += float(ya)
+            self._cnt[m] += 1
+
+
+# ----------------------------------------------------------------------------
+# De-vigged market odds from raw football-data.co.uk CSVs using Shin's method
+# (Strumbelj 2014). Priority: BFECH -> PSCH -> AvgCH -> B365CH -> B365H.
+# Emitted solely as external benchmark columns (bench_odds_*), excluded from ML.
+# ----------------------------------------------------------------------------
+ODDS_TRIOS = (
+    ("BFECH", "BFECD", "BFECA"),
+    ("PSCH", "PSCD", "PSCA"),
+    ("AvgCH", "AvgCD", "AvgCA"),
+    ("B365CH", "B365CD", "B365CA"),
+    ("B365H", "B365D", "B365A"),
+)
+ODDS_COLS = tuple(c for trio in ODDS_TRIOS for c in trio)
+
+
+def shin_devig(odds: tuple[float, float, float] | list[float]) -> tuple[float, float, float]:
+    """Convert decimal 1X2 odds to Shin de-vigged probabilities (Strumbelj 2014)."""
+    inv = np.array([1.0 / float(o) for o in odds], dtype=float)
+    s = float(inv.sum())
+    if s <= 1.0 + 1e-12:
+        p = inv / s
+        return float(p[0]), float(p[1]), float(p[2])
+
+    inv2_over_s = (inv * inv) / s
+
+    def _sum_minus_one(z: float) -> float:
+        denom = 2.0 * (1.0 - z)
+        p = (np.sqrt(z * z + 4.0 * (1.0 - z) * inv2_over_s) - z) / denom
+        return float(p.sum() - 1.0)
+
+    hi = 1.0 - 1e-12
+    if _sum_minus_one(0.0) > 0.0 and _sum_minus_one(hi) < 0.0:
+        z_star = float(brentq(_sum_minus_one, 0.0, hi))
+        denom = 2.0 * (1.0 - z_star)
+        p = (np.sqrt(z_star * z_star + 4.0 * (1.0 - z_star) * inv2_over_s) - z_star) / denom
+        p = p / p.sum()
+    else:
+        p = inv / s
+    return float(p[0]), float(p[1]), float(p[2])
 
 
 def load_devigged_odds(league: str) -> dict[tuple[str, str, str], tuple[float, float, float]]:
-    """(home, away, date) -> de-vigged (p_home, p_draw, p_away)."""
+    """(home, away, date) -> Shin de-vigged (p_home, p_draw, p_away)."""
     out: dict[tuple[str, str, str], tuple[float, float, float]] = {}
     wanted = {"Date", "HomeTeam", "AwayTeam", *ODDS_COLS}
     for path in sorted(settings.raw_dir.glob(f"csv_{league}_20*.csv")):
@@ -191,111 +374,394 @@ def load_devigged_odds(league: str) -> dict[tuple[str, str, str], tuple[float, f
         for c in ODDS_COLS:
             if c not in raw.columns:
                 raw[c] = np.nan
-        raw["datestr"] = pd.to_datetime(raw["Date"], dayfirst=True, format="mixed", errors="coerce").dt.date.astype(str)
+        raw["datestr"] = pd.to_datetime(
+            raw["Date"], dayfirst=True, format="mixed", errors="coerce"
+        ).dt.date.astype(str)
         raw["home"] = raw["HomeTeam"].map(lambda t: canonicalize(str(t), league, "csv"))
         raw["away"] = raw["AwayTeam"].map(lambda t: canonicalize(str(t), league, "csv"))
-        for _, r in raw.iterrows():
-            if r["datestr"] == "NaT":
+        for r in raw.itertuples(index=False):
+            if r.datestr == "NaT":
                 continue
-            close = [r["B365CH"], r["B365CD"], r["B365CA"]]
-            open_ = [r["B365H"], r["B365D"], r["B365A"]]
-            trio = close if all(pd.notna(close)) else open_
-            if not all(pd.notna(trio)) or any(float(o) <= 1.0 for o in trio):
+            chosen = None
+            for c_h, c_d, c_a in ODDS_TRIOS:
+                trio = (getattr(r, c_h), getattr(r, c_d), getattr(r, c_a))
+                if all(pd.notna(v) for v in trio) and all(float(v) > 1.0 for v in trio):
+                    chosen = trio
+                    break
+            if chosen is None:
                 continue
-            inv = np.array([1.0 / float(o) for o in trio])
-            p = inv / inv.sum()
-            out[(r["home"], r["away"], r["datestr"])] = (
-                float(p[0]), float(p[1]), float(p[2]))
+            out[(r.home, r.away, r.datestr)] = shin_devig(chosen)
     log.info("odds_loaded", league=league, n=len(out))
     return out
 
 
+RAW_EXTRA_STAT_COLS = ("HC", "AC", "HxG", "AxG")
+
+
+def load_raw_match_stats(league: str) -> dict[tuple[str, str, str], dict[str, float | None]]:
+    """Fallback loader for HC/AC/HxG/AxG from data/raw/csv_{league}_20*.csv."""
+    out: dict[tuple[str, str, str], dict[str, float | None]] = {}
+    wanted = {"Date", "HomeTeam", "AwayTeam", *RAW_EXTRA_STAT_COLS}
+    for path in sorted(settings.raw_dir.glob(f"csv_{league}_20*.csv")):
+        try:
+            raw = pd.read_csv(path, usecols=lambda c: c in wanted)
+        except (ValueError, FileNotFoundError):
+            continue
+        if not {"Date", "HomeTeam", "AwayTeam"}.issubset(raw.columns):
+            continue
+        raw = raw.dropna(subset=["Date", "HomeTeam", "AwayTeam"]).copy()
+        for c in RAW_EXTRA_STAT_COLS:
+            if c not in raw.columns:
+                raw[c] = np.nan
+        raw["datestr"] = pd.to_datetime(
+            raw["Date"], dayfirst=True, format="mixed", errors="coerce"
+        ).dt.date.astype(str)
+        raw["home"] = raw["HomeTeam"].map(lambda t: canonicalize(str(t), league, "csv"))
+        raw["away"] = raw["AwayTeam"].map(lambda t: canonicalize(str(t), league, "csv"))
+        for r in raw.itertuples(index=False):
+            if r.datestr == "NaT":
+                continue
+            out[(r.home, r.away, r.datestr)] = {
+                "hc": None if pd.isna(r.HC) else float(r.HC),
+                "ac": None if pd.isna(r.AC) else float(r.AC),
+                "hxg": None if pd.isna(r.HxG) else float(r.HxG),
+                "axg": None if pd.isna(r.AxG) else float(r.AxG),
+            }
+    return out
+
+
+def compute_xg_proxy(
+    shots: float | None,
+    sot: float | None,
+    corners: float | None,
+    real_xg: float | None = None,
+) -> float | None:
+    """Causal match xG using real HxG/AxG when populated, else shots+sot+corners proxy."""
+    if real_xg is not None and not pd.isna(real_xg):
+        return float(real_xg)
+    if shots is not None and sot is not None:
+        c = float(corners) if corners is not None else 0.0
+        return 0.05 * float(shots) + 0.15 * float(sot) + 0.02 * c
+    return None
+
+
 # Model feature columns: everything the GBM / GLM trains on.
+# Bench odds and ctx_* context columns are strictly excluded.
 EXTRA_MODEL_COLS = [
     "h2h_edge", "h2h_recent_edge", "h2h_venue_edge", "h2h_meetings",
-    "elo_diff", "effective_elo_diff", "injury_drag_diff", "rest_diff",
-    "odds_p_home", "odds_p_draw", "odds_p_away", "odds_available",
+    "elo_diff", "pi_home", "pi_away", "pi_diff", "rest_diff",
 ]
 
-# Neutral fill for columns where a column mean is meaningless or pre-2023 sparse.
-NEUTRAL_DEFAULTS = {
-    "odds_p_home": 1.0 / 3.0, "odds_p_draw": 1.0 / 3.0,
-    "odds_p_away": 1.0 / 3.0,
-    "h_injury_drag_att": 0.0, "h_injury_drag_def": 0.0,
-    "a_injury_drag_att": 0.0, "a_injury_drag_def": 0.0,
-    "injury_drag_diff": 0.0, "effective_elo_diff": 0.0,
-    "h_squad_top3_ga_l5": 4.0, "a_squad_top3_ga_l5": 4.0,
+NON_MODEL_PREFIXES = ("odds_", "bench_odds_", "ctx_", "h_injury_drag_", "a_injury_drag_")
+NON_MODEL_EXACT = {
+    "h_key_absences", "a_key_absences", "injury_drag_diff", "effective_elo_diff",
+}
+
+DOMAIN_PRIORS: dict[str, float] = {
+    "ppg": 1.35, "gf": 1.35, "ga": 1.35,
+    "cs_rate": 0.28, "fts_rate": 0.28,
+    "home_ppg": 1.60, "away_ppg": 1.10,
+    "home_gf": 1.55, "home_ga": 1.15,
+    "away_gf": 1.15, "away_ga": 1.55,
+    "shots": 12.5, "shots_conc": 12.5, "sot": 4.3, "shot_diff": 0.0,
+    "corners": 5.0, "corners_conc": 5.0, "corner_diff": 0.0,
+    "xg_proxy": 1.35, "fouls": 11.5, "cards": 2.0,
+}
+
+NEUTRAL_DEFAULTS: dict[str, float] = {
+    "h_squad_top3_ga_l5": SQUAD_TOP3_GA_DEFAULT,
+    "a_squad_top3_ga_l5": SQUAD_TOP3_GA_DEFAULT,
+    "h_squad_avail": 0.0,
+    "a_squad_avail": 0.0,
 }
 
 
 def feature_columns(df: pd.DataFrame) -> list[str]:
-    return [c for c in df.columns
-            if (c.startswith(("h_", "a_")) and c != "h2h_edge")
-            or c in EXTRA_MODEL_COLS]
+    return [
+        c for c in df.columns
+        if c not in NON_MODEL_EXACT
+        and not c.startswith(NON_MODEL_PREFIXES)
+        and ((c.startswith(("h_", "a_")) and c != "h2h_edge") or c in EXTRA_MODEL_COLS)
+    ]
+
+
+class OnlineLeagueStats:
+    """Strictly causal expanding league averages for EB shrinkage & cold start."""
+
+    def __init__(self) -> None:
+        self.sums: dict[str, float] = {k: 0.0 for k in DOMAIN_PRIORS}
+        self.cnts: dict[str, int] = {k: 0 for k in DOMAIN_PRIORS}
+
+    def priors(self) -> dict[str, float]:
+        return {
+            k: (self.sums[k] / self.cnts[k]) if self.cnts[k] > 0 else DOMAIN_PRIORS[k]
+            for k in DOMAIN_PRIORS
+        }
+
+    def _obs(self, key: str, val: float | None) -> None:
+        if val is None or pd.isna(val):
+            return
+        self.sums[key] += float(val)
+        self.cnts[key] += 1
+
+    def update(self, hg: int, ag: int, h_stats: dict, a_stats: dict) -> None:
+        h_pts = 3.0 if hg > ag else (1.0 if hg == ag else 0.0)
+        a_pts = 3.0 if ag > hg else (1.0 if hg == ag else 0.0)
+        self._obs("ppg", h_pts)
+        self._obs("ppg", a_pts)
+        self._obs("gf", float(hg))
+        self._obs("gf", float(ag))
+        self._obs("ga", float(ag))
+        self._obs("ga", float(hg))
+        self._obs("cs_rate", 1.0 if ag == 0 else 0.0)
+        self._obs("cs_rate", 1.0 if hg == 0 else 0.0)
+        self._obs("fts_rate", 1.0 if hg == 0 else 0.0)
+        self._obs("fts_rate", 1.0 if ag == 0 else 0.0)
+        self._obs("home_ppg", h_pts)
+        self._obs("away_ppg", a_pts)
+        self._obs("home_gf", float(hg))
+        self._obs("home_ga", float(ag))
+        self._obs("away_gf", float(ag))
+        self._obs("away_ga", float(hg))
+        for st in (h_stats, a_stats):
+            for k in ("shots", "shots_conc", "sot", "shot_diff",
+                      "corners", "corners_conc", "corner_diff",
+                      "xg_proxy", "fouls", "cards"):
+                self._obs(k, st.get(k))
 
 
 # ----------------------------------------------------------------------------
-# Feature computation
+# TeamHistory: 5-match short form + season-bounded EB shrinkage (K=6)
+# + cross-season EWMA (half-life=15 matches).
 # ----------------------------------------------------------------------------
+EWMA_METRICS = (
+    "gf", "ga", "shots", "sot", "corners", "shot_diff", "corner_diff", "xg_proxy",
+)
+
+
+def _infer_season(datestr: str) -> str:
+    y = int(datestr[:4])
+    m = int(datestr[5:7])
+    return str(y if m >= 8 else y - 1)
+
+
 class TeamHistory:
     """Chronological match history for one team; features read shift(1)."""
 
     def __init__(self) -> None:
         self.matches: list[dict] = []
+        self.current_season: str | None = None
+        self.season_matches: list[dict] = []
+        self.prev_season_matches: list[dict] = []
+        self.ewma: dict[str, float] = {}
 
-    def add(self, date: str, venue: str, gf: int, ga: int,
-            stats: dict, opp: str) -> None:
-        # gf/ga are always from THIS team's perspective.
+    def add(
+        self,
+        date: str,
+        venue: str,
+        gf: int,
+        ga: int,
+        stats: dict,
+        opp: str,
+        season: str | None = None,
+        league_priors: dict[str, float] | None = None,
+    ) -> None:
+        priors = league_priors or DOMAIN_PRIORS
+        seas = str(season) if season is not None else _infer_season(date)
+        if self.current_season is not None and seas != self.current_season:
+            self.prev_season_matches = self.season_matches
+            self.season_matches = []
+        self.current_season = seas
+
         if gf > ga:
             w, d, l = 1, 0, 0
         elif gf == ga:
             w, d, l = 0, 1, 0
         else:
             w, d, l = 0, 0, 1
-        self.matches.append({
-            "date": date, "venue": venue, "gf": gf, "ga": ga,
-            "w": w, "d": d, "l": l, "opp": opp, **stats,
-        })
+        pts = float(w * 3 + d)
+
+        enriched = dict(stats)
+        if "shot_diff" not in enriched:
+            s_for = enriched.get("shots")
+            s_ag = enriched.get("shots_conc")
+            enriched["shot_diff"] = (
+                (float(s_for) - float(s_ag))
+                if s_for is not None and s_ag is not None else None
+            )
+        if "corner_diff" not in enriched:
+            c_for = enriched.get("corners")
+            c_ag = enriched.get("corners_conc")
+            enriched["corner_diff"] = (
+                (float(c_for) - float(c_ag))
+                if c_for is not None and c_ag is not None else None
+            )
+        if "xg_proxy" not in enriched:
+            enriched["xg_proxy"] = compute_xg_proxy(
+                enriched.get("shots"), enriched.get("sot"),
+                enriched.get("corners"), enriched.get("real_xg"),
+            )
+
+        rec = {
+            "date": date, "season": seas, "venue": venue,
+            "gf": gf, "ga": ga, "w": w, "d": d, "l": l, "pts": pts,
+            "cs": 1.0 if ga == 0 else 0.0,
+            "fts": 1.0 if gf == 0 else 0.0,
+            "opp": opp, **enriched,
+        }
+        self.matches.append(rec)
+        self.season_matches.append(rec)
+
+        for key in EWMA_METRICS:
+            val = rec.get(key)
+            if val is None or pd.isna(val):
+                continue
+            prev = self.ewma.get(key, priors[key])
+            self.ewma[key] = (1.0 - EWMA_ALPHA) * prev + EWMA_ALPHA * float(val)
 
     def _last(self, n: int) -> list[dict]:
         return self.matches[-n:] if n else []
 
-    def features(self) -> dict:
+    @staticmethod
+    def _eb_rate(vals: list[float], prev_vals: list[float],
+                 lg_mean: float, k: float = EB_PRIOR_WEIGHT) -> float:
+        if prev_vals:
+            prior = (len(prev_vals) * (sum(prev_vals) / len(prev_vals)) + k * lg_mean) / (len(prev_vals) + k)
+        else:
+            prior = lg_mean
+        if not vals:
+            return float(prior)
+        return float((k * prior + sum(vals)) / (k + len(vals)))
+
+    def features(
+        self,
+        league_priors: dict[str, float] | None = None,
+        cur_season: str | None = None,
+    ) -> dict[str, float]:
         m = self.matches
+        if not m and league_priors is None:
+            return {}
+
+        priors = league_priors or DOMAIN_PRIORS
         feats: dict[str, float] = {}
+
+        if m:
+            last5 = self._last(FORM_WINDOW)
+            feats["w5"] = sum(x["w"] for x in last5)
+            feats["d5"] = sum(x["d"] for x in last5)
+            feats["l5"] = sum(x["l"] for x in last5)
+            feats["gf5"] = sum(x["gf"] for x in last5)
+            feats["ga5"] = sum(x["ga"] for x in last5)
+            feats["ppg_l5"] = (feats["w5"] * 3 + feats["d5"]) / max(len(last5), 1)
+            feats["gf_pg_l5"] = feats["gf5"] / max(len(last5), 1)
+            feats["ga_pg_l5"] = feats["ga5"] / max(len(last5), 1)
+        else:
+            feats["w5"] = 0.0
+            feats["d5"] = 0.0
+            feats["l5"] = 0.0
+            feats["gf5"] = 0.0
+            feats["ga5"] = 0.0
+            feats["ppg_l5"] = priors["ppg"]
+            feats["gf_pg_l5"] = priors["gf"]
+            feats["ga_pg_l5"] = priors["ga"]
+
+        # Resolve active season vs prior season strictly without cross-season leak.
+        if cur_season is not None and self.current_season is not None and str(cur_season) != self.current_season:
+            seas_m: list[dict] = []
+            prev_m: list[dict] = self.season_matches
+        else:
+            seas_m = self.season_matches
+            prev_m = self.prev_season_matches
+
+        def _vals(records: list[dict], key: str, venue: str | None = None) -> list[float]:
+            out: list[float] = []
+            for r in records:
+                if venue is not None and r["venue"] != venue:
+                    continue
+                v = r.get(key)
+                if v is not None and not pd.isna(v):
+                    out.append(float(v))
+            return out
+
+        # Raw season-to-date metrics (kept for TeamHistory / build_site display).
+        ns = len(seas_m)
+        if ns > 0:
+            feats["ppg"] = sum(x["pts"] for x in seas_m) / ns
+            feats["gf_pg"] = sum(x["gf"] for x in seas_m) / ns
+            feats["ga_pg"] = sum(x["ga"] for x in seas_m) / ns
+            home_s = [x for x in seas_m if x["venue"] == "H"]
+            away_s = [x for x in seas_m if x["venue"] == "A"]
+            feats["home_ppg"] = (sum(x["pts"] for x in home_s) / len(home_s)) if home_s else feats["ppg"]
+            feats["away_ppg"] = (sum(x["pts"] for x in away_s) / len(away_s)) if away_s else feats["ppg"]
+            feats["home_gf_pg"] = (sum(x["gf"] for x in home_s) / len(home_s)) if home_s else feats["gf_pg"]
+            feats["home_ga_pg"] = (sum(x["ga"] for x in home_s) / len(home_s)) if home_s else feats["ga_pg"]
+            feats["away_gf_pg"] = (sum(x["gf"] for x in away_s) / len(away_s)) if away_s else feats["gf_pg"]
+            feats["away_ga_pg"] = (sum(x["ga"] for x in away_s) / len(away_s)) if away_s else feats["ga_pg"]
+            feats["cs_rate"] = sum(x["cs"] for x in seas_m) / ns
+            feats["fts_rate"] = sum(x["fts"] for x in seas_m) / ns
+            for key in ("shots", "shots_conc", "sot", "fouls", "cards",
+                        "corners", "corners_conc", "xg_proxy"):
+                vs = _vals(seas_m, key)
+                feats[f"{key}_pg"] = (sum(vs) / len(vs)) if vs else np.nan
+            feats["shot_diff_pg"] = (
+                (feats["shots_pg"] - feats["shots_conc_pg"])
+                if not (np.isnan(feats["shots_pg"]) or np.isnan(feats["shots_conc_pg"])) else np.nan
+            )
+            feats["corner_diff_pg"] = (
+                (feats["corners_pg"] - feats["corners_conc_pg"])
+                if not (np.isnan(feats["corners_pg"]) or np.isnan(feats["corners_conc_pg"])) else np.nan
+            )
+        else:
+            feats["ppg"] = priors["ppg"]
+            feats["gf_pg"] = priors["gf"]
+            feats["ga_pg"] = priors["ga"]
+            feats["home_ppg"] = priors["home_ppg"]
+            feats["away_ppg"] = priors["away_ppg"]
+            feats["home_gf_pg"] = priors["home_gf"]
+            feats["home_ga_pg"] = priors["home_ga"]
+            feats["away_gf_pg"] = priors["away_gf"]
+            feats["away_ga_pg"] = priors["away_ga"]
+            feats["cs_rate"] = priors["cs_rate"]
+            feats["fts_rate"] = priors["fts_rate"]
+            for key in ("shots", "shots_conc", "sot", "fouls", "cards",
+                        "corners", "corners_conc", "xg_proxy"):
+                feats[f"{key}_pg"] = np.nan
+            feats["shot_diff_pg"] = np.nan
+            feats["corner_diff_pg"] = np.nan
+
+        # Empirical-Bayes season-to-date shrunk rates (prior weight K=6).
+        for rec_key, feat_key in (
+            ("pts", "ppg"), ("gf", "gf"), ("ga", "ga"),
+            ("cs", "cs_rate"), ("fts", "fts_rate"),
+            ("shots", "shots"), ("shots_conc", "shots_conc"), ("sot", "sot"),
+            ("shot_diff", "shot_diff"), ("corners", "corners"),
+            ("corners_conc", "corners_conc"), ("corner_diff", "corner_diff"),
+            ("xg_proxy", "xg_proxy"), ("fouls", "fouls"), ("cards", "cards"),
+        ):
+            feats[f"{feat_key}_eb"] = self._eb_rate(
+                _vals(seas_m, rec_key), _vals(prev_m, rec_key), priors[feat_key],
+            )
+
+        for venue_code, prefix_v in (("H", "home"), ("A", "away")):
+            for rec_key, stat_key in (("pts", "ppg"), ("gf", "gf"), ("ga", "ga")):
+                k_name = f"{prefix_v}_{stat_key}"
+                feats[f"{k_name}_eb"] = self._eb_rate(
+                    _vals(seas_m, rec_key, venue=venue_code),
+                    _vals(prev_m, rec_key, venue=venue_code),
+                    priors[k_name],
+                )
+
+        # Cross-season EWMA (half-life = 15 matches).
+        for key in EWMA_METRICS:
+            feats[f"{key}_ewma"] = float(self.ewma.get(key, priors[key]))
+
         if not m:
-            return feats
-        last5 = self._last(FORM_WINDOW)
-        feats["w5"] = sum(x["w"] for x in last5)
-        feats["d5"] = sum(x["d"] for x in last5)
-        feats["l5"] = sum(x["l"] for x in last5)
-        feats["gf5"] = sum(x["gf"] for x in last5)
-        feats["ga5"] = sum(x["ga"] for x in last5)
-        feats["ppg_l5"] = (feats["w5"] * 3 + feats["d5"]) / max(len(last5), 1)
-        n = len(m)
-        feats["ppg"] = sum(x["w"] * 3 + x["d"] for x in m) / n
-        feats["gf_pg"] = sum(x["gf"] for x in m) / n
-        feats["ga_pg"] = sum(x["ga"] for x in m) / n
-        feats["gf_pg_l5"] = feats["gf5"] / max(len(last5), 1)
-        feats["ga_pg_l5"] = feats["ga5"] / max(len(last5), 1)
-        home_m = [x for x in m if x["venue"] == "H"]
-        away_m = [x for x in m if x["venue"] == "A"]
-        feats["home_ppg"] = (sum(x["w"] * 3 + x["d"] for x in home_m) / len(home_m)) if home_m else feats["ppg"]
-        feats["away_ppg"] = (sum(x["w"] * 3 + x["d"] for x in away_m) / len(away_m)) if away_m else feats["ppg"]
-        feats["home_gf_pg"] = (sum(x["gf"] for x in home_m) / len(home_m)) if home_m else feats["gf_pg"]
-        feats["home_ga_pg"] = (sum(x["ga"] for x in home_m) / len(home_m)) if home_m else feats["ga_pg"]
-        feats["away_gf_pg"] = (sum(x["gf"] for x in away_m) / len(away_m)) if away_m else feats["gf_pg"]
-        feats["away_ga_pg"] = (sum(x["ga"] for x in away_m) / len(away_m)) if away_m else feats["ga_pg"]
-        feats["cs_rate"] = sum(1 for x in m if x["ga"] == 0) / n
-        feats["fts_rate"] = sum(1 for x in m if x["gf"] == 0) / n
-        feats["momentum"] = feats["ppg_l5"] - feats["ppg"]
-        for key in ("shots", "shots_conc", "sot", "fouls", "cards"):
-            vals = [x[key] for x in m if x.get(key) is not None]
-            feats[f"{key}_pg"] = sum(vals) / len(vals) if vals else np.nan
-        feats["shot_diff_pg"] = (
-            (feats["shots_pg"] - feats["shots_conc_pg"])
-            if not (np.isnan(feats["shots_pg"]) or np.isnan(feats["shots_conc_pg"])) else np.nan
-        )
+            feats["momentum"] = 0.0
+        elif league_priors is not None:
+            feats["momentum"] = float(feats["ppg_l5"] - feats["ppg_eb"])
+        else:
+            feats["momentum"] = float(feats["ppg_l5"] - feats["ppg"])
+
         return feats
 
 
@@ -427,33 +893,163 @@ def load_injury_drags(league: str) -> dict[str, dict[str, float]]:
     return out
 
 
+def _load_team_news_payload(league: str) -> tuple[str | None, dict[str, dict]]:
+    """Load full team_news_{league}.json payload for horizon/return-date gating."""
+    path = settings.data_dir / f"team_news_{league}.json"
+    if not path.exists():
+        return None, {}
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return None, {}
+    fetched_raw = str(data.get("fetched_at") or "")[:10]
+    fetched_date = None
+    if len(fetched_raw) == 10:
+        try:
+            date.fromisoformat(fetched_raw)
+            fetched_date = fetched_raw
+        except ValueError:
+            fetched_date = None
+    return fetched_date, data.get("teams", {})
+
+
+def _injury_horizon_weight(kickoff_str: str, ref_date: date) -> float:
+    """Horizon gate: 1.0 within 7d, linear taper 8-21d, 0.0 beyond 21d."""
+    horizon = (date.fromisoformat(kickoff_str) - ref_date).days
+    if horizon <= INJURY_HORIZON_FULL_DAYS:
+        return 1.0
+    if horizon <= INJURY_HORIZON_MAX_DAYS:
+        return (22.0 - float(horizon)) / 15.0
+    return 0.0
+
+
+def _gated_team_injury(
+    team: str,
+    info: dict,
+    kickoff_str: str,
+    horizon_w: float,
+    squad_ctx: dict[str, list[dict]] | None,
+) -> tuple[float, float, int]:
+    """Apply horizon gating and expected_return < kickoff filtering."""
+    if horizon_w <= 0.0 or not info:
+        return 0.0, 0.0, 0
+
+    all_entries = list(info.get("out", [])) + list(info.get("doubtful", []))
+    if all_entries:
+        active: list[dict] = []
+        filtered_any = False
+        for e in all_entries:
+            ret = str(e.get("expected_return") or "")[:10]
+            if len(ret) == 10 and ret < kickoff_str:
+                filtered_any = True
+                continue
+            active.append(e)
+        if filtered_any:
+            if not active:
+                return 0.0, 0.0, 0
+            from .team_news import _compute_team_drags
+            key_abs, d_att, d_def = _compute_team_drags(
+                [dict(e) for e in active], (squad_ctx or {}).get(team, []),
+            )
+            return float(d_att) * horizon_w, float(d_def) * horizon_w, int(key_abs)
+
+    d_att = float(info.get("drag_att", 0.0)) * horizon_w
+    d_def = float(info.get("drag_def", 0.0)) * horizon_w
+    key_abs = int(info.get("key_absences", 0))
+    return d_att, d_def, key_abs
+
+
+def _extract_row_stats(
+    fx,
+    raw_stats_map: dict[tuple[str, str, str], dict[str, float | None]],
+    datestr: str,
+    home: str,
+    away: str,
+) -> tuple[dict, dict]:
+    """Build per-side match stats dicts with fallback to raw CSV HC/AC/HxG/AxG."""
+    def _num(v) -> float | None:
+        return None if v is None or pd.isna(v) else float(v)
+
+    hc = _num(fx.get("hc") if hasattr(fx, "get") else getattr(fx, "hc", None))
+    ac = _num(fx.get("ac") if hasattr(fx, "get") else getattr(fx, "ac", None))
+    hxg = _num(fx.get("hxg") if hasattr(fx, "get") else getattr(fx, "hxg", None))
+    axg = _num(fx.get("axg") if hasattr(fx, "get") else getattr(fx, "axg", None))
+
+    if hc is None or ac is None or hxg is None or axg is None:
+        raw_rec = raw_stats_map.get((home, away, datestr))
+        if raw_rec is None:
+            dt = date.fromisoformat(datestr)
+            for off in (-1, 1):
+                raw_rec = raw_stats_map.get((home, away, (dt + timedelta(days=off)).isoformat()))
+                if raw_rec is not None:
+                    break
+        if raw_rec is not None:
+            if hc is None:
+                hc = raw_rec.get("hc")
+            if ac is None:
+                ac = raw_rec.get("ac")
+            if hxg is None:
+                hxg = raw_rec.get("hxg")
+            if axg is None:
+                axg = raw_rec.get("axg")
+
+    hs = _num(fx.get("hs"))
+    as_ = _num(fx.get("as_"))
+    hst = _num(fx.get("hst"))
+    ast = _num(fx.get("ast"))
+    hf = _num(fx.get("hf"))
+    af = _num(fx.get("af"))
+    hy, hr = _num(fx.get("hy")), _num(fx.get("hr"))
+    ay, ar = _num(fx.get("ay")), _num(fx.get("ar"))
+    h_cards = ((hy or 0.0) + (hr or 0.0) * 2.0) if (hy is not None or hr is not None) else None
+    a_cards = ((ay or 0.0) + (ar or 0.0) * 2.0) if (ay is not None or ar is not None) else None
+
+    h_stats = {
+        "shots": hs, "shots_conc": as_, "sot": hst,
+        "corners": hc, "corners_conc": ac,
+        "shot_diff": (hs - as_) if (hs is not None and as_ is not None) else None,
+        "corner_diff": (hc - ac) if (hc is not None and ac is not None) else None,
+        "real_xg": hxg,
+        "xg_proxy": compute_xg_proxy(hs, hst, hc, hxg),
+        "fouls": hf, "cards": h_cards,
+    }
+    a_stats = {
+        "shots": as_, "shots_conc": hs, "sot": ast,
+        "corners": ac, "corners_conc": hc,
+        "shot_diff": (as_ - hs) if (as_ is not None and hs is not None) else None,
+        "corner_diff": (ac - hc) if (ac is not None and hc is not None) else None,
+        "real_xg": axg,
+        "xg_proxy": compute_xg_proxy(as_, ast, ac, axg),
+        "fouls": af, "cards": a_cards,
+    }
+    return h_stats, a_stats
+
+
 def latest_team_states(league: str) -> dict[str, dict[str, float]]:
     """Post-match TeamHistory features for every team after all finished fixtures."""
     fixtures_path = settings.data_dir / f"fixtures_{league}.csv"
-    df = pd.read_csv(fixtures_path, parse_dates=["date"])
-    df = df[df["status"] == "finished"].sort_values("date")
+    df = pd.read_csv(fixtures_path, parse_dates=["date"], dtype={"season": str})
+    df = df[df["status"] == "finished"].sort_values("date", kind="mergesort")
+    raw_stats_map = load_raw_match_stats(league)
     histories: dict[str, TeamHistory] = {}
-    num = lambda v: None if pd.isna(v) else float(v)
+    league_stats = OnlineLeagueStats()
+    cur_season = str(df.iloc[-1]["season"]) if not df.empty else None
     for _, r in df.iterrows():
         datestr = str(r["date"])[:10]
+        seas = str(r["season"])
         hg, ag = int(r["home_goals"]), int(r["away_goals"])
-        h_stats = {
-            "shots": num(r.get("hs")), "shots_conc": num(r.get("as_")),
-            "sot": num(r.get("hst")), "fouls": num(r.get("hf")),
-            "cards": (num(r.get("hy")) or 0.0) + (num(r.get("hr")) or 0.0) * 2.0
-            if pd.notna(r.get("hy")) or pd.notna(r.get("hr")) else None,
-        }
-        a_stats = {
-            "shots": num(r.get("as_")), "shots_conc": num(r.get("hs")),
-            "sot": num(r.get("ast")), "fouls": num(r.get("af")),
-            "cards": (num(r.get("ay")) or 0.0) + (num(r.get("ar")) or 0.0) * 2.0
-            if pd.notna(r.get("ay")) or pd.notna(r.get("ar")) else None,
-        }
+        h_stats, a_stats = _extract_row_stats(r, raw_stats_map, datestr, r["home"], r["away"])
+        priors = league_stats.priors()
         histories.setdefault(r["home"], TeamHistory()).add(
-            datestr, "H", hg, ag, h_stats, r["away"])
+            datestr, "H", hg, ag, h_stats, r["away"], season=seas, league_priors=priors)
         histories.setdefault(r["away"], TeamHistory()).add(
-            datestr, "A", ag, hg, a_stats, r["home"])
-    return {team: hist.features() for team, hist in histories.items()}
+            datestr, "A", ag, hg, a_stats, r["home"], season=seas, league_priors=priors)
+        league_stats.update(hg, ag, h_stats, a_stats)
+    priors = league_stats.priors()
+    return {
+        team: hist.features(league_priors=priors, cur_season=cur_season)
+        for team, hist in histories.items()
+    }
 
 
 def load_h2h_dated(league: str) -> dict[str, list[dict]]:
@@ -533,14 +1129,7 @@ def compute_rest_days(
     last_date: dict[str, str],
     euro: dict[str, list[dict]] | None = None,
 ) -> int:
-    """Calculate physical rest days before a fixture at datestr.
-
-    Considers both domestic league matches and European competitions.
-    Strictly filters to prior matches (date < datestr).
-    Handles summer/winter breaks (>30 days) and season openers with a
-    neutral fully-rested baseline, eliminating artificial bias against
-    promoted teams.
-    """
+    """Calculate physical rest days before a fixture at datestr."""
     candidates: list[str] = []
     last_dom = last_date.get(team)
     if last_dom and last_dom < datestr:
@@ -553,7 +1142,7 @@ def compute_rest_days(
                 candidates.append(edate)
 
     if not candidates:
-        return 7  # Baseline for opening fixtures without prior history
+        return 7
 
     most_recent = max(candidates)
     delta = (date.fromisoformat(datestr) - date.fromisoformat(most_recent)).days
@@ -561,9 +1150,26 @@ def compute_rest_days(
     if delta <= 0:
         return 1
     if delta > 30:
-        # Offseason / multi-week break: full physical recovery
         return 14
     return min(delta, 21)
+
+
+# Exact keys emitted per team from TeamHistory into the ML feature table.
+TEAM_MODEL_STAT_KEYS = (
+    # form (short 5-match)
+    "w5", "d5", "l5", "ppg_l5", "gf5", "ga5", "gf_pg_l5", "ga_pg_l5", "momentum",
+    # season_ewma (EB K=6 + cross-season EWMA HL=15)
+    "ppg_eb", "gf_eb", "ga_eb", "cs_rate_eb", "fts_rate_eb",
+    "gf_ewma", "ga_ewma", "xg_proxy_eb", "xg_proxy_ewma",
+    # shots_corners_gap
+    "shots_eb", "shots_conc_eb", "sot_eb", "shot_diff_eb",
+    "corners_eb", "corners_conc_eb", "corner_diff_eb",
+    "shots_ewma", "sot_ewma", "corners_ewma", "shot_diff_ewma", "corner_diff_ewma",
+    # venue
+    "home_ppg_eb", "away_ppg_eb", "home_gf_eb", "home_ga_eb", "away_gf_eb", "away_ga_eb",
+    # discipline
+    "fouls_eb", "cards_eb",
+)
 
 
 def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict]:
@@ -574,43 +1180,83 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
     row per scheduled fixture is emitted (no goals/result columns).
     """
     fixtures_path = settings.data_dir / f"fixtures_{league}.csv"
-    df = pd.read_csv(fixtures_path, parse_dates=["date"])
-    df = df.sort_values("date").reset_index(drop=True)
+    df = pd.read_csv(fixtures_path, parse_dates=["date"], dtype={"season": str})
+    df = df.sort_values("date", kind="mergesort").reset_index(drop=True)
 
     h2h_idx = load_h2h_dated(league)
     euro = load_european()
     euro_cal = load_european_calendar() if mode == "predict" else euro
     squad_hist = load_squad_match_history(league)
-    injury_drags = load_injury_drags(league)
+    fetched_date, team_news = _load_team_news_payload(league)
     odds_map = load_devigged_odds(league)
+    raw_stats_map = load_raw_match_stats(league)
+
+    squad_ctx: dict[str, list[dict]] | None = None
+    if mode == "predict" and any(
+        (info.get("out") or info.get("doubtful")) for info in team_news.values()
+    ):
+        from .team_news import _load_squad_context
+        squad_ctx = _load_squad_context(league)
+
+    # Anchor date for live injury horizon gating.
+    ref_date: date | None = None
+    if mode == "predict":
+        if fetched_date is not None:
+            ref_date = date.fromisoformat(fetched_date)
+        else:
+            fin_dates = df.loc[df["status"] == "finished", "date"]
+            if not fin_dates.empty:
+                ref_date = pd.to_datetime(fin_dates).max().date()
+            elif not df.empty:
+                ref_date = pd.to_datetime(df["date"]).min().date()
+            else:
+                ref_date = date.today()
 
     histories: dict[str, TeamHistory] = {}
+    league_stats = OnlineLeagueStats()
+    opp_ratings = OnlineOpponentAdjustedRatings()
+    pi_ratings = PiRatings()
     last_date: dict[str, str] = {}
     all_dates: dict[str, list[str]] = {}
     elo_ratings: dict[str, float] = {}
+    first_season: str | None = None
+    cur_season: str | None = None
+    active_prev_teams: set[str] = set()
+    cur_season_teams: set[str] = set()
+    squad_obs_vals: list[float] = []
     rows: list[dict] = []
 
-    def stats_for(is_home: bool, r) -> dict:
-        shots = r["hs"] if is_home else r["as_"]
-        shots_c = r["as_"] if is_home else r["hs"]
-        sot = r["hst"] if is_home else r["ast"]
-        fouls = r["hf"] if is_home else r["af"]
-        cards = ((r["hy"] or 0) + (r["hr"] or 0) * 2) if is_home else (
-            (r["ay"] or 0) + (r["ar"] or 0) * 2)
-        num = lambda v: None if pd.isna(v) else float(v)
-        return {
-            "shots": num(shots), "shots_conc": num(shots_c), "sot": num(sot),
-            "fouls": num(fouls), "cards": num(cards),
-        }
+    def _advance_season_and_init_teams(season_str: str, home: str, away: str) -> None:
+        nonlocal first_season, cur_season, active_prev_teams, cur_season_teams
+        if first_season is None:
+            first_season = season_str
+            cur_season = season_str
+        elif season_str != cur_season:
+            for t in cur_season_teams:
+                elo_ratings[t] = ELO_SEASON_PERSIST * elo_ratings[t] + (1.0 - ELO_SEASON_PERSIST) * ELO_START
+            opp_ratings.on_season_change(cur_season_teams)
+            active_prev_teams = cur_season_teams
+            cur_season_teams = set()
+            cur_season = season_str
 
-    def feature_row(fx, home: str, away: str, datestr: str) -> dict:
+        for t in (home, away):
+            if t not in elo_ratings:
+                elo_ratings[t] = ELO_START if season_str == first_season else ELO_PROMOTED_START
+            elif season_str != first_season and t not in active_prev_teams and t not in cur_season_teams:
+                elo_ratings[t] = ELO_PROMOTED_START
+            cur_season_teams.add(t)
+
+    def feature_row(fx, home: str, away: str, datestr: str, season_str: str) -> dict:
+        priors = league_stats.priors()
         hh = histories.setdefault(home, TeamHistory())
         ah = histories.setdefault(away, TeamHistory())
-        hf, af = hh.features(), ah.features()
+        hf = hh.features(league_priors=priors, cur_season=season_str)
+        af = ah.features(league_priors=priors, cur_season=season_str)
+
         row: dict = {
             "fixture_id": fx["fixture_id"],
             "date": datestr,
-            "season": str(fx["season"]),
+            "season": season_str,
             "home": home,
             "away": away,
         }
@@ -619,17 +1265,25 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
             row["away_goals"] = int(fx["away_goals"])
             row["result"] = 2 if fx["home_goals"] > fx["away_goals"] else (
                 1 if fx["home_goals"] == fx["away_goals"] else 0)
+
         for prefix, feats in (("h_", hf), ("a_", af)):
-            for k, v in feats.items():
-                row[f"{prefix}{k}"] = v
+            for k in TEAM_MODEL_STAT_KEYS:
+                row[f"{prefix}{k}"] = feats[k]
+
+        row.update(opp_ratings.get(home, away))
+
         for prefix, team, side_lbl in (("h_", home, "home"), ("a_", away, "away")):
             sq = _squad_features_before(squad_hist.get(team, []), datestr)
-            row[f"{prefix}squad_top3_ga_l5"] = sq.get("squad_top3_ga_l5", np.nan)
+            sq_val = sq.get("squad_top3_ga_l5", np.nan)
+            row[f"{prefix}squad_top3_ga_l5"] = sq_val
+            row[f"{prefix}squad_avail"] = 1 if not pd.isna(sq_val) else 0
             row[f"ctx_gk_save_{side_lbl}"] = sq.get("gk_save_pct_l5", np.nan)
+
         row.update(h2h_metrics_before(h2h_idx, home, away, datestr))
-        hc, ac = CITY_COORDS.get(home), CITY_COORDS.get(away)
+        hc_coord, ac_coord = CITY_COORDS.get(home), CITY_COORDS.get(away)
         row["h_travel_km"] = 0.0
-        row["a_travel_km"] = haversine_km(ac, hc) if hc and ac else 0.0
+        row["a_travel_km"] = haversine_km(ac_coord, hc_coord) if hc_coord and ac_coord else 0.0
+
         dt_cur = date.fromisoformat(datestr)
         cut_14d = (dt_cur - timedelta(days=14)).isoformat()
         for prefix, team, side_lbl in (("h_", home, "home"), ("a_", away, "away")):
@@ -638,139 +1292,156 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
             eur_14 = sum(1 for e in euro_cal.get(team, []) if cut_14d <= e["date"] < datestr)
             row[f"ctx_games14_{side_lbl}"] = float(dom_14 + eur_14)
         row["rest_diff"] = float(row["h_rest_days"] - row["a_rest_days"])
+
         for prefix, team in (("h_", home), ("a_", away)):
             cal_played = [e for e in euro_cal.get(team, []) if str(e.get("date", ""))[:10] < datestr]
             if cal_played:
                 last_cal = cal_played[-1]
-                gap = (dt_cur - date.fromisoformat(str(last_cal["date"])[:10])).days
-                row[f"{prefix}euro_days_since"] = gap
-                row[f"{prefix}euro_midweek"] = 1 if gap <= 4 else 0
+                raw_gap = max(0, (dt_cur - date.fromisoformat(str(last_cal["date"])[:10])).days)
+                row[f"{prefix}euro_days_since"] = min(raw_gap, EURO_DAYS_CAP)
+                row[f"{prefix}euro_midweek"] = 1 if raw_gap <= 4 else 0
+                row[f"{prefix}euro_recency"] = (
+                    0.0 if raw_gap > EURO_DAYS_CAP else math.exp(-raw_gap / 7.0)
+                )
             else:
-                row[f"{prefix}euro_days_since"] = 999
+                row[f"{prefix}euro_days_since"] = EURO_DAYS_CAP
                 row[f"{prefix}euro_midweek"] = 0
+                row[f"{prefix}euro_recency"] = 0.0
             played_fin = [e for e in euro.get(team, []) if str(e.get("date", ""))[:10] < datestr]
-            season_euro = [e for e in played_fin
-                           if str(e.get("date", ""))[:10] >= f"{row['season']}-07-01"]
+            season_euro = [
+                e for e in played_fin
+                if str(e.get("date", ""))[:10] >= f"{season_str}-07-01"
+            ]
             if season_euro:
-                row[f"{prefix}euro_ppg"] = (
-                    sum(e["pts"] for e in season_euro) / len(season_euro))
+                row[f"{prefix}euro_ppg"] = sum(e["pts"] for e in season_euro) / len(season_euro)
                 row[f"{prefix}euro_gd"] = sum(e["gf"] - e["ga"] for e in season_euro)
             else:
                 row[f"{prefix}euro_ppg"] = 1.0
                 row[f"{prefix}euro_gd"] = 0
 
-        # Player availability and injury drags: pre-match signals only.
+        # Live injury drags: emitted purely as ctx_* (excluded from ML features)
+        # and horizon-gated <= 21 days in predict mode.
         if mode == "predict":
-            h_drag = injury_drags.get(home, {})
-            a_drag = injury_drags.get(away, {})
-            h_att = float(h_drag.get("drag_att", 0.0))
-            h_def = float(h_drag.get("drag_def", 0.0))
-            a_att = float(a_drag.get("drag_att", 0.0))
-            a_def = float(a_drag.get("drag_def", 0.0))
-            row["h_key_absences"] = int(h_drag.get("key_absences", 0))
-            row["a_key_absences"] = int(a_drag.get("key_absences", 0))
+            assert ref_date is not None
+            h_w = _injury_horizon_weight(datestr, ref_date)
+            h_att, h_def, h_key = _gated_team_injury(
+                home, team_news.get(home, {}), datestr, h_w, squad_ctx,
+            )
+            a_att, a_def, a_key = _gated_team_injury(
+                away, team_news.get(away, {}), datestr, h_w, squad_ctx,
+            )
         else:
-            # Zero lookahead leakage: historical matches did not have today's injury report
             h_att = h_def = a_att = a_def = 0.0
-            row["h_key_absences"] = 0
-            row["a_key_absences"] = 0
+            h_key = a_key = 0
 
-        row["h_injury_drag_att"] = h_att
-        row["h_injury_drag_def"] = h_def
-        row["a_injury_drag_att"] = a_att
-        row["a_injury_drag_def"] = a_def
-        row["injury_drag_diff"] = (h_att + h_def) - (a_att + a_def)
+        row["ctx_inj_att_home"] = h_att
+        row["ctx_inj_def_home"] = h_def
+        row["ctx_inj_att_away"] = a_att
+        row["ctx_inj_def_away"] = a_def
+        row["ctx_key_abs_home"] = h_key
+        row["ctx_key_abs_away"] = a_key
 
-        # Elo: pre-match ratings only (chronological, no leakage).
-        rh = elo_ratings.get(home, ELO_START)
-        ra = elo_ratings.get(away, ELO_START)
+        # Elo and Pi-ratings: strictly pre-match (shift(1)).
+        rh = elo_ratings[home]
+        ra = elo_ratings[away]
         row["h_elo"] = rh
         row["a_elo"] = ra
         row["elo_diff"] = rh - ra
-        row["effective_elo_diff"] = row["elo_diff"] - 150.0 * row["injury_drag_diff"]
+        pi_h, pi_a, pi_d = pi_ratings.get(home, away)
+        row["pi_home"] = pi_h
+        row["pi_away"] = pi_a
+        row["pi_diff"] = pi_d
 
-        # De-vigged market odds (closing odds, known pre-kickoff). Allow +-1d
-        # fallback for UTC vs local European kickoff date differences.
+        # Shin de-vigged sharp closing odds: benchmark-only columns (bench_odds_*).
         probs = odds_map.get((home, away, datestr))
         if probs is None:
-            dt = date.fromisoformat(datestr)
             for off in (-1, 1):
-                probs = odds_map.get((home, away, (dt + timedelta(days=off)).isoformat()))
+                probs = odds_map.get((home, away, (dt_cur + timedelta(days=off)).isoformat()))
                 if probs is not None:
                     break
         if probs is not None:
-            row["odds_p_home"], row["odds_p_draw"], row["odds_p_away"] = probs
-            row["odds_available"] = 1
+            row["bench_odds_p_home"], row["bench_odds_p_draw"], row["bench_odds_p_away"] = probs
+            row["bench_odds_available"] = 1
         else:
-            row["odds_p_home"] = np.nan
-            row["odds_p_draw"] = np.nan
-            row["odds_p_away"] = np.nan
-            row["odds_available"] = 0
+            row["bench_odds_p_home"] = 1.0 / 3.0
+            row["bench_odds_p_draw"] = 1.0 / 3.0
+            row["bench_odds_p_away"] = 1.0 / 3.0
+            row["bench_odds_available"] = 0
         return row
 
     for _, fx in df.iterrows():
         datestr = str(fx["date"])[:10]
+        season_str = str(fx["season"])
         home, away = fx["home"], fx["away"]
         if fx["status"] != "finished":
             if mode == "predict":
-                rows.append(feature_row(fx, home, away, datestr))
+                _advance_season_and_init_teams(season_str, home, away)
+                rows.append(feature_row(fx, home, away, datestr, season_str))
                 last_date[home] = datestr
                 last_date[away] = datestr
                 all_dates.setdefault(home, []).append(datestr)
                 all_dates.setdefault(away, []).append(datestr)
             continue
+
+        _advance_season_and_init_teams(season_str, home, away)
+        row = feature_row(fx, home, away, datestr, season_str)
         if mode == "train":
-            rows.append(feature_row(fx, home, away, datestr))
+            rows.append(row)
+        else:
+            for col in ("h_squad_top3_ga_l5", "a_squad_top3_ga_l5"):
+                if not pd.isna(row[col]):
+                    squad_obs_vals.append(float(row[col]))
+
         hg, ag = int(fx["home_goals"]), int(fx["away_goals"])
+        h_stats, a_stats = _extract_row_stats(fx, raw_stats_map, datestr, home, away)
+        priors = league_stats.priors()
         histories.setdefault(home, TeamHistory()).add(
-            datestr, "H", hg, ag, stats_for(True, fx), away)
+            datestr, "H", hg, ag, h_stats, away, season=season_str, league_priors=priors)
         histories.setdefault(away, TeamHistory()).add(
-            datestr, "A", ag, hg, stats_for(False, fx), home)
-        rh, ra = elo_update(elo_ratings.get(home, ELO_START),
-                            elo_ratings.get(away, ELO_START), hg, ag)
+            datestr, "A", ag, hg, a_stats, home, season=season_str, league_priors=priors)
+        opp_ratings.update(
+            home, away,
+            {"goals": float(hg), "sot": h_stats["sot"], "corners": h_stats["corners"]},
+            {"goals": float(ag), "sot": a_stats["sot"], "corners": a_stats["corners"]},
+        )
+        pi_ratings.update(home, away, hg, ag)
+        rh, ra = elo_update(elo_ratings[home], elo_ratings[away], hg, ag)
         elo_ratings[home], elo_ratings[away] = rh, ra
+        league_stats.update(hg, ag, h_stats, a_stats)
         last_date[home] = datestr
         last_date[away] = datestr
         all_dates.setdefault(home, []).append(datestr)
         all_dates.setdefault(away, []).append(datestr)
 
     feats_df = pd.DataFrame(rows)
-    # Neutral imputation for teams with no history yet (early rows):
-    # in train mode, use expanding mean forward in time to prevent lookahead;
-    # in predict mode, fill missing team-history metrics with league means from
-    # finished histories (preventing 0.0 distortion for promoted clubs).
-    hist_feats = [h.features() for h in histories.values() if h.matches] if mode != "train" else []
-    if hist_feats and not feats_df.empty:
-        for base_k in hist_feats[0]:
-            for prefix in ("h_", "a_"):
-                col = f"{prefix}{base_k}"
-                if col not in feats_df.columns:
-                    feats_df[col] = np.nan
-    for col in feature_columns(feats_df):
-        if feats_df[col].isna().any():
+    if not feats_df.empty:
+        squad_predict_fill = (
+            float(np.mean(squad_obs_vals)) if squad_obs_vals else SQUAD_TOP3_GA_DEFAULT
+        )
+        for col in feature_columns(feats_df):
+            if not feats_df[col].isna().any():
+                continue
             default = NEUTRAL_DEFAULTS.get(col)
-            if col.startswith(("h_squad_", "a_squad_")) and mode == "train":
-                # Fill from expanding mean forward once lineup history begins; keep prior rows at neutral default (no lookahead bfill).
-                feats_df[col] = feats_df[col].fillna(
-                    feats_df[col].expanding().mean()
-                ).fillna(default if default is not None else 0.0)
-            elif default is None:
+            if col in ("h_squad_top3_ga_l5", "a_squad_top3_ga_l5"):
                 if mode == "train":
                     feats_df[col] = feats_df[col].fillna(
                         feats_df[col].expanding().mean()
-                    ).fillna(0.0)
+                    ).fillna(SQUAD_TOP3_GA_DEFAULT)
                 else:
-                    base_k = col[2:] if col.startswith(("h_", "a_")) else col
-                    vals = [float(hf[base_k]) for hf in hist_feats
-                            if base_k in hf and not pd.isna(hf[base_k])]
-                    fill_val = float(np.mean(vals)) if vals else 0.0
-                    feats_df[col] = feats_df[col].fillna(fill_val)
-            else:
+                    feats_df[col] = feats_df[col].fillna(squad_predict_fill)
+            elif default is not None:
                 feats_df[col] = feats_df[col].fillna(default)
+            elif mode == "train":
+                feats_df[col] = feats_df[col].fillna(
+                    feats_df[col].expanding().mean()
+                ).fillna(0.0)
+            else:
+                feats_df[col] = feats_df[col].fillna(0.0)
 
     data_hash = hashlib.sha1(
         pd.read_csv(fixtures_path, usecols=["fixture_id", "home_goals", "away_goals"])
-        .to_csv(index=False).encode()).hexdigest()[:12]
+        .to_csv(index=False).encode()
+    ).hexdigest()[:12]
     meta = {
         "feature_logic_version": feature_logic_version(),
         "built_at": datetime.now(timezone.utc).isoformat(),
@@ -790,8 +1461,6 @@ def main(argv: list[str] | None = None) -> int:
         version8 = meta["feature_logic_version"][:8]
         out = settings.data_dir / f"features_{league}.csv"
         feats_df.to_csv(out, index=False)
-        # Versioned snapshot (immutable, addressable by feature code version)
-        # plus the unversioned pointer that existing consumers read.
         write_parquet(feats_df, features_lake_versioned_path(league, version8))
         write_parquet(feats_df, features_lake_path(league))
         (settings.data_dir / f"features_{league}.meta.json").write_text(
