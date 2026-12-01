@@ -5,6 +5,7 @@ import json
 import math
 
 import pandas as pd
+import pytest
 
 from etl import features
 from etl.features import (
@@ -264,6 +265,46 @@ def test_injury_drag_horizon_gating_and_no_leakage(tmp_path, monkeypatch):
     assert r_far["ctx_inj_att_home"] == 0.0
     assert r_far["ctx_inj_def_home"] == 0.0
     assert r_far["ctx_key_abs_home"] == 0
+
+
+def test_gated_team_injury_supports_3_and_4_tuple_team_drags(monkeypatch):
+    """_gated_team_injury supports both 3-tuple and 4-tuple _compute_team_drags contracts."""
+    from etl import team_news
+
+    info = {
+        "drag_att": 0.20,
+        "drag_def": 0.10,
+        "key_absences": 2,
+        "out": [
+            {"player": "Player A", "bucket": "out", "expected_return": "2026-11-20"},
+            {"player": "Player B", "bucket": "out", "expected_return": "2026-10-10"},
+        ],
+        "doubtful": [],
+    }
+
+    monkeypatch.setattr(team_news, "_compute_team_drags", lambda active, sq: (1, 0.12, 0.04))
+    d_att3, d_def3, key3 = features._gated_team_injury("Arsenal", info, "2026-10-15", 0.5, None)
+    assert (key3, round(d_att3, 6), round(d_def3, 6)) == (1, 0.06, 0.02)
+
+    monkeypatch.setattr(team_news, "_compute_team_drags", lambda active, sq: (1, 2, 0.12, 0.04))
+    d_att4, d_def4, key4 = features._gated_team_injury("Arsenal", info, "2026-10-15", 0.5, None)
+    assert (key4, round(d_att4, 6), round(d_def4, 6)) == (1, 0.06, 0.02)
+
+    monkeypatch.setattr(team_news, "_compute_team_drags", lambda active, sq: (1, 0.12))
+    with pytest.raises(ValueError):
+        features._gated_team_injury("Arsenal", info, "2026-10-15", 0.5, None)
+
+
+def test_team_history_xg_fallback_key():
+    """TeamHistory.add accepts either 'real_xg' or legacy 'xg' stats key for xg_proxy."""
+    th = TeamHistory()
+    th.add(
+        "2026-09-01", "H", 2, 0,
+        {"shots": 10.0, "sot": 4.0, "corners": 5.0, "xg": 2.4},
+        "Chelsea", season="2026",
+    )
+    expected = (1.0 - EWMA_ALPHA) * features.DOMAIN_PRIORS["xg_proxy"] + EWMA_ALPHA * 2.4
+    assert abs(th.features()["xg_proxy_ewma"] - expected) < 1e-9
 
 
 def test_load_injury_drags_fallback(tmp_path, monkeypatch):

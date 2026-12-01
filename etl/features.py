@@ -597,9 +597,12 @@ class TeamHistory:
                 if c_for is not None and c_ag is not None else None
             )
         if "xg_proxy" not in enriched:
+            real_xg = enriched.get("real_xg")
+            if real_xg is None or pd.isna(real_xg):
+                real_xg = enriched.get("xg")
             enriched["xg_proxy"] = compute_xg_proxy(
                 enriched.get("shots"), enriched.get("sot"),
-                enriched.get("corners"), enriched.get("real_xg"),
+                enriched.get("corners"), real_xg,
             )
 
         rec = {
@@ -948,9 +951,12 @@ def _gated_team_injury(
             if not active:
                 return 0.0, 0.0, 0
             from .team_news import _compute_team_drags
-            key_abs, d_att, d_def = _compute_team_drags(
+            res = _compute_team_drags(
                 [dict(e) for e in active], (squad_ctx or {}).get(team, []),
             )
+            if len(res) not in (3, 4):
+                raise ValueError(f"Unexpected _compute_team_drags return length: {len(res)}")
+            key_abs, d_att, d_def = res[0], res[-2], res[-1]
             return float(d_att) * horizon_w, float(d_def) * horizon_w, int(key_abs)
 
     d_att = float(info.get("drag_att", 0.0)) * horizon_w
