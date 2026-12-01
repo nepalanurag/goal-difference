@@ -70,7 +70,8 @@ def test_finished_hash_includes_scheduled_calendar(tmp_path, monkeypatch):
 def test_latest_team_features_includes_latest_finished_match(tmp_path, monkeypatch):
     rows = [
         {"fixture_id": "f1", "date": "2026-10-10", "season": "2026",
-         "home": "Arsenal", "away": "Chelsea", "home_goals": 3, "away_goals": 0, "status": "finished"},
+         "home": "Arsenal", "away": "Chelsea", "home_goals": 3, "away_goals": 0,
+         "hc": 7.0, "ac": 2.0, "hxg": 2.45, "axg": 0.40, "status": "finished"},
     ]
     pd.DataFrame(rows).to_csv(tmp_path / "fixtures_pl.csv", index=False)
     pd.DataFrame({"fixture_id": []}).to_csv(tmp_path / "features_pl.csv", index=False)
@@ -79,6 +80,36 @@ def test_latest_team_features_includes_latest_finished_match(tmp_path, monkeypat
     ld = LeagueData("pl")
     assert ld.latest_team_features("Arsenal")["gf_pg"] == 3.0
     assert ld.latest_team_features("Chelsea")["ga_pg"] == 3.0
+
+
+def test_latest_team_features_passes_real_xg_and_corners(tmp_path, monkeypatch):
+    from etl import build_site
+
+    seen = []
+    class _SpyHistory:
+        def add(self, date, venue, gf, ga, stats, opp):
+            seen.append((venue, stats))
+        def features(self):
+            return {"gf_pg": 2.0}
+
+    rows = [
+        {"fixture_id": "f1", "date": "2026-10-10", "season": "2026",
+         "home": "Arsenal", "away": "Chelsea", "home_goals": 2, "away_goals": 1,
+         "hc": 8.0, "ac": 3.0, "hxg": 2.35, "axg": 0.75, "status": "finished"},
+    ]
+    pd.DataFrame(rows).to_csv(tmp_path / "fixtures_pl.csv", index=False)
+    pd.DataFrame({"fixture_id": []}).to_csv(tmp_path / "features_pl.csv", index=False)
+    (tmp_path / "h2h_pl.json").write_text("{}")
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    monkeypatch.setattr(build_site, "TeamHistory", _SpyHistory)
+
+    ld = LeagueData("pl")
+    ld.latest_team_features("Arsenal")
+    by_venue = dict(seen)
+    assert by_venue["H"]["real_xg"] == 2.35
+    assert by_venue["H"]["corners"] == 8.0 and by_venue["H"]["corners_conc"] == 3.0
+    assert by_venue["A"]["real_xg"] == 0.75
+    assert by_venue["A"]["corners"] == 3.0 and by_venue["A"]["corners_conc"] == 8.0
 
 
 def test_build_players_renders_risers_edge_and_bundesliga_ligue1(tmp_path, monkeypatch):

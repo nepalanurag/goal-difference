@@ -1111,7 +1111,7 @@ class LeagueData:
                 h_stats = {
                     "shots": num(r.get("hs")), "shots_conc": num(r.get("as_")),
                     "sot": num(r.get("hst")), "corners": num(r.get("hc")),
-                    "corners_conc": num(r.get("ac")), "xg": num(r.get("hxg")),
+                    "corners_conc": num(r.get("ac")), "real_xg": num(r.get("hxg")),
                     "fouls": num(r.get("hf")),
                     "cards": (num(r.get("hy")) or 0.0) + (num(r.get("hr")) or 0.0) * 2.0
                     if pd.notna(r.get("hy")) or pd.notna(r.get("hr")) else None,
@@ -1119,7 +1119,7 @@ class LeagueData:
                 a_stats = {
                     "shots": num(r.get("as_")), "shots_conc": num(r.get("hs")),
                     "sot": num(r.get("ast")), "corners": num(r.get("ac")),
-                    "corners_conc": num(r.get("hc")), "xg": num(r.get("axg")),
+                    "corners_conc": num(r.get("hc")), "real_xg": num(r.get("axg")),
                     "fouls": num(r.get("af")),
                     "cards": (num(r.get("ay")) or 0.0) + (num(r.get("ar")) or 0.0) * 2.0
                     if pd.notna(r.get("ay")) or pd.notna(r.get("ar")) else None,
