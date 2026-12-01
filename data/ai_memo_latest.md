@@ -1,4 +1,4 @@
-# Weekly AI forecast memo — 2026-12-01
+# Weekly AI forecast memo — 2026-11-30
 
 > AI-generated. All numbers below come from the fitted models and
 > real fixture results; nothing here was invented by the AI.
@@ -7,21 +7,21 @@
 
 | league | model version | poisson | ML (chosen) | ensemble | baseline |
 | --- | --- | --- | --- | --- | --- |
-| pl | v2026-12-01 | 0.9950 | 1.0120 (xgb_tiny) | 0.9739 | 1.0674 |
-| laliga | v2026-12-01 | 1.0041 | 1.0238 (xgb_tiny) | 0.9956 | 1.0687 |
-| bundesliga | v2026-12-01 | 1.0149 | 1.0273 (xgb_tiny) | 1.0018 | 1.0733 |
-| seriea | v2026-12-01 | 1.0008 | 1.0081 (xgb_tiny) | 0.9774 | 1.0810 |
-| ligue1 | v2026-12-01 | 1.0147 | 1.0534 (xgb_tiny) | 1.0114 | 1.0745 |
+| pl | v2026-11-30 | 0.9918 | 0.9755 (multinomial_ridge) | 0.9740 | 1.0675 |
+| laliga | v2026-11-30 | 1.0020 | 0.9988 (multinomial_ridge) | 0.9900 | 1.0695 |
+| bundesliga | v2026-11-30 | 1.0149 | 1.0089 (multinomial_ridge) | 1.0000 | 1.0734 |
+| seriea | v2026-11-30 | 0.9925 | 0.9749 (multinomial_ridge) | 0.9724 | 1.0809 |
+| ligue1 | v2026-11-30 | 1.0155 | 1.0118 (multinomial_ridge) | 1.0007 | 1.0742 |
 
 ## 2. Ledger scoring this run
 
 | league | newly scored | logloss poisson | logloss ML | logloss ensemble |
 | --- | --- | --- | --- | --- |
 | pl | 0 | n/a | n/a | n/a |
-| laliga | 2 | 1.2489 | 1.1685 | 1.1892 |
+| laliga | 0 | n/a | n/a | n/a |
 | bundesliga | 0 | n/a | n/a | n/a |
-| seriea | 2 | 0.6519 | 0.8547 | 0.7648 |
-| ligue1 | 1 | 1.2939 | 1.2257 | 1.2524 |
+| seriea | 0 | n/a | n/a | n/a |
+| ligue1 | 0 | n/a | n/a | n/a |
 
 ## 3. Calibration (all scored fixtures)
 
@@ -77,11 +77,11 @@
 
 Compares the ledger's overall ensemble log-loss against the walk-forward ensemble log-loss. Flagged when the ledger is worse by more than 0.05.
 
-- pl: ledger 1.1144 vs walk-forward 0.9739 (delta +0.1405, n=70) — DECAY FLAG.
-- laliga: ledger 1.0249 vs walk-forward 0.9956 (delta +0.0292, n=70) — ok.
-- bundesliga: ledger 1.0884 vs walk-forward 1.0018 (delta +0.0866, n=63) — DECAY FLAG.
-- seriea: ledger 0.9018 vs walk-forward 0.9774 (delta -0.0756, n=80) — ok.
-- ligue1: ledger 0.9199 vs walk-forward 1.0114 (delta -0.0916, n=63) — ok.
+- pl: ledger 1.1144 vs walk-forward 0.9740 (delta +0.1404, n=70) — DECAY FLAG.
+- laliga: ledger 1.0249 vs walk-forward 0.9900 (delta +0.0349, n=70) — ok.
+- bundesliga: ledger 1.0884 vs walk-forward 1.0000 (delta +0.0884, n=63) — DECAY FLAG.
+- seriea: ledger 0.9018 vs walk-forward 0.9724 (delta -0.0706, n=80) — ok.
+- ligue1: ledger 0.9199 vs walk-forward 1.0007 (delta -0.0809, n=63) — ok.
 
 One or more leagues are flagged. The weekly memo should investigate before the next refresh: check for distribution shift (new season, promoted teams) or stale features.
 

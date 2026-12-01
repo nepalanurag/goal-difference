@@ -87,7 +87,7 @@
       var row = document.createElement('div');
       row.className = 'toggle-row';
       row.setAttribute('role', 'tablist');
-      var labels = {poisson: 'Poisson', ml: 'Gradient boosting', ensemble: 'Ensemble'};
+      var labels = {poisson: 'Poisson', ml: 'ML model', ensemble: 'Ensemble'};
       views.forEach(function (v) {
         var key = v.getAttribute('data-view');
         var b = document.createElement('button');
