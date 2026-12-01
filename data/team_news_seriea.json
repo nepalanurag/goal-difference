@@ -2,7 +2,7 @@
  "league": "seriea",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-11-29T21:39:53.112901+00:00",
+ "fetched_at": "2026-12-01T04:33:10.820145+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Atalanta": {
@@ -213,27 +213,9 @@
      ]
     }
    ],
-   "doubtful": [
-    {
-     "player": "Harry Winks",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 8,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Low back",
-     "news": "Low back",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
-   "key_absences": 1,
-   "drag_att": 0.0304,
+   "doubtful": [],
+   "key_absences": 0,
+   "drag_att": 0.013,
    "drag_def": 0.0
   },
   "Como": {
@@ -275,10 +257,10 @@
    ],
    "doubtful": [
     {
-     "player": "Maxence Caqueret",
+     "player": "Alex Valle",
      "bucket": "doubtful",
      "kind": "doubtful",
-     "position": "MID",
+     "position": "DEF",
      "matches": 10,
      "goals": 0,
      "assists": 2,
@@ -286,15 +268,32 @@
      "news": "Other",
      "expected_return": null,
      "chance_this_round": 50,
-     "regular_starter": false,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "Luis Milla",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 13,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
      "sources": [
       "SportsGambler"
      ]
     }
    ],
-   "key_absences": 0,
-   "drag_att": 0.0561,
-   "drag_def": 0.0
+   "key_absences": 2,
+   "drag_att": 0.0477,
+   "drag_def": 0.0379
   },
   "Fiorentina": {
    "out": [
@@ -348,11 +347,30 @@
      "sources": [
       "SportsGambler"
      ]
+    }
+   ],
+   "doubtful": [
+    {
+     "player": "David de Gea",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "GK",
+     "matches": 13,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ]
     },
     {
      "player": "Marin Pongracic",
-     "bucket": "out",
-     "kind": "injured",
+     "bucket": "doubtful",
+     "kind": "doubtful",
      "position": "DEF",
      "matches": 5,
      "goals": 1,
@@ -360,14 +378,12 @@
      "reason": "Thigh",
      "news": "Thigh",
      "expected_return": "2026-12-07",
-     "chance_this_round": 0,
+     "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
      ]
-    }
-   ],
-   "doubtful": [
+    },
     {
      "player": "Moise Kean",
      "bucket": "doubtful",
@@ -403,9 +419,9 @@
      ]
     }
    ],
-   "key_absences": 1,
-   "drag_att": 0.0166,
-   "drag_def": 0.178
+   "key_absences": 2,
+   "drag_att": 0.0157,
+   "drag_def": 0.2013
   },
   "Genoa": {
    "out": [
@@ -461,28 +477,10 @@
      ]
     }
    ],
-   "doubtful": [
-    {
-     "player": "Leo Oestigard",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 12,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Illness",
-     "news": "Illness",
-     "expected_return": "2026-12-01",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
+   "doubtful": [],
    "key_absences": 0,
    "drag_att": 0.1343,
-   "drag_def": 0.0459
+   "drag_def": 0.0
   },
   "Inter": {
    "out": [
@@ -521,37 +519,37 @@
      "sources": [
       "SportsGambler"
      ]
-    },
-    {
-     "player": "Ange-Yoan Bonny",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 10,
-     "goals": 2,
-     "assists": 0,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2026-12-01",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
     }
    ],
    "key_absences": 1,
-   "drag_att": 0.1017,
+   "drag_att": 0.0703,
    "drag_def": 0.0441
   },
   "Juventus": {
    "out": [
     {
+     "player": "Randal Kolo Muani",
+     "bucket": "out",
+     "kind": "suspended",
+     "position": "FWD",
+     "matches": 13,
+     "goals": 2,
+     "assists": 2,
+     "reason": "Red card (direct)",
+     "news": "Red card (direct)",
+     "expected_return": "2026-12-14",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
      "player": "Gleison Bremer",
      "bucket": "out",
      "kind": "suspended",
      "position": "DEF",
-     "matches": 12,
+     "matches": 13,
      "goals": 3,
      "assists": 0,
      "reason": "Yellow cards",
@@ -634,23 +632,6 @@
    ],
    "doubtful": [
     {
-     "player": "Pierre Kalulu",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 11,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "Arkadiusz Milik",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -669,8 +650,8 @@
     }
    ],
    "key_absences": 1,
-   "drag_att": 0.0668,
-   "drag_def": 0.1402
+   "drag_att": 0.1688,
+   "drag_def": 0.0967
   },
   "Lazio": {
    "out": [
@@ -1069,23 +1050,6 @@
    ],
    "doubtful": [
     {
-     "player": "Alex Meret",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "GK",
-     "matches": 7,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Low back",
-     "news": "Low back",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "Giovanni Di Lorenzo",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1112,6 +1076,23 @@
      "assists": 0,
      "reason": "Knee",
      "news": "Knee",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "Alex Meret",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "GK",
+     "matches": 7,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Low back",
+     "news": "Low back",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
@@ -1171,9 +1152,9 @@
      ]
     }
    ],
-   "key_absences": 3,
-   "drag_att": 0.1704,
-   "drag_def": 0.0824
+   "key_absences": 2,
+   "drag_att": 0.1612,
+   "drag_def": 0.0767
   },
   "Parma": {
    "out": [
@@ -1225,7 +1206,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "DEF",
-     "matches": 11,
+     "matches": 12,
      "goals": 0,
      "assists": 5,
      "reason": "Red card (direct)",
@@ -1274,6 +1255,23 @@
    ],
    "doubtful": [
     {
+     "player": "Donyell Malen",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 12,
+     "goals": 13,
+     "assists": 3,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
      "player": "Devis Vasquez",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1291,12 +1289,29 @@
      ]
     }
    ],
-   "key_absences": 1,
-   "drag_att": 0.0,
-   "drag_def": 0.1648
+   "key_absences": 2,
+   "drag_att": 0.0781,
+   "drag_def": 0.1599
   },
   "Sassuolo": {
    "out": [
+    {
+     "player": "Jay Idzes",
+     "bucket": "out",
+     "kind": "suspended",
+     "position": "MID",
+     "matches": 7,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Yellow cards",
+     "news": "Yellow cards",
+     "expected_return": null,
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
     {
      "player": "Ismael Kone",
      "bucket": "out",
@@ -1315,16 +1330,16 @@
      ]
     },
     {
-     "player": "Jay Idzes",
+     "player": "Janis Antiste",
      "bucket": "out",
      "kind": "suspended",
-     "position": "MID",
-     "matches": 6,
+     "position": "FWD",
+     "matches": 0,
      "goals": 0,
      "assists": 0,
      "reason": "Yellow cards",
      "news": "Yellow cards",
-     "expected_return": null,
+     "expected_return": "2026-12-12",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -1350,23 +1365,6 @@
     }
    ],
    "doubtful": [
-    {
-     "player": "Vasilije Adzic",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 9,
-     "goals": 3,
-     "assists": 1,
-     "reason": "Knee",
-     "news": "Knee",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
     {
      "player": "Daniel Boloca",
      "bucket": "doubtful",
@@ -1400,10 +1398,27 @@
      "sources": [
       "SportsGambler"
      ]
+    },
+    {
+     "player": "Vasilije Adzic",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 9,
+     "goals": 3,
+     "assists": 1,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     }
    ],
    "key_absences": 1,
-   "drag_att": 0.0923,
+   "drag_att": 0.0926,
    "drag_def": 0.0
   },
   "Torino": {
@@ -1558,7 +1573,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "DEF",
-     "matches": 5,
+     "matches": 6,
      "goals": 0,
      "assists": 0,
      "reason": "Yellow cards",
@@ -1573,8 +1588,8 @@
    ],
    "doubtful": [],
    "key_absences": 2,
-   "drag_att": 0.3189,
-   "drag_def": 0.0809
+   "drag_att": 0.2908,
+   "drag_def": 0.0818
   },
   "Venezia": {
    "out": [
@@ -1606,23 +1621,6 @@
      "reason": "Hip",
      "news": "Hip",
      "expected_return": "2027-01-05",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
-     "player": "Thierry Correia",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 5,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2026-12-07",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -1681,11 +1679,28 @@
      "sources": [
       "SportsGambler"
      ]
+    },
+    {
+     "player": "Thierry Correia",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 5,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": "2026-12-07",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     }
    ],
    "key_absences": 0,
    "drag_att": 0.0,
-   "drag_def": 0.0369
+   "drag_def": 0.0184
   }
  }
 }

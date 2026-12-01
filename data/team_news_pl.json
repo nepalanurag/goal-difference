@@ -2,7 +2,7 @@
  "league": "pl",
  "source": "FPL API + SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-11-29T21:39:51.175585+00:00",
+ "fetched_at": "2026-12-01T04:33:09.010395+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Arsenal": {
@@ -158,8 +158,11 @@
      "goals": 3,
      "assists": 2,
      "sources": [
-      "FPL"
-     ]
+      "FPL",
+      "SportsGambler"
+     ],
+     "expected_return": "2026-12-05",
+     "matches": 10
     },
     {
      "player": "Alex Tóth",
@@ -654,8 +657,10 @@
      "goals": 1,
      "assists": 2,
      "sources": [
-      "FPL"
-     ]
+      "FPL",
+      "SportsGambler"
+     ],
+     "matches": 12
     },
     {
      "player": "Jaouen Hadjam",
@@ -690,8 +695,10 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL"
-     ]
+      "FPL",
+      "SportsGambler"
+     ],
+     "matches": 5
     },
     {
      "player": "Matt O'Riley",
@@ -1139,8 +1146,8 @@
      "bucket": "out",
      "chance_this_round": 0,
      "chance_next_round": 0,
-     "news": "Calf injury - Expected back 2 Dec",
-     "reason": "Calf injury - Expected back 2 Dec",
+     "news": "Calf injury - Expected back 5 Dec",
+     "reason": "Calf injury - Expected back 5 Dec",
      "regular_starter": false,
      "position": "DEF",
      "minutes": 189,
@@ -1401,6 +1408,24 @@
    ],
    "doubtful": [
     {
+     "player": "Lewie Coyle",
+     "status": "d",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": 100,
+     "chance_next_round": 75,
+     "news": "Thigh injury - 75% chance of playing",
+     "reason": "Thigh injury - 75% chance of playing",
+     "regular_starter": true,
+     "position": "DEF",
+     "minutes": 811,
+     "goals": 0,
+     "assists": 0,
+     "sources": [
+      "FPL"
+     ]
+    },
+    {
      "player": "Charlie Hughes",
      "status": "d",
      "kind": "doubtful",
@@ -1455,7 +1480,7 @@
      ]
     }
    ],
-   "key_absences": 0,
+   "key_absences": 1,
    "drag_att": 0.0797,
    "drag_def": 0.0
   },
@@ -1685,7 +1710,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "MID",
-     "matches": 3,
+     "matches": 4,
      "goals": 0,
      "assists": 1,
      "reason": "Red card (direct)",
@@ -1842,6 +1867,24 @@
      "regular_starter": false,
      "sources": [
       "SportsGambler"
+     ]
+    },
+    {
+     "player": "Noussair Mazraoui",
+     "status": "d",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": 100,
+     "chance_next_round": 50,
+     "news": "Illness - 50% chance of playing",
+     "reason": "Illness - 50% chance of playing",
+     "regular_starter": false,
+     "position": "DEF",
+     "minutes": 257,
+     "goals": 0,
+     "assists": 1,
+     "sources": [
+      "FPL"
      ]
     }
    ],
@@ -2040,6 +2083,26 @@
      "matches": 8
     },
     {
+     "player": "Enzo Le Fée",
+     "status": "i",
+     "kind": "injured",
+     "bucket": "out",
+     "chance_this_round": null,
+     "chance_next_round": 0,
+     "news": "Knee injury - Expected back 13 Dec",
+     "reason": "Knee injury - Expected back 13 Dec",
+     "regular_starter": true,
+     "position": "MID",
+     "minutes": 1021,
+     "goals": 3,
+     "assists": 1,
+     "sources": [
+      "FPL",
+      "SportsGambler"
+     ],
+     "matches": 12
+    },
+    {
      "player": "Granit Xhaka",
      "status": "i",
      "kind": "injured",
@@ -2075,8 +2138,11 @@
      "goals": 0,
      "assists": 1,
      "sources": [
-      "FPL"
-     ]
+      "FPL",
+      "SportsGambler"
+     ],
+     "expected_return": "2026-12-06",
+     "matches": 10
     },
     {
      "player": "Daniel Ballard",
@@ -2162,24 +2228,6 @@
    ],
    "doubtful": [
     {
-     "player": "Enzo Le Fée",
-     "status": "d",
-     "kind": "doubtful",
-     "bucket": "doubtful",
-     "chance_this_round": null,
-     "chance_next_round": 25,
-     "news": "Knee injury - 25% chance of playing",
-     "reason": "Knee injury - 25% chance of playing",
-     "regular_starter": true,
-     "position": "MID",
-     "minutes": 1021,
-     "goals": 3,
-     "assists": 1,
-     "sources": [
-      "FPL"
-     ]
-    },
-    {
      "player": "Dayann Méthalie",
      "status": "a",
      "kind": "doubtful",
@@ -2191,6 +2239,24 @@
      "regular_starter": false,
      "position": "DEF",
      "minutes": 107,
+     "goals": 0,
+     "assists": 0,
+     "sources": [
+      "FPL"
+     ]
+    },
+    {
+     "player": "Omar Alderete",
+     "status": "d",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": 100,
+     "chance_next_round": 75,
+     "news": "Illness - 75% chance of playing",
+     "reason": "Illness - 75% chance of playing",
+     "regular_starter": false,
+     "position": "DEF",
+     "minutes": 209,
      "goals": 0,
      "assists": 0,
      "sources": [
@@ -2216,7 +2282,7 @@
     }
    ],
    "key_absences": 4,
-   "drag_att": 0.3268,
+   "drag_att": 0.4,
    "drag_def": 0.1636
   },
   "Tottenham": {

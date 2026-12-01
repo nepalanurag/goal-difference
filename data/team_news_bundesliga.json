@@ -2,7 +2,7 @@
  "league": "bundesliga",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-11-29T21:39:52.352198+00:00",
+ "fetched_at": "2026-12-01T04:33:10.664262+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Augsburg": {
@@ -130,8 +130,8 @@
     }
    ],
    "key_absences": 2,
-   "drag_att": 0.0368,
-   "drag_def": 0.0972
+   "drag_att": 0.033,
+   "drag_def": 0.0893
   },
   "Bayern Munich": {
    "out": [
@@ -368,6 +368,23 @@
      ]
     },
     {
+     "player": "K. Karetsas",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 9,
+     "goals": 0,
+     "assists": 3,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
      "player": "Samuele Inacio",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -386,7 +403,7 @@
     }
    ],
    "key_absences": 0,
-   "drag_att": 0.0,
+   "drag_att": 0.0419,
    "drag_def": 0.0
   },
   "Ein Frankfurt": {
@@ -743,6 +760,23 @@
   "Hoffenheim": {
    "out": [
     {
+     "player": "Mats Rots",
+     "bucket": "out",
+     "kind": "suspended",
+     "position": "DEF",
+     "matches": 10,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Red card (direct)",
+     "news": "Red card (direct)",
+     "expected_return": "2026-12-13",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
      "player": "Ozan Kabak",
      "bucket": "out",
      "kind": "suspended",
@@ -830,9 +864,9 @@
      ]
     }
    ],
-   "key_absences": 1,
+   "key_absences": 2,
    "drag_att": 0.0,
-   "drag_def": 0.1389
+   "drag_def": 0.2172
   },
   "Leverkusen": {
    "out": [],
@@ -847,6 +881,23 @@
      "assists": 0,
      "reason": "Illness",
      "news": "Illness",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "Luca Erlein",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
@@ -891,7 +942,7 @@
    ],
    "key_absences": 0,
    "drag_att": 0.0,
-   "drag_def": 0.0213
+   "drag_def": 0.0193
   },
   "M'gladbach": {
    "out": [
@@ -1146,7 +1197,7 @@
    ],
    "key_absences": 1,
    "drag_att": 0.0,
-   "drag_def": 0.0339
+   "drag_def": 0.0307
   },
   "Schalke 04": {
    "out": [],

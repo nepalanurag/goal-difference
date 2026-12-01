@@ -2,7 +2,7 @@
  "league": "ligue1",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-11-29T21:39:54.035916+00:00",
+ "fetched_at": "2026-12-01T04:33:10.987292+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Angers": {
@@ -32,6 +32,23 @@
   },
   "Auxerre": {
    "out": [
+    {
+     "player": "Axel Tuanzebe",
+     "bucket": "out",
+     "kind": "suspended",
+     "position": "DEF",
+     "matches": 9,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Red card (direct)",
+     "news": "Red card (direct)",
+     "expected_return": "2026-12-11",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
     {
      "player": "Assane Diousse",
      "bucket": "out",
@@ -120,9 +137,9 @@
      ]
     }
    ],
-   "key_absences": 2,
-   "drag_att": 0.0707,
-   "drag_def": 0.0498
+   "key_absences": 3,
+   "drag_att": 0.069,
+   "drag_def": 0.1233
   },
   "Brest": {
    "out": [],
@@ -402,8 +419,8 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "FWD",
-     "matches": 7,
-     "goals": 0,
+     "matches": 8,
+     "goals": 1,
      "assists": 0,
      "reason": "Yellow cards",
      "news": "Yellow cards",
@@ -503,7 +520,7 @@
     }
    ],
    "key_absences": 3,
-   "drag_att": 0.145,
+   "drag_att": 0.1524,
    "drag_def": 0.0
   },
   "Marseille": {
@@ -546,7 +563,7 @@
    ],
    "key_absences": 1,
    "drag_att": 0.0,
-   "drag_def": 0.0476
+   "drag_def": 0.0435
   },
   "Monaco": {
    "out": [],
@@ -603,23 +620,6 @@
      ]
     },
     {
-     "player": "Edan Diop",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 6,
-     "goals": 3,
-     "assists": 1,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "Mohammed Salisu",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -655,7 +655,7 @@
     }
    ],
    "key_absences": 2,
-   "drag_att": 0.1753,
+   "drag_att": 0.116,
    "drag_def": 0.0
   },
   "Nice": {
@@ -806,8 +806,8 @@
    ],
    "doubtful": [],
    "key_absences": 2,
-   "drag_att": 0.1077,
-   "drag_def": 0.1034
+   "drag_att": 0.1002,
+   "drag_def": 0.0968
   },
   "Strasbourg": {
    "out": [
@@ -893,7 +893,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "MID",
-     "matches": 5,
+     "matches": 6,
      "goals": 1,
      "assists": 1,
      "reason": "2nd yellow (Red)",
@@ -906,10 +906,28 @@
      ]
     }
    ],
-   "doubtful": [],
-   "key_absences": 0,
-   "drag_att": 0.0559,
-   "drag_def": 0.0
+   "doubtful": [
+    {
+     "player": "Rasmus Nicolaisen",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 9,
+     "goals": 0,
+     "assists": 1,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ]
+    }
+   ],
+   "key_absences": 1,
+   "drag_att": 0.0544,
+   "drag_def": 0.0357
   },
   "Troyes": {
    "out": [],
