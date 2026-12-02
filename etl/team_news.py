@@ -36,6 +36,12 @@ from .team_names import CANONICAL, canonicalize
 log = get_logger(__name__)
 
 SEASON_LABEL = f"{settings.live_season}/{str(int(settings.live_season) + 1)[-2:]}"
+MAX_TEAM_DRAG = 0.20
+INJURY_DAMPING = 0.5
+
+
+def _cap_drag(raw: float) -> float:
+    return round(float(min(MAX_TEAM_DRAG, max(0.0, raw * INJURY_DAMPING))), 4)
 FPL_POSITIONS = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
 _TRANSFER_NEWS_WORDS = ("joined", "loan", "departed", "free agent", "transferred")
 
@@ -386,8 +392,8 @@ def _compute_team_drags(team_entries: list[dict], squad_pool: list[dict]) -> tup
     return (
         key_absences,
         doubtful_absences,
-        round(float(min(0.40, max(0.0, drag_att))), 4),
-        round(float(min(0.40, max(0.0, drag_def))), 4),
+        _cap_drag(drag_att),
+        _cap_drag(drag_def),
     )
 
 
@@ -501,8 +507,8 @@ def build_team_news_pl(bootstrap: dict) -> dict:
             "doubtful": doubtful,
             "key_absences": key_absences,
             "doubtful_absences": doubtful_absences,
-            "drag_att": round(float(min(0.40, max(0.0, drag_att))), 4),
-            "drag_def": round(float(min(0.40, max(0.0, drag_def))), 4),
+            "drag_att": _cap_drag(drag_att),
+            "drag_def": _cap_drag(drag_def),
         }
 
     return {

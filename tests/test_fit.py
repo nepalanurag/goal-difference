@@ -466,6 +466,68 @@ def test_predict_upcoming_ctx_injury_and_saved_log_pool(tmp_path, monkeypatch):
     p_ml = out[["p_away_ml", "p_draw_ml", "p_home_ml"]].to_numpy()
     p_ens = out[["p_away_ens", "p_draw_ens", "p_home_ens"]].to_numpy()
     assert np.allclose(p_ens, apply_log_pool(p_pois, p_ml, log_pool), atol=1e-6)
+    assert np.isclose(out.iloc[1]["p_home_ens_no_inj"], out.iloc[1]["p_home_ens"], atol=1e-6)
+    assert out.iloc[0]["p_home_ens_no_inj"] > out.iloc[0]["p_home_ens"]
+
+
+def test_dc_batch_covid_and_red_card_half_weight():
+    from etl.fit import _dc_probs_batch
+
+    # Verify vectorized _dc_probs_batch matches scalar dc_scoreline_grid exactly
+    lhs = np.array([1.8, 0.9, 2.4])
+    las = np.array([0.7, 1.4, 1.1])
+    rho = -0.09
+    batch = _dc_probs_batch(lhs, las, rho)
+    scalar = np.array([grid_to_1x2(dc_scoreline_grid(h, a, rho)) for h, a in zip(lhs, las)])
+    assert np.allclose(batch, scalar, atol=1e-6)
+
+    # Verify COVID dummy separates depressed 2020/21 home_adv from normal seasons
+    df = _synthetic_league(seed=11)
+    covid = df.copy()
+    covid["date"] = pd.Timestamp("2020-10-01") + pd.to_timedelta(np.arange(len(covid)), unit="D")
+    covid["home_goals"], covid["away_goals"] = covid["away_goals"], covid["home_goals"]
+    norm = df.copy()
+    norm["date"] = pd.Timestamp("2023-10-01") + pd.to_timedelta(np.arange(len(norm)), unit="D")
+    both = pd.concat([covid, norm], ignore_index=True)
+    both["has_red"] = 0
+    both.loc[0, "has_red"] = 1
+
+    dc = DixonColesModel()
+    assert dc.fit(both)
+    assert dc.params["covid_ha"] < -0.1
+    assert dc.params["home_adv"] > 0.05
+    assert "eff_matches" in dc.params and dc.params["eff_matches"]["A"] > 0
+
+
+def test_ordinal_xgb_poisson_and_two_way_log_pool():
+    from etl.fit import OrdinalLogit, XGBPoissonModel, _fit_ml
+
+    assert "ordinal_logit" in ML_CONFIGS and "xgb_poisson" in ML_CONFIGS
+    rng = np.random.default_rng(31)
+    n = 260
+    x1 = rng.normal(size=n)
+    x2 = rng.normal(size=n)
+    X = pd.DataFrame({"x1": x1, "x2": x2, "x1_sq": x1 ** 2})
+    lh = np.exp(0.3 + 0.4 * x1)
+    la = np.exp(0.1 - 0.3 * x1)
+    yh = rng.poisson(lh)
+    ya = rng.poisson(la)
+    y = np.where(yh > ya, 2, np.where(yh == ya, 1, 0))
+    w = np.linspace(0.5, 1.0, n)
+
+    ord_m = _fit_ml("ordinal_logit", X.iloc[:200], y[:200], sample_weight=w[:200], tune_c=True)
+    ord_rt = OrdinalLogit.from_dict(ord_m.to_dict())
+    p_ord = ord_rt.predict_proba(X.iloc[200:])
+    assert p_ord.shape == (60, 3) and np.allclose(p_ord.sum(axis=1), 1.0)
+
+    xgbp = _fit_ml("xgb_poisson", X.iloc[:200], y[:200], sample_weight=w[:200], yh=yh[:200], ya=ya[:200])
+    xgbp_rt = XGBPoissonModel.from_dict(xgbp.to_dict())
+    p_xp = xgbp_rt.predict_proba(X.iloc[200:])
+    assert p_xp.shape == (60, 3) and np.allclose(p_xp.sum(axis=1), 1.0)
+
+    cal = fit_log_pool(p_ord, p_xp, y[200:])
+    p_blend = apply_log_pool(p_ord, p_xp, cal)
+    assert p_blend.shape == (60, 3) and np.allclose(p_blend.sum(axis=1), 1.0)
 
 
 

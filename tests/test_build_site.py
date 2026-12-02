@@ -497,3 +497,76 @@ def test_team_depth_data_passes_log_pool_calibrator(tmp_path, monkeypatch):
     assert seen["calibrator"] == cal
     assert out["Arsenal"]["exp_pts"] > 0
     build_site._depth_cache.clear()
+
+
+def test_build_league_renders_playoff_and_match_leverage(tmp_path, monkeypatch):
+    from etl import build_site
+
+    _seed_site_league(tmp_path, league="bundesliga")
+    pd.DataFrame([
+        {"team": "Arsenal", "p_title": 0.45, "p_top4": 0.85,
+         "p_relegation_playoff": 0.17, "p_relegation": 0.04},
+        {"team": "Chelsea", "p_title": 0.10, "p_top4": 0.35,
+         "p_relegation_playoff": 0.25, "p_relegation": 0.15},
+    ]).to_csv(tmp_path / "odds_bundesliga.csv", index=False)
+    pd.DataFrame([{
+        "fixture_id": "f_up", "date": "2026-10-25", "home": "Arsenal", "away": "Chelsea",
+        "home_title_swing": 0.142, "home_top4_swing": 0.210, "home_releg_swing": 0.01,
+        "away_title_swing": 0.080, "away_top4_swing": 0.195, "away_releg_swing": 0.0,
+        "max_leverage": 0.210,
+    }]).to_csv(tmp_path / "match_leverage_bundesliga.csv", index=False)
+    pred = pd.DataFrame([{
+        "fixture_id": "f_up", "date": "2026-10-25", "home": "Arsenal", "away": "Chelsea",
+        "p_home_ens": 0.55, "p_draw_ens": 0.25, "p_away_ens": 0.20,
+        "xg_home": 1.8, "xg_away": 1.1,
+    }])
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    ld = LeagueData("bundesliga")
+    html = build_site.build_league("bundesliga", ld, pred, "2026-10-20")
+    assert "Playoff" in html
+    assert "17%" in html
+    assert "High-stakes matches" in html
+    assert "Top 4 21.0pp" in html
+    assert "21.0pp" in html
+
+
+def test_build_track_record_renders_new_models_and_cohort_ledger(tmp_path, monkeypatch):
+    from etl import build_site
+
+    params = {
+        "chosen_ml": "ordinal_logit",
+        "log_pool": {"method": "log_pool", "w_dc": 0.45, "w_ml": 0.55, "b": [0.0, 0.0, 0.0]},
+        "dc": {"xi": 0.002, "home_adv": 0.31, "rho": -0.06, "n_matches": 1000},
+        "walkforward": {
+            "poisson": {"logloss": 1.01, "accuracy": 0.50},
+            "ordinal_logit": {"logloss": 0.985, "accuracy": 0.53},
+            "xgb_poisson": {"logloss": 0.992, "accuracy": 0.51},
+            "ensemble": {"logloss": 0.972, "brier": 0.58, "rps": 0.194, "accuracy": 0.54},
+            "odds": {"logloss": 0.955, "rps": 0.190, "accuracy": 0.55},
+            "baseline": {"logloss": 1.07, "accuracy": 0.44},
+            "chosen_ml": "ordinal_logit",
+        },
+    }
+    for lg in cfg.settings.league_order:
+        _seed_site_league(tmp_path, league=lg, params=params)
+    pd.DataFrame([
+        {
+            "fixture_id": "f1", "date": "2026-11-28", "model_version": "v2026-12-02",
+            "p_away_ens": 0.2, "p_draw_ens": 0.2, "p_home_ens": 0.6,
+            "result": 2, "rps_ens": 0.16, "brier_ens": 0.24, "market_logloss": 0.55,
+        },
+        {
+            "fixture_id": "f0", "date": "2026-10-15", "model_version": "v2026-10-06",
+            "p_away_ens": 0.5, "p_draw_ens": 0.3, "p_home_ens": 0.2,
+            "result": 2, "rps_ens": 0.40, "brier_ens": 0.98, "market_logloss": 0.65,
+        },
+    ]).to_csv(tmp_path / "predictions_ledger_pl.csv", index=False)
+
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    datas = {lg: LeagueData(lg) for lg in cfg.settings.league_order}
+    html = build_site.build_track_record(datas, "2026-12-02")
+    assert "ordinal_logit *" in html
+    assert "xgb_poisson" in html
+    assert "v2026-12-02" in html and "v2026-10-06" in html
+    assert "vs Mkt LL" in html
+    assert "Ordinal Logit" in build_site.build_methodology(datas, "2026-12-02")

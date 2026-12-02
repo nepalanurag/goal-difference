@@ -18,15 +18,17 @@ from etl.pam_select import (
 
 
 def _expected_new_feature_cols() -> list[str]:
-    """Exact 117 odds-free features emitted by etl.features."""
+    """Exact 136 odds-free features emitted by etl.features."""
     sided = [
         # form (9 * 2 = 18)
         "w5", "d5", "l5", "ppg_l5", "gf5", "ga5", "gf_pg_l5", "ga_pg_l5", "momentum",
-        # season_ewma (9 * 2 = 18)
+        # season_ewma (13 * 2 = 26)
         "ppg_eb", "gf_eb", "ga_eb", "cs_rate_eb", "fts_rate_eb",
         "gf_ewma", "ga_ewma", "xg_proxy_eb", "xg_proxy_ewma",
-        # opp_adjusted (4 * 2 = 8)
+        "xga_proxy_eb", "xga_proxy_ewma", "fin_resid_ewma", "def_resid_ewma",
+        # opp_adjusted (6 * 2 = 12)
         "opp_att_goals", "opp_def_goals", "opp_att_sot", "opp_def_sot",
+        "opp_att_xg", "opp_def_xg",
         # shots_corners_gap (14 * 2 = 28)
         "shots_eb", "shots_conc_eb", "sot_eb", "shot_diff_eb",
         "corners_eb", "corners_conc_eb", "corner_diff_eb",
@@ -41,36 +43,36 @@ def _expected_new_feature_cols() -> list[str]:
         "fouls_eb", "cards_eb",
         # rest_travel sided (2 * 2 = 4)
         "rest_days", "travel_km",
-        # european (5 * 2 = 10)
-        "euro_days_since", "euro_midweek", "euro_recency", "euro_ppg", "euro_gd",
+        # european (7 * 2 = 14)
+        "euro_days_since", "euro_midweek", "euro_recency",
+        "next_euro_days", "next_euro_soon", "euro_ppg", "euro_gd",
         # squad (2 * 2 = 4)
         "squad_top3_ga_l5", "squad_avail",
+        # stakes sided (1 * 2 = 2)
+        "stakes",
     ]
     exact = [
         "elo_diff", "pi_home", "pi_away", "pi_diff",
         "h2h_edge", "h2h_recent_edge", "h2h_venue_edge", "h2h_meetings",
-        "rest_diff",
+        "rest_diff", "stakes_diff",
     ]
     return [f"{p}{c}" for c in sided for p in ("h_", "a_")] + exact
 
 
 def test_assign_group_covers_every_real_feature():
     cols = _expected_new_feature_cols()
-    assert len(cols) == 117
+    assert len(cols) == 136
     groups = feature_groups(cols)
     assert set(groups) == set(GROUP_ORDER)
     flat = [c for cs in groups.values() for c in cs]
     assert sorted(flat) == sorted(cols)  # no column dropped or doubled
 
-    # When post-merge data/features_pl.csv exists on disk, verify 100% coverage.
-    from pathlib import Path
-    feats_path = Path("data/features_pl.csv")
-    if feats_path.exists():
-        from etl.features import feature_columns
-        disk_cols = feature_columns(pd.read_csv(feats_path, nrows=0))
-        if "h_ppg_eb" in disk_cols:
-            disk_groups = feature_groups(disk_cols)
-            assert sorted(c for cs in disk_groups.values() for c in cs) == sorted(disk_cols)
+    # Verify against live build_features output schema (even when disk CSV is older)
+    from etl.features import build_features, feature_columns
+    df_live, _ = build_features("pl", mode="train")
+    live_cols = feature_columns(df_live)
+    live_groups = feature_groups(live_cols)
+    assert sorted(c for cs in live_groups.values() for c in cs) == sorted(live_cols)
 
 
 def test_assign_group_spot_checks():
@@ -99,6 +101,11 @@ def test_assign_group_spot_checks():
     assert assign_group("pi_home") == "elo_pi"
     assert assign_group("pi_away") == "elo_pi"
     assert assign_group("pi_diff") == "elo_pi"
+    assert assign_group("h_opp_att_xg") == "opp_adjusted"
+    assert assign_group("a_fin_resid_ewma") == "season_ewma"
+    assert assign_group("h_next_euro_days") == "european"
+    assert assign_group("h_stakes") == "stakes"
+    assert assign_group("stakes_diff") == "stakes"
 
 
 def test_decoy_is_row_permutation():
@@ -112,9 +119,11 @@ def test_decoy_is_row_permutation():
 
 
 def test_group_beats_decoys_strict():
-    gains = {"g_a": 3.0, "g_b": 1.0, "d1": 2.0, "d2": 2.0}
+    # Mean gain per feature: (3.0 + 1.0) / 2 = 2.0 beats decoys with mean 1.5
+    gains = {"g_a": 3.0, "g_b": 1.0, "d1": 1.5, "d2": 1.5}
     assert group_beats_decoys(gains, ["g_a", "g_b"], [["d1"], ["d2"]])
-    # Tie goes to the decoy (conservative).
+    # Equal mean tie goes to the decoy (eliminates cardinality bias: 2.0 == 2.0 -> False)
+    assert not group_beats_decoys({"g_a": 3.0, "g_b": 1.0, "d1": 2.0}, ["g_a", "g_b"], [["d1"]])
     assert not group_beats_decoys({"g": 2.0, "d": 2.0}, ["g"], [["d"]])
     assert not group_beats_decoys({"g": 1.0, "d": 2.0}, ["g"], [["d"]])
 
@@ -191,3 +200,11 @@ def test_run_pam_stability_halves_rescaled_weights():
     assert "elo_pi" in res["stability_halves"]["first"]
     assert "elo_pi" in res["stability_halves"]["second"]
     assert res["jaccard_stability"] > 0.0
+
+
+def test_selection_frequencies_multinomial_ridge():
+    df, cols = _synthetic_pam_df(seed=5)
+    groups = feature_groups(cols)
+    freqs = selection_frequencies(df, cols, groups, K=2, B=4, seed=7,
+                                  importance_model="multinomial_ridge")
+    assert freqs["elo_pi"] >= 0.75

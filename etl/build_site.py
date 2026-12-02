@@ -110,6 +110,10 @@ def _ml_display_name(chosen_ml: str | None) -> str:
         return "ML model"
     if chosen_ml == "multinomial_ridge":
         return "Multinomial Ridge"
+    if chosen_ml == "ordinal_logit":
+        return "Ordinal Logit"
+    if chosen_ml == "xgb_poisson":
+        return "XGBoost Poisson"
     if chosen_ml.startswith("xgb"):
         return f"XGBoost ({chosen_ml})"
     if chosen_ml.startswith("lgbm"):
@@ -993,6 +997,8 @@ class LeagueData:
         self.h2h = json.loads((d / f"h2h_{league}.json").read_text())
         self.odds = pd.read_csv(d / f"odds_{league}.csv") \
             if (d / f"odds_{league}.csv").exists() else pd.DataFrame()
+        self.leverage = pd.read_csv(d / f"match_leverage_{league}.csv") \
+            if (d / f"match_leverage_{league}.csv").exists() else pd.DataFrame()
         self.params = json.loads((d / f"params_{league}.json").read_text()) \
             if (d / f"params_{league}.json").exists() else {}
         self.team_news = json.loads((d / f"team_news_{league}.json").read_text()) \
@@ -1656,9 +1662,21 @@ matchday. Numbers first.</p>
 
 
 # ---------------------------------------------------------------- league page
+def _format_leverage_swings(row: pd.Series, side: str) -> str:
+    parts = []
+    for key, label in (("title_swing", "Title"),
+                       ("top4_swing", "Top 4"),
+                       ("releg_swing", "Releg.")):
+        val = float(row.get(f"{side}_{key}", 0.0) or 0.0)
+        if val >= 0.005:
+            parts.append(f"{label} {val * 100:.1f}pp")
+    return ", ".join(parts) if parts else "-"
+
+
 def build_league(league: str, ld: LeagueData, pred: pd.DataFrame,
                  updated: str, scorers: pd.DataFrame | None = None) -> str:
     t = ld.table()
+    has_playoff = league in ("bundesliga", "ligue1")
     rows = []
     for pos, r in t.iterrows():
         odds = ""
@@ -1666,8 +1684,11 @@ def build_league(league: str, ld: LeagueData, pred: pd.DataFrame,
             o = ld.odds[ld.odds.team == r.team]
             if not o.empty:
                 o = o.iloc[0]
+                po_cell = (f"<td class='num'>{pct(float(getattr(o, 'p_relegation_playoff', 0.0) or 0.0))}</td>"
+                           if has_playoff else "")
                 odds = (f"<td class='num'>{pct(o.p_title)}</td>"
                         f"<td class='num'>{pct(o.p_top4)}</td>"
+                        f"{po_cell}"
                         f"<td class='num'>{pct(o.p_relegation)}</td>")
         rows.append(
             f"<tr><td class='num'>{pos}</td>"
@@ -1676,12 +1697,39 @@ def build_league(league: str, ld: LeagueData, pred: pd.DataFrame,
             f"<td class='num'>{r.w}</td><td class='num'>{r.d}</td>"
             f"<td class='num'>{r.l}</td><td class='num'>{r.gd:+d}</td>"
             f"<td class='num'><b>{r.pts}</b></td>{odds}</tr>")
-    odds_head = ("<th class='num'>Title</th><th class='num'>Top 4</th>"
-                 "<th class='num'>Releg.</th>") if not ld.odds.empty else ""
+    po_head = "<th class='num'>Playoff</th>" if has_playoff else ""
+    odds_head = (f"<th class='num'>Title</th><th class='num'>Top 4</th>"
+                 f"{po_head}<th class='num'>Releg.</th>") if not ld.odds.empty else ""
     table = (f"""<table><tr><th class="num">#</th><th>Team</th><th class="num">P</th>
 <th class="num">W</th><th class="num">D</th><th class="num">L</th>
 <th class="num">GD</th><th class="num">Pts</th>{odds_head}</tr>""" +
              "".join(rows) + "</table>")
+
+    lev_html = ""
+    if not ld.leverage.empty:
+        top_lev = ld.leverage.sort_values("max_leverage", ascending=False).head(8)
+        lev_rows = []
+        for _, lr in top_lev.iterrows():
+            mx = float(lr.get("max_leverage", 0.0) or 0.0)
+            if mx < 0.005:
+                continue
+            lev_rows.append(
+                f"<tr><td class='muted mono small'>{esc(str(lr.date)[:10])}</td>"
+                f"<td><a href=\"{SITE_BASE}/leagues/{league}/fixtures/{esc(lr.fixture_id)}.html\">"
+                f"{esc(lr.home)} v {esc(lr.away)}</a></td>"
+                f"<td class='small'>{esc(_format_leverage_swings(lr, 'home'))}</td>"
+                f"<td class='small'>{esc(_format_leverage_swings(lr, 'away'))}</td>"
+                f"<td class='num'><b>{mx * 100:.1f}pp</b></td></tr>"
+            )
+        if lev_rows:
+            lev_html = (
+                "<h2>High-stakes matches</h2>"
+                "<p class='small muted'>Counterfactual Win vs Loss probability swings "
+                "(paired-seed season Monte Carlo).</p>"
+                "<table><tr><th>Date</th><th>Fixture</th><th>Home swings</th>"
+                "<th>Away swings</th><th class='num'>Max swing</th></tr>"
+                + "".join(lev_rows) + "</table>"
+            )
 
     # This matchday: first cluster of upcoming fixtures.
     fix_html = ""
@@ -1719,7 +1767,7 @@ and this matchday's fixtures with ensemble probabilities.</p>
 <p><a href="{SITE_BASE}/players.html#{league}">Players &rarr;</a></p></div>
 <h2>Table and odds</h2>{table}
 <p class="small faint">Odds: share of 10,000 season simulations (seed 42).</p>
-{fix_html}{results}"""
+{lev_html}{fix_html}{results}"""
     return page_shell(LEAGUE_NAMES[league], body, league=league, updated=updated)
 
 
@@ -2450,9 +2498,9 @@ def build_track_record(datas: dict[str, LeagueData], updated: str) -> str:
             "odds": "odds (Shin closing benchmark)",
             "ensemble": "ensemble (log-pool)",
         }
-        for model in ("poisson", "multinomial_ridge", "xgb_tiny", "xgb_reg",
-                      "xgb_base", "lgbm_a", "lgbm_b", "ensemble", "odds",
-                      "baseline"):
+        for model in ("poisson", "multinomial_ridge", "ordinal_logit",
+                      "xgb_poisson", "xgb_tiny", "xgb_reg", "xgb_base",
+                      "lgbm_a", "lgbm_b", "ensemble", "odds", "baseline"):
             m = wf.get(model, {})
             if not isinstance(m, dict) or m.get("logloss") is None:
                 continue
@@ -2481,7 +2529,7 @@ Lower log-loss is better. {esc(verdict)}</p>
 <table><tr><th>Model</th><th class="num">Log-loss</th><th class="num">Accuracy</th></tr>
 {rows}</table>{note}""")
 
-    # Ledger status + live accuracy.
+    # Ledger status + cohort-isolated live accuracy.
     ledgers = []
     live_acc = []
     for league in settings.league_order:
@@ -2492,20 +2540,48 @@ Lower log-loss is better. {esc(verdict)}</p>
             ledgers.append(f"<tr><td>{LEAGUE_NAMES[league]}</td>"
                            f"<td class='num'>{len(df)}</td>"
                            f"<td class='num'>{scored}</td></tr>")
-            # Live accuracy: predicted outcome (argmax ensemble) vs actual.
-            # result encoding: 0=away, 1=draw, 2=home.
+            # Live accuracy isolated per model_version cohort.
             if scored > 0:
                 s = df[df["result"].notna()].copy()
-                probs = s[["p_away_ens", "p_draw_ens", "p_home_ens"]].astype(float)
-                pred = probs.to_numpy().argmax(axis=1)
-                actual = s["result"].astype(int).to_numpy()
-                correct = int((pred == actual).sum())
-                acc = correct / scored if scored else 0
-                live_acc.append(
-                    f"<tr><td>{LEAGUE_NAMES[league]}</td>"
-                    f"<td class='num'>{scored}</td>"
-                    f"<td class='num'>{correct}</td>"
-                    f"<td class='num'>{acc:.1%}</td></tr>")
+                if "model_version" not in s.columns:
+                    s["model_version"] = "legacy"
+                s["model_version"] = s["model_version"].fillna("legacy").astype(str)
+                cohorts = sorted(s["model_version"].unique(), reverse=True)
+                for cohort in cohorts:
+                    c = s[s["model_version"] == cohort]
+                    cn = len(c)
+                    probs = c[["p_away_ens", "p_draw_ens", "p_home_ens"]].astype(float).to_numpy()
+                    actual = c["result"].astype(int).to_numpy()
+                    correct = int((probs.argmax(axis=1) == actual).sum())
+                    acc = correct / cn if cn else 0.0
+                    p_act = np.clip(probs[np.arange(cn), actual], 1e-6, 1.0)
+                    mod_ll = -np.log(p_act)
+                    if "rps_ens" in c.columns and c["rps_ens"].notna().any():
+                        rps_str = f"{float(c['rps_ens'].dropna().mean()):.4f}"
+                    else:
+                        y_oh = np.eye(3)[actual]
+                        rps_str = f"{float(0.5 * ((probs.cumsum(axis=1)[:, :2] - y_oh.cumsum(axis=1)[:, :2]) ** 2).sum(axis=1).mean()):.4f}"
+                    if "brier_ens" in c.columns and c["brier_ens"].notna().any():
+                        br_str = f"{float(c['brier_ens'].dropna().mean()):.4f}"
+                    else:
+                        y_oh = np.eye(3)[actual]
+                        br_str = f"{float(((probs - y_oh) ** 2).sum(axis=1).mean()):.4f}"
+                    vs_mkt = "-"
+                    if "market_logloss" in c.columns:
+                        m_col = pd.to_numeric(c["market_logloss"], errors="coerce")
+                        m_mask = m_col.notna().to_numpy()
+                        if m_mask.any():
+                            diff = float((mod_ll[m_mask] - m_col.to_numpy()[m_mask]).mean())
+                            vs_mkt = f"{diff:+.4f}"
+                    live_acc.append(
+                        f"<tr><td>{LEAGUE_NAMES[league]}</td>"
+                        f"<td class='mono small'>{esc(cohort)}</td>"
+                        f"<td class='num'>{cn}</td>"
+                        f"<td class='num'>{correct}</td>"
+                        f"<td class='num'>{acc:.1%}</td>"
+                        f"<td class='num'>{rps_str}</td>"
+                        f"<td class='num'>{br_str}</td>"
+                        f"<td class='num'>{vs_mkt}</td></tr>")
     ledger_html = ("<h2>Prediction ledgers</h2><table><tr><th>League</th>"
                    "<th class='num'>Predicted</th><th class='num'>Scored</th></tr>"
                    + "".join(ledgers) + "</table>"
@@ -2514,11 +2590,13 @@ Lower log-loss is better. {esc(verdict)}</p>
     live_html = ""
     if live_acc:
         live_html = ("<h2>Live accuracy</h2>"
-                     "<p class='small muted'>Headline ensemble predictions vs actual "
-                     "results, from the prediction ledgers above. Updates as matches "
-                     "complete.</p>"
-                     "<table><tr><th>League</th><th class='num'>Scored</th>"
-                     "<th class='num'>Correct</th><th class='num'>Accuracy</th></tr>"
+                     "<p class='small muted'>Cohort-isolated live ledger accuracy, RPS, Brier, "
+                     "and log-loss edge vs Shin closing odds (negative = beating market). Updates "
+                     "as matches complete.</p>"
+                     "<table><tr><th>League</th><th>Cohort</th><th class='num'>Scored</th>"
+                     "<th class='num'>Correct</th><th class='num'>Accuracy</th>"
+                     "<th class='num'>RPS</th><th class='num'>Brier</th>"
+                     "<th class='num'>vs Mkt LL</th></tr>"
                      + "".join(live_acc) + "</table>")
     elif ledgers:
         live_html = ("<h2>Live accuracy</h2>"
@@ -2720,8 +2798,9 @@ estimated home advantage, and the exact Dixon-Coles low-score correlation
 correction (rho).</li>
 <li><b>Odds-free fundamentals ML.</b> Trained strictly on causal lagged match
 fundamentals &mdash; never on closing betting odds or zero-in-train injury
-columns. Candidate models (regularized multinomial ridge regression, XGBoost,
-and LightGBM) are compared across both full and PAM-selected feature sets.
+columns. Candidate models (regularized multinomial ridge regression, ordinal logistic
+regression, XGBoost, XGBoost Poisson, and LightGBM) are compared across both full
+and PAM-selected feature sets.
 Active config per league: {ml_note}.</li>
 <li><b>Calibrated log-pool ensemble.</b> Headline 1X2 probabilities come from
 a regularized multinomial logarithmic opinion pool
@@ -2739,8 +2818,7 @@ season-shrunk rates (prior weight K=6), cross-season EWMA (half-life 15
 matches), causal opponent-adjusted goal/SoT ratings, Wheatcroft GAP corner
 ratings, dynamic Pi-ratings, and inter-season mean-reverting Elo. Team news
 aggregates FPL (PL), SportsGambler, and Transfermarkt across all 5 leagues and
-scales expected goals only within a 21-day kickoff horizon; UCL/UEL histories
-feed rest days, 14-day load, and bounded European recency (days capped at 90);
+scales expected goals only within a 21-day kickoff horizon; UCL/UEL/UECL and major domestic cup histories feed rest days, 14-day load, and bounded European recency (days capped at 90);
 ESPN rosters/lineups track squad form and goalkeeper save rate. Forecasts freeze
 before kickoff; ledgers keep every miss.</p></div>
 

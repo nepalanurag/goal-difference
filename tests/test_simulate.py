@@ -128,6 +128,40 @@ def test_simulate_league_graceful_fallback_without_params_or_ens(tmp_path, monke
     assert abs(odds["p_title"].sum() - 1.0) < 1e-9
     assert abs(odds["p_top4"].sum() - 4.0) < 1e-9
     assert abs(odds["p_relegation"].sum() - 2.0) < 1e-9
+    assert abs(odds["p_relegation_playoff"].sum() - 1.0) < 1e-9
     p0 = float(odds.loc[odds["team"] == teams[0], "p_title"].iloc[0])
     p1 = float(odds.loc[odds["team"] == teams[1], "p_title"].iloc[0])
     assert p0 > p1
+
+
+def test_seriea_spareggio_parameter_uncertainty_and_leverage(tmp_path, monkeypatch):
+    # Serie A tied top-2 teams must resolve via ~50/50 spareggio when equal strength
+    teams = sorted(CANONICAL["seriea"])[:20]
+    _write_league_fixtures(tmp_path, "seriea", teams, [(teams[0], teams[1])])
+    (tmp_path / "params_seriea.json").write_text(json.dumps({
+        "dc": {
+            "rho": -0.06,
+            "attack": {t: 0.0 for t in teams},
+            "defense": {t: 0.0 for t in teams},
+            "eff_matches": {t: 15.0 for t in teams},
+        }
+    }))
+    # Upcoming draw guaranteed -> teams[0] and teams[1] end tied at top -> spareggio coin flip!
+    mock_up = pd.DataFrame([{
+        "fixture_id": "up-0", "date": "2026-08-22", "home": teams[0], "away": teams[1],
+        "xg_home": 1.1, "xg_away": 1.1,
+        "p_away_ens": 0.40, "p_draw_ens": 0.20, "p_home_ens": 0.40,
+    }])
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    monkeypatch.setattr(cfg.settings, "simulation_runs", 1000)
+    monkeypatch.setattr(simulate, "predict_upcoming", lambda league: mock_up)
+
+    odds, lev = simulate.simulate_league("seriea", return_leverage=True)
+    assert abs(odds["p_title"].sum() - 1.0) < 1e-9
+    assert abs(odds["p_relegation_playoff"].sum()) < 1e-9
+    p0 = float(odds.loc[odds["team"] == teams[0], "p_title"].iloc[0])
+    p1 = float(odds.loc[odds["team"] == teams[1], "p_title"].iloc[0])
+    assert 0.35 < p0 < 0.65 and 0.35 < p1 < 0.65
+    assert len(lev) == 1
+    assert lev.iloc[0]["home_title_swing"] > 0.50
+    assert lev.iloc[0]["away_title_swing"] > 0.50

@@ -38,6 +38,7 @@ import pandas as pd
 
 from .config import settings
 from .logging_setup import get_logger
+from .storage import read_parquet
 from .team_names import CANONICAL, canonicalize
 
 log = get_logger(__name__)
@@ -45,7 +46,15 @@ log = get_logger(__name__)
 # --- documented defaults ----------------------------------------------------
 PRIOR_GOALS = 2.0     # goals in the empirical-Bayes prior
 PRIOR_90S = 10.0      # 90-minute equivalents in the prior (~10 games)
+POS_PRIOR_PER90: dict[str, float] = {"FWD": 0.42, "MID": 0.18, "DEF": 0.05}
+_POS_CANON: dict[str, str] = {
+    "FWD": "FWD", "FORWARD": "FWD", "DELANTERO": "FWD",
+    "MID": "MID", "MIDFIELDER": "MID", "CENTROCAMPISTA": "MID",
+    "DEF": "DEF", "DEFENDER": "DEF", "DEFENSA": "DEF",
+}
 PENALTY_UPLIFT = 1.25  # multiplier on X for designated penalty takers (PL)
+ATT_GOAL_SHARE = 0.90  # ~10% of goals come from DEF/OG outside MID+FWD pools
+STARTER_ATT_SHARE = 0.74  # empirical share for MID+FWD starters alone (~26% subs/DEF)
 MIN_MINUTES = 90      # players below this do not qualify
 SCORER_CSV_COLS = ["player", "team", "fixture_id", "home", "away", "date",
                    "per90", "x_minutes", "team_xg", "prob"]
@@ -145,22 +154,51 @@ def normalize_laliga_team(name: str | None) -> str | None:
 
 # --- pure math ----------------------------------------------------------------
 
+def canonical_position(pos: str | None) -> str | None:
+    """Map league-specific position strings to FWD / MID / DEF."""
+    return _POS_CANON.get(str(pos or "").strip().upper())
+
+
 def shrunk_per90(goals: float, minutes: float,
-                 prior_goals: float = PRIOR_GOALS,
-                 prior_90s: float = PRIOR_90S) -> float:
-    """Goals per 90 shrunk toward the position prior (empirical Bayes)."""
+                 prior_goals: float | None = None,
+                 prior_90s: float = PRIOR_90S,
+                 position: str | None = None) -> float:
+    """Goals per 90 shrunk toward a position-specific empirical-Bayes prior."""
+    p90s = float(prior_90s)
+    if prior_goals is None:
+        cpos = canonical_position(position)
+        pg = POS_PRIOR_PER90[cpos] * p90s if cpos in POS_PRIOR_PER90 else PRIOR_GOALS
+    else:
+        pg = float(prior_goals)
     n90 = max(0.0, float(minutes or 0)) / 90.0
-    return max(0.0, float(goals or 0) + float(prior_goals)) / (n90 + float(prior_90s))
+    return max(0.0, float(goals or 0) + pg) / (n90 + p90s)
+
+
+def _raw_x(shrunk_rate: float, x_minutes: float, team_xg: float,
+           league_avg_xg: float, penalty: bool = False) -> float:
+    avg_xg = max(float(league_avg_xg or 1.0), 1e-4)
+    x = float(shrunk_rate) * (float(x_minutes) / 90.0) * (float(team_xg) / avg_xg)
+    if penalty:
+        x *= PENALTY_UPLIFT
+    return max(0.0, x)
 
 
 def scorer_prob(shrunk_rate: float, x_minutes: float, team_xg: float,
                 league_avg_xg: float, penalty: bool = False) -> float:
     """Anytime-scorer probability: P = 1 - exp(-X)."""
-    avg_xg = max(float(league_avg_xg or 1.0), 1e-4)
-    x = float(shrunk_rate) * (float(x_minutes) / 90.0) * (float(team_xg) / avg_xg)
-    if penalty:
-        x *= PENALTY_UPLIFT
-    return 1.0 - math.exp(-x)
+    return 1.0 - math.exp(-_raw_x(shrunk_rate, x_minutes, team_xg,
+                                  league_avg_xg, penalty=penalty))
+
+
+def _normalize_team_x(raw_xs: list[float], team_xg: float,
+                      min_full_squad: int = 5) -> list[float]:
+    """Scale per-player intensities so sum(X_i) ~= team_xg for full squads."""
+    total = sum(raw_xs)
+    txg = max(0.0, float(team_xg or 0.0))
+    if not raw_xs or total <= 0.0 or txg <= 0.0:
+        return list(raw_xs)
+    scale = (txg / total) if len(raw_xs) >= min_full_squad else min(1.0, txg / total)
+    return [x * scale for x in raw_xs]
 
 
 # --- player pools ---------------------------------------------------------------
@@ -191,14 +229,22 @@ def _pl_pool() -> list[dict]:
             continue
         pid = p.get("id")
         el = extra_id.get(pid) if pid in extra_id else extra.get((p.get("web_name"), p.get("team")), {})
+        raw_goals = float(p.get("goals") or 0)
+        try:
+            fpl_xg = float(el.get("expected_goals") or 0.0)
+        except (TypeError, ValueError):
+            fpl_xg = 0.0
+        eff_goals = (0.70 * fpl_xg + 0.30 * raw_goals) if fpl_xg > 0.0 else raw_goals
         pool.append({
             "name": p.get("web_name") or p.get("name"),
             "team": p.get("team"),
-            "goals": p.get("goals") or 0,
+            "goals": raw_goals,
+            "eff_goals": eff_goals,
             "minutes": p.get("minutes") or 0,
             "appearances": None,
             "starts": el.get("starts"),
             "penalty": (el.get("penalties_order") == 1),
+            "position": canonical_position(p.get("position")),
             "_league": "pl",
         })
     log.info("pl_pool", n=len(pool))
@@ -243,6 +289,7 @@ def _laliga_pool() -> list[dict]:
             "appearances": p.get("appearances"),
             "starts": p.get("starts"),
             "penalty": False,
+            "position": canonical_position(p.get("position")),
             "_league": "laliga",
         })
     return pool
@@ -268,6 +315,7 @@ def _seriea_pool() -> list[dict]:
             "appearances": p.get("appearances"),
             "starts": None,
             "penalty": False,
+            "position": canonical_position(p.get("position")),
             "_league": "seriea",
         })
     return pool
@@ -296,6 +344,7 @@ def _ligue1_pool() -> list[dict]:
             "appearances": None,
             "starts": None,
             "penalty": False,
+            "position": None,
             "_league": "ligue1",
         })
     return pool
@@ -323,6 +372,7 @@ def _bundesliga_pool() -> list[dict]:
             "appearances": p.get("appearances"),
             "starts": p.get("starts"),
             "penalty": False,
+            "position": canonical_position(p.get("position")),
             "_league": "bundesliga",
         })
     return pool
@@ -397,6 +447,7 @@ def compute_scorer_probs(preds: dict[str, pd.DataFrame]) -> pd.DataFrame:
                 by_team.setdefault(p["team"], []).append(p)
         for _, r in week.iterrows():
             for team, team_xg in ((r.home, r.xg_home), (r.away, r.xg_away)):
+                cands = []
                 for p in by_team.get(team, []):
                     nk = _norm(p["name"] or "")
                     avail = avail_mods.get((team, nk))
@@ -408,10 +459,22 @@ def compute_scorer_probs(preds: dict[str, pd.DataFrame]) -> pd.DataFrame:
                     if avail == 0.0:
                         continue
                     minutes = p["minutes"]
-                    rate = shrunk_per90(p["goals"], minutes)
+                    eff_goals = p.get("eff_goals", p["goals"])
+                    rate = shrunk_per90(eff_goals, minutes, position=p.get("position"))
                     x_min = _expected_minutes(p) * (avail if avail is not None else 1.0)
-                    prob = scorer_prob(rate, x_min, float(team_xg),
-                                       league_avg, penalty=p["penalty"])
+                    rx = _raw_x(rate, x_min, float(team_xg), league_avg, penalty=p["penalty"])
+                    cands.append({
+                        "p": p,
+                        "minutes": minutes,
+                        "x_min": x_min,
+                        "raw_x": rx,
+                    })
+                norm_xs = _normalize_team_x(
+                    [c["raw_x"] for c in cands], float(team_xg) * ATT_GOAL_SHARE
+                )
+                for c, nx in zip(cands, norm_xs):
+                    p = c["p"]
+                    prob = 1.0 - math.exp(-nx)
                     rows.append({
                         "player": p["name"],
                         "team": team,
@@ -419,8 +482,8 @@ def compute_scorer_probs(preds: dict[str, pd.DataFrame]) -> pd.DataFrame:
                         "home": r.home,
                         "away": r.away,
                         "date": r.date,
-                        "per90": round(p["goals"] / (minutes / 90.0), 3),
-                        "x_minutes": round(x_min, 1),
+                        "per90": round(p["goals"] / (c["minutes"] / 90.0), 3),
+                        "x_minutes": round(c["x_min"], 1),
                         "team_xg": round(float(team_xg), 2),
                         "prob": round(prob, 4),
                     })
@@ -428,6 +491,74 @@ def compute_scorer_probs(preds: dict[str, pd.DataFrame]) -> pd.DataFrame:
     if not df.empty:
         df = df.sort_values("prob", ascending=False).reset_index(drop=True)
     return df
+
+
+def evaluate_lineup_calibration(league: str, min_prior_apps: int = 5) -> dict:
+    """Walk-forward historical calibration check using actual match lineups."""
+    lp_path = settings.data_dir / f"lineups_{league}.parquet"
+    if not lp_path.exists():
+        return {"league": league, "n": 0}
+    df = read_parquet(lp_path)
+    if df.empty:
+        return {"league": league, "n": 0}
+    df = df.sort_values(["date", "espn_id"]).reset_index(drop=True)
+    # Causal player state: pid -> [cum_goals, cum_est_mins, cum_apps]
+    p_state: dict[str, list[float]] = {}
+    t_xg: dict[str, float] = {}
+    preds: list[float] = []
+    actuals: list[float] = []
+    eps = 1e-6
+
+    for _key, mdf in df.groupby(["date", "espn_id"], sort=False):
+        for team, tdf in mdf.groupby("team", sort=False):
+            txg = t_xg.get(team, 1.35)
+            scored_total = float(tdf["goals"].sum())
+            starters = tdf[(tdf["starter"]) & (tdf["pos"].isin(["MID", "FWD"]))]
+            eval_idx: list[int] = []
+            raw_xs: list[float] = []
+            for idx, row in starters.iterrows():
+                pid = str(row["player_id"])
+                st = p_state.get(pid)
+                if st and st[2] >= min_prior_apps:
+                    rate = shrunk_per90(st[0], st[1], position=row["pos"])
+                    raw_xs.append(_raw_x(rate, 80.0, txg, league_avg_xg=1.35))
+                    eval_idx.append(idx)
+            if eval_idx:
+                norm_xs = _normalize_team_x(
+                    raw_xs, txg * STARTER_ATT_SHARE, min_full_squad=4
+                )
+                for idx, nx in zip(eval_idx, norm_xs):
+                    prob = min(1.0 - eps, max(eps, 1.0 - math.exp(-nx)))
+                    preds.append(prob)
+                    actuals.append(1.0 if float(tdf.loc[idx, "goals"]) > 0 else 0.0)
+            # Causal state updates strictly after scoring this match.
+            for _, row in tdf.iterrows():
+                if not (row["starter"] or row["sub_in"]):
+                    continue
+                pid = str(row["player_id"])
+                st = p_state.setdefault(pid, [0.0, 0.0, 0.0])
+                st[0] += float(row["goals"] or 0.0)
+                st[1] += 80.0 if row["starter"] else 25.0
+                st[2] += 1.0
+            t_xg[team] = 0.15 * scored_total + 0.85 * txg
+
+    n = len(preds)
+    if n == 0:
+        return {"league": league, "n": 0}
+    mean_pred = sum(preds) / n
+    mean_actual = sum(actuals) / n
+    brier = sum((p - y) ** 2 for p, y in zip(preds, actuals)) / n
+    ll = -sum(y * math.log(p) + (1.0 - y) * math.log(1.0 - p)
+              for p, y in zip(preds, actuals)) / n
+    return {
+        "league": league,
+        "n": n,
+        "mean_pred": round(mean_pred, 4),
+        "mean_actual": round(mean_actual, 4),
+        "calib_ratio": round(mean_actual / max(mean_pred, 1e-6), 3),
+        "brier": round(brier, 4),
+        "log_loss": round(ll, 4),
+    }
 
 
 def main() -> int:

@@ -23,12 +23,12 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import date
+from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
 
-from . import fit, ledger
+from . import features, fit, ledger
 from .config import settings
 from .logging_setup import get_logger
 
@@ -51,7 +51,7 @@ def _ledger_df(league: str) -> pd.DataFrame | None:
 
 
 def _finished_results(league: str) -> pd.DataFrame:
-    """Finished fixtures as ledger-keyed results (0/1/2)."""
+    """Finished fixtures as ledger-keyed results (0/1/2) plus closing market probs."""
     df = _fixtures_df(league)
     fin = df[df["status"] == "finished"].copy()
     fin["result"] = np.select(
@@ -59,11 +59,30 @@ def _finished_results(league: str) -> pd.DataFrame:
          fin["home_goals"] == fin["away_goals"]],
         [2, 1], default=0)
     fin["fixture_date"] = pd.to_datetime(fin["date"]).dt.strftime("%Y-%m-%d")
-    return fin[["fixture_date", "home", "away", "result"]].copy()
+    odds_map = features.load_devigged_odds(league)
+    mh, md, ma = [], [], []
+    for r in fin.itertuples():
+        probs = odds_map.get((r.home, r.away, r.fixture_date))
+        if probs is None:
+            dt_cur = date.fromisoformat(r.fixture_date)
+            for off in (-1, 1):
+                probs = odds_map.get((r.home, r.away, (dt_cur + timedelta(days=off)).isoformat()))
+                if probs is not None:
+                    break
+        if probs is not None:
+            mh.append(float(probs[0])); md.append(float(probs[1])); ma.append(float(probs[2]))
+        else:
+            mh.append(np.nan); md.append(np.nan); ma.append(np.nan)
+    fin["market_p_home"] = mh
+    fin["market_p_draw"] = md
+    fin["market_p_away"] = ma
+    return fin[["fixture_date", "home", "away", "result",
+                "market_p_home", "market_p_draw", "market_p_away"]].copy()
 
 
-def _prune_orphaned_unscored(league: str, led: pd.DataFrame) -> pd.DataFrame:
-    """Drop unscored ledger rows whose scheduled fixture moved to a new date."""
+def _prune_orphaned_unscored(league: str, led: pd.DataFrame,
+                             max_date: str | None = None) -> pd.DataFrame:
+    """Drop unscored ledger rows that moved dates or lie beyond the active matchweek."""
     fx_path = settings.data_dir / f"fixtures_{league}.csv"
     if led.empty or not fx_path.exists():
         return led
@@ -81,7 +100,11 @@ def _prune_orphaned_unscored(league: str, led: pd.DataFrame) -> pd.DataFrame:
         if pd.notna(res_num.loc[idx]):
             keep.append(True)
             continue
-        k = (str(r["fixture_date"]), str(r["home"]), str(r["away"]))
+        fdt = str(r["fixture_date"])[:10]
+        if max_date is not None and fdt > max_date:
+            keep.append(False)
+            continue
+        k = (fdt, str(r["home"]), str(r["away"]))
         if k in valid_keys or (str(r["home"]), str(r["away"])) not in live_pairs:
             keep.append(True)
         else:
@@ -97,38 +120,46 @@ def _prune_orphaned_unscored(league: str, led: pd.DataFrame) -> pd.DataFrame:
 
 def forecast_league(league: str, dry_run: bool = False,
                     horizon_days: int = 7) -> int:
-    """Predict the upcoming matchweek's fixtures; append idempotently."""
+    """Upsert the upcoming matchweek's fixtures into the ledger up to kickoff."""
     preds = fit.predict_upcoming(league)
     if preds.empty:
         log.info("forecaster_no_upcoming", league=league)
         return 0
     preds = preds.copy()
     pred_dates = pd.to_datetime(preds["date"])
+    max_cutoff: str | None = None
     if horizon_days is not None and not pred_dates.empty:
         cutoff = pred_dates.min() + pd.Timedelta(days=horizon_days)
+        max_cutoff = cutoff.strftime("%Y-%m-%d")
         preds = preds[pred_dates <= cutoff].copy()
     preds["fixture_date"] = pd.to_datetime(preds["date"]).dt.strftime("%Y-%m-%d")
 
     existing = _ledger_df(league)
-    if existing is not None and not existing.empty:
-        if not dry_run:
-            existing = _prune_orphaned_unscored(league, existing)
-        have = set(zip(existing["fixture_date"], existing["home"],
-                       existing["away"]))
-        preds = preds[[(r.fixture_date, r.home, r.away) not in have
-                       for r in preds.itertuples()]]
+    if existing is not None and not existing.empty and not dry_run:
+        existing = _prune_orphaned_unscored(league, existing, max_date=max_cutoff)
 
-    rows = [{
-        "fixture_date": r.fixture_date, "home": r.home, "away": r.away,
-        "p_home_poisson": float(r.p_home_poisson),
-        "p_draw_poisson": float(r.p_draw_poisson),
-        "p_away_poisson": float(r.p_away_poisson),
-        "p_home_ml": float(r.p_home_ml), "p_draw_ml": float(r.p_draw_ml),
-        "p_away_ml": float(r.p_away_ml),
-        "p_home_ens": float(r.p_home_ens), "p_draw_ens": float(r.p_draw_ens),
-        "p_away_ens": float(r.p_away_ens),
-        "model_version": str(r.model_version),
-    } for r in preds.itertuples()]
+    fdate_str = date.today().isoformat()
+    today_ts = pd.Timestamp(fdate_str)
+    rows = []
+    for r in preds.itertuples():
+        lead_d = int((pd.Timestamp(r.fixture_date) - today_ts).days)
+        rows.append({
+            "fixture_date": r.fixture_date,
+            "forecast_date": fdate_str,
+            "lead_days": lead_d,
+            "home": r.home, "away": r.away,
+            "p_home_poisson": float(r.p_home_poisson),
+            "p_draw_poisson": float(r.p_draw_poisson),
+            "p_away_poisson": float(r.p_away_poisson),
+            "p_home_ml": float(r.p_home_ml), "p_draw_ml": float(r.p_draw_ml),
+            "p_away_ml": float(r.p_away_ml),
+            "p_home_ens": float(r.p_home_ens), "p_draw_ens": float(r.p_draw_ens),
+            "p_away_ens": float(r.p_away_ens),
+            "p_home_ens_no_inj": float(getattr(r, "p_home_ens_no_inj", r.p_home_ens)),
+            "p_draw_ens_no_inj": float(getattr(r, "p_draw_ens_no_inj", r.p_draw_ens)),
+            "p_away_ens_no_inj": float(getattr(r, "p_away_ens_no_inj", r.p_away_ens)),
+            "model_version": str(r.model_version),
+        })
 
     if dry_run:
         log.info("forecaster_dry_run_append", league=league, n=len(rows))
@@ -136,17 +167,21 @@ def forecast_league(league: str, dry_run: bool = False,
     if not rows:
         log.info("forecaster_nothing_new", league=league)
         return 0
-    return ledger.append_predictions(league, rows)
+    return ledger.upsert_predictions(league, rows)
 
 
 def score_unscored(league: str, dry_run: bool = False) -> dict:
-    """Score ledger rows that have finished since the last run."""
+    """Score newly finished ledger rows and backfill closing market log-loss."""
     led = _ledger_df(league)
     if led is None or led.empty:
         return {"newly_scored": 0}
     led["result"] = pd.to_numeric(led.get("result"), errors="coerce")
     unscored = led[led["result"].isna()]
-    if unscored.empty:
+    needs_mkt_backfill = (
+        "market_logloss" not in led.columns
+        or led.loc[led["result"].notna(), "market_logloss"].isna().any()
+    ) if led["result"].notna().any() else False
+    if unscored.empty and not needs_mkt_backfill:
         return {"newly_scored": 0}
 
     results = _finished_results(league)
@@ -161,7 +196,7 @@ def score_unscored(league: str, dry_run: bool = False) -> dict:
                      for k in zip(results["fixture_date"].astype(str),
                                   results["home"].astype(str),
                                   results["away"].astype(str))]]
-    if match.empty:
+    if match.empty and not needs_mkt_backfill:
         return {"newly_scored": 0}
     if dry_run:
         log.info("forecaster_dry_run_score", league=league,
@@ -175,7 +210,7 @@ def score_unscored(league: str, dry_run: bool = False) -> dict:
                   + scored["home"].astype(str) + "|"
                   + scored["away"].astype(str)).isin(
                       match["fixture_date"] + "|" + match["home"] + "|"
-                      + match["away"])]
+                      + match["away"])] if not match.empty else scored.iloc[0:0]
     stats = {"newly_scored": int(len(new))}
     for suffix in ("poisson", "ml", "ens"):
         col = f"logloss_{suffix}"
@@ -234,19 +269,39 @@ def _calibration_summary(league: str) -> pd.DataFrame:
             .sort_values("band"))
 
 
-def _ledger_overall_logloss(league: str) -> dict:
-    """Mean log-loss over ALL scored rows in the ledger, per model."""
+def _ledger_cohort_metrics(league: str, active_version: str | None = None,
+                           recent_n: int = 50) -> dict:
+    """Cohort-isolated and rolling-recent ledger summary with market skill."""
     led = _ledger_df(league)
     if led is None or led.empty:
         return {}
     led = led.copy()
     led["result"] = pd.to_numeric(led.get("result"), errors="coerce")
-    scored = led[led["result"].notna()]
-    out: dict = {"n_scored": int(len(scored))}
-    for suffix in ("poisson", "ml", "ens"):
-        col = f"logloss_{suffix}"
-        if col in scored.columns and len(scored):
-            out[col] = float(scored[col].astype(float).mean())
+    scored = led[led["result"].notna()].sort_values("fixture_date")
+    if scored.empty:
+        return {}
+    cohort = (
+        scored[scored["model_version"].astype(str) == str(active_version)]
+        if active_version and "model_version" in scored.columns
+        else pd.DataFrame()
+    )
+    use_df = cohort if len(cohort) >= 15 else scored.tail(recent_n)
+    scope = f"cohort:{active_version}" if len(cohort) >= 15 else f"rolling_last_{len(use_df)}"
+    out: dict = {
+        "n_scored": int(len(scored)),
+        "n_eval": int(len(use_df)),
+        "scope": scope,
+    }
+    for col in ("logloss_poisson", "logloss_ml", "logloss_ens", "rps_ens", "brier_ens", "market_logloss"):
+        if col in use_df.columns:
+            s = pd.to_numeric(use_df[col], errors="coerce").dropna()
+            if len(s):
+                out[col] = float(s.mean())
+    if "logloss_ens" in use_df.columns and "market_logloss" in use_df.columns:
+        both = use_df[["logloss_ens", "market_logloss"]].apply(pd.to_numeric, errors="coerce").dropna()
+        if len(both):
+            out["market_diff"] = float((both["logloss_ens"] - both["market_logloss"]).mean())
+            out["n_market"] = int(len(both))
     return out
 
 
@@ -254,7 +309,7 @@ def build_memo(leagues: list[str], score_stats: dict,
                run_date: date) -> str:
     """Compose the weekly memo markdown from real numbers only."""
     lines = [
-        f"# Weekly AI forecast memo — {run_date.isoformat()}",
+        f"# Weekly AI forecast memo ({run_date.isoformat()})",
         "",
         "> AI-generated. All numbers below come from the fitted models and",
         "> real fixture results; nothing here was invented by the AI.",
@@ -297,33 +352,40 @@ def build_memo(leagues: list[str], score_stats: dict,
                 lines.append(f"| {r.band} | {r.n} | {r.mean_p_pred:.3f} | "
                              f"{r.hit_rate:.3f} |")
         lines.append("")
-    lines += ["## 4. Model-decay watch", ""]
-    lines.append("Compares the ledger's overall ensemble log-loss against the "
-                 "walk-forward ensemble log-loss. Flagged when the ledger is "
-                 "worse by more than 0.05.")
+    lines += ["## 4. Model-decay watch (cohort-isolated & market-relative)", ""]
+    lines.append("Evaluates the active model_version cohort (or rolling last 50 "
+                 "matches) against walk-forward ensemble log-loss and closing "
+                 "Shin market odds. Flagged when delta > +0.05 without market explanation.")
     lines.append("")
     any_flag = False
     for league in leagues:
-        overall = _ledger_overall_logloss(league)
-        wf_ens = (wf_table.get(league) or {}).get("ensemble")
+        wf_row = wf_table.get(league) or {}
+        overall = _ledger_cohort_metrics(league, active_version=wf_row.get("model_version"))
+        wf_ens = wf_row.get("ensemble")
         led_ens = overall.get("logloss_ens")
         if wf_ens is None or led_ens is None:
             lines.append(f"- {league}: not enough scored data yet.")
             continue
         delta = led_ens - wf_ens
-        flag = "DECAY FLAG" if delta > 0.05 else "ok"
-        if delta > 0.05:
+        mkt_diff = overall.get("market_diff")
+        flagged = (mkt_diff > 0.05) if mkt_diff is not None else (delta > 0.05)
+        flag = "DECAY FLAG" if flagged else "ok"
+        if flagged:
             any_flag = True
-        lines.append(f"- {league}: ledger {led_ens:.4f} vs walk-forward "
-                     f"{wf_ens:.4f} (delta {delta:+.4f}, "
-                     f"n={overall['n_scored']}) — {flag}.")
+        mkt_str = (
+            f", vs market {mkt_diff:+.4f} (n={overall.get('n_market', 0)})"
+            if mkt_diff is not None else ""
+        )
+        lines.append(f"- {league} [{overall['scope']}, n={overall['n_eval']}]: "
+                     f"ledger {led_ens:.4f} vs walk-forward {wf_ens:.4f} "
+                     f"(delta {delta:+.4f}{mkt_str}) : {flag}.")
     if any_flag:
         lines += ["",
                   "One or more leagues are flagged. The weekly memo should "
                   "investigate before the next refresh: check for distribution "
                   "shift (new season, promoted teams) or stale features."]
     lines += ["", "---",
-              "_Produced by etl.ai_forecaster — AI as the extra layer over "
+              "_Produced by etl.ai_forecaster: AI as the extra layer over "
               "the fitted statistical and ML models._"]
     return "\n".join(lines)
 

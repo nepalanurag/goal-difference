@@ -65,9 +65,11 @@ EB_PRIOR_WEIGHT = 6.0
 EWMA_HALFLIFE = 15.0
 EWMA_ALPHA = 1.0 - 0.5 ** (1.0 / EWMA_HALFLIFE)
 EURO_DAYS_CAP = 90
+NEXT_EURO_DAYS_CAP = 14
 INJURY_HORIZON_FULL_DAYS = 7
 INJURY_HORIZON_MAX_DAYS = 21
 SQUAD_TOP3_GA_DEFAULT = 6.5
+RED_CARD_WEIGHT = 0.5
 
 
 def feature_logic_version() -> str:
@@ -224,7 +226,7 @@ class PiRatings:
         sign = 1.0 if rating >= 0.0 else -1.0
         return sign * (10.0 ** (abs(rating) / self.c) - 1.0)
 
-    def update(self, home: str, away: str, hg: int, ag: int) -> None:
+    def update(self, home: str, away: str, hg: int, ag: int, weight: float = 1.0) -> None:
         rh_h, rh_a = self.ratings.get(home, (0.0, 0.0))
         ra_h, ra_a = self.ratings.get(away, (0.0, 0.0))
         exp_diff = self._expected_gd(rh_h) - self._expected_gd(ra_a)
@@ -232,19 +234,21 @@ class PiRatings:
         psi = self.c * math.log10(1.0 + abs(obs_diff - exp_diff))
         psi_h = psi if exp_diff < obs_diff else (-psi if exp_diff > obs_diff else 0.0)
         psi_a = -psi_h
-        self.ratings[home] = (rh_h + self.lam * psi_h, rh_a + self.gamma * self.lam * psi_h)
-        self.ratings[away] = (ra_h + self.gamma * self.lam * psi_a, ra_a + self.lam * psi_a)
+        eff_lam = self.lam * float(weight)
+        self.ratings[home] = (rh_h + eff_lam * psi_h, rh_a + self.gamma * eff_lam * psi_h)
+        self.ratings[away] = (ra_h + self.gamma * eff_lam * psi_a, ra_a + eff_lam * psi_a)
 
 
 # ----------------------------------------------------------------------------
 # Causal online opponent-adjusted attack & defense ratings (goals, SoT,
-# and Wheatcroft 2020/2021 GAP corners).
+# Wheatcroft 2020/2021 GAP corners, and calibrated xG proxy).
 # ----------------------------------------------------------------------------
-OPP_ADJ_LR = {"goals": 0.06, "sot": 0.08, "corners": 0.08}
+OPP_ADJ_LR = {"goals": 0.06, "sot": 0.08, "corners": 0.08, "xg_proxy": 0.08}
 OPP_BASELINES = {
     "goals": (1.50, 1.20),
     "sot": (4.80, 3.80),
     "corners": (5.50, 4.50),
+    "xg_proxy": (1.50, 1.20),
 }
 OPP_PRIOR_WEIGHT = 10.0
 OPP_SEASON_PERSIST = 0.75
@@ -291,11 +295,16 @@ class OnlineOpponentAdjustedRatings:
             "h_gap_def_corners": float(self.dfn["corners"].get(home, 0.0)),
             "a_gap_att_corners": float(self.att["corners"].get(away, 0.0)),
             "a_gap_def_corners": float(self.dfn["corners"].get(away, 0.0)),
+            "h_opp_att_xg": float(self.att["xg_proxy"].get(home, 0.0)),
+            "h_opp_def_xg": float(self.dfn["xg_proxy"].get(home, 0.0)),
+            "a_opp_att_xg": float(self.att["xg_proxy"].get(away, 0.0)),
+            "a_opp_def_xg": float(self.dfn["xg_proxy"].get(away, 0.0)),
         }
 
     def update(self, home: str, away: str,
                vals_h: dict[str, float | None],
-               vals_a: dict[str, float | None]) -> None:
+               vals_a: dict[str, float | None],
+               weight: float = 1.0) -> None:
         for m, lr in OPP_ADJ_LR.items():
             yh, ya = vals_h.get(m), vals_a.get(m)
             if yh is None or ya is None:
@@ -309,13 +318,65 @@ class OnlineOpponentAdjustedRatings:
             exp_a = max(0.1, mu_a + aa - dh)
             err_h = float(yh) - exp_h
             err_a = float(ya) - exp_a
-            self.att[m][home] = ah + lr * err_h
-            self.dfn[m][away] = da - lr * err_h
-            self.att[m][away] = aa + lr * err_a
-            self.dfn[m][home] = dh - lr * err_a
+            eff_lr = lr * float(weight)
+            self.att[m][home] = ah + eff_lr * err_h
+            self.dfn[m][away] = da - eff_lr * err_h
+            self.att[m][away] = aa + eff_lr * err_a
+            self.dfn[m][home] = dh - eff_lr * err_a
             self._sum_h[m] += float(yh)
             self._sum_a[m] += float(ya)
             self._cnt[m] += 1
+
+
+class CausalXGCalibrator:
+    """Strictly causal online Ridge shot-to-goal model per league.
+
+    Features: [intercept, sot, off_target_shots, corners, is_home] -> goals.
+    Shrunk toward domain weights so xg_proxy stays consistent across 2015-2026
+    without jumping in scale when real HxG arrives in 2026.
+    """
+
+    PRIOR_W = np.array([0.05, 0.22, 0.03, 0.02, 0.12], dtype=float)
+
+    def __init__(self, ridge: float = 200.0) -> None:
+        self.ridge = float(ridge)
+        self.xtx = self.ridge * np.eye(5, dtype=float)
+        self.xty = self.ridge * self.PRIOR_W.copy()
+        self._w = self.PRIOR_W.copy()
+
+    @staticmethod
+    def _vec(shots: float, sot: float, corners: float | None, is_home: bool) -> np.ndarray:
+        sot_f = max(0.0, float(sot))
+        off_target = max(0.0, float(shots) - sot_f)
+        c_f = max(0.0, float(corners)) if corners is not None and not pd.isna(corners) else 5.0
+        return np.array([1.0, sot_f, off_target, c_f, 1.0 if is_home else 0.0], dtype=float)
+
+    def predict(
+        self,
+        shots: float | None,
+        sot: float | None,
+        corners: float | None,
+        is_home: bool,
+    ) -> float | None:
+        if shots is None or sot is None or pd.isna(shots) or pd.isna(sot):
+            return None
+        val = float(self._vec(float(shots), float(sot), corners, is_home) @ self._w)
+        return float(np.clip(val, 0.05, 5.5))
+
+    def update(
+        self,
+        shots: float | None,
+        sot: float | None,
+        corners: float | None,
+        is_home: bool,
+        goals: int | float,
+    ) -> None:
+        if shots is None or sot is None or pd.isna(shots) or pd.isna(sot):
+            return
+        x = self._vec(float(shots), float(sot), corners, is_home)
+        self.xtx += np.outer(x, x)
+        self.xty += x * float(goals)
+        self._w = np.linalg.solve(self.xtx, self.xty)
 
 
 # ----------------------------------------------------------------------------
@@ -435,8 +496,12 @@ def compute_xg_proxy(
     sot: float | None,
     corners: float | None,
     real_xg: float | None = None,
+    calibrator: CausalXGCalibrator | None = None,
+    is_home: bool = True,
 ) -> float | None:
-    """Causal match xG using real HxG/AxG when populated, else shots+sot+corners proxy."""
+    """Causal shot-to-goal xG proxy (uses CausalXGCalibrator when provided)."""
+    if calibrator is not None:
+        return calibrator.predict(shots, sot, corners, is_home=is_home)
     if real_xg is not None and not pd.isna(real_xg):
         return float(real_xg)
     if shots is not None and sot is not None:
@@ -449,7 +514,7 @@ def compute_xg_proxy(
 # Bench odds and ctx_* context columns are strictly excluded.
 EXTRA_MODEL_COLS = [
     "h2h_edge", "h2h_recent_edge", "h2h_venue_edge", "h2h_meetings",
-    "elo_diff", "pi_home", "pi_away", "pi_diff", "rest_diff",
+    "elo_diff", "pi_home", "pi_away", "pi_diff", "rest_diff", "stakes_diff",
 ]
 
 NON_MODEL_PREFIXES = ("odds_", "bench_odds_", "ctx_", "h_injury_drag_", "a_injury_drag_")
@@ -465,7 +530,7 @@ DOMAIN_PRIORS: dict[str, float] = {
     "away_gf": 1.15, "away_ga": 1.55,
     "shots": 12.5, "shots_conc": 12.5, "sot": 4.3, "shot_diff": 0.0,
     "corners": 5.0, "corners_conc": 5.0, "corner_diff": 0.0,
-    "xg_proxy": 1.35, "fouls": 11.5, "cards": 2.0,
+    "xg_proxy": 1.35, "xga_proxy": 1.35, "fouls": 11.5, "cards": 2.0,
 }
 
 NEUTRAL_DEFAULTS: dict[str, float] = {
@@ -526,7 +591,7 @@ class OnlineLeagueStats:
         for st in (h_stats, a_stats):
             for k in ("shots", "shots_conc", "sot", "shot_diff",
                       "corners", "corners_conc", "corner_diff",
-                      "xg_proxy", "fouls", "cards"):
+                      "xg_proxy", "xga_proxy", "fouls", "cards"):
                 self._obs(k, st.get(k))
 
 
@@ -535,7 +600,8 @@ class OnlineLeagueStats:
 # + cross-season EWMA (half-life=15 matches).
 # ----------------------------------------------------------------------------
 EWMA_METRICS = (
-    "gf", "ga", "shots", "sot", "corners", "shot_diff", "corner_diff", "xg_proxy",
+    "gf", "ga", "shots", "sot", "corners", "shot_diff", "corner_diff",
+    "xg_proxy", "xga_proxy",
 )
 
 
@@ -739,7 +805,8 @@ class TeamHistory:
             ("shots", "shots"), ("shots_conc", "shots_conc"), ("sot", "sot"),
             ("shot_diff", "shot_diff"), ("corners", "corners"),
             ("corners_conc", "corners_conc"), ("corner_diff", "corner_diff"),
-            ("xg_proxy", "xg_proxy"), ("fouls", "fouls"), ("cards", "cards"),
+            ("xg_proxy", "xg_proxy"), ("xga_proxy", "xga_proxy"),
+            ("fouls", "fouls"), ("cards", "cards"),
         ):
             feats[f"{feat_key}_eb"] = self._eb_rate(
                 _vals(seas_m, rec_key), _vals(prev_m, rec_key), priors[feat_key],
@@ -754,9 +821,11 @@ class TeamHistory:
                     priors[k_name],
                 )
 
-        # Cross-season EWMA (half-life = 15 matches).
+        # Cross-season EWMA (half-life = 15 matches) + finishing/defensive residuals.
         for key in EWMA_METRICS:
             feats[f"{key}_ewma"] = float(self.ewma.get(key, priors[key]))
+        feats["fin_resid_ewma"] = float(feats["gf_ewma"] - feats["xg_proxy_ewma"])
+        feats["def_resid_ewma"] = float(feats["ga_ewma"] - feats["xga_proxy_ewma"])
 
         if not m:
             feats["momentum"] = 0.0
@@ -768,9 +837,9 @@ class TeamHistory:
         return feats
 
 
-def load_european() -> dict[str, list[dict]]:
-    """Per-team finished European fixture history from the accumulated jsonl."""
-    path = settings.data_dir / "european_fixtures.jsonl"
+def _load_competition_jsonl(filename: str, finished_only: bool = False) -> dict[str, list[dict]]:
+    """Load competition JSONL (UCL/UEL or cups) grouped per team and sorted by date."""
+    path = settings.data_dir / filename
     per_team: dict[str, list[dict]] = {}
     if not path.exists():
         return per_team
@@ -779,47 +848,53 @@ def load_european() -> dict[str, list[dict]]:
             fx = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if fx.get("status") != "finished" or fx.get("home_goals") is None or fx.get("away_goals") is None:
-            continue
-        for side, gf_key, ga_key in (("home", "home_goals", "away_goals"),
-                                     ("away", "away_goals", "home_goals")):
-            team = fx[side]
-            gf, ga = int(fx[gf_key]), int(fx[ga_key])
-            pts = 3 if gf > ga else (1 if gf == ga else 0)
-            per_team.setdefault(team, []).append({
-                "date": str(fx["date"])[:10], "gf": gf, "ga": ga, "pts": pts,
-                "is_away": side == "away",
-            })
-    for v in per_team.values():
-        v.sort(key=lambda x: x["date"])
-    return per_team
-
-
-def load_european_calendar() -> dict[str, list[dict]]:
-    """All (finished + scheduled) UCL/UEL dates per team, used in predict rest-days."""
-    path = settings.data_dir / "european_fixtures.jsonl"
-    per_team: dict[str, list[dict]] = {}
-    if not path.exists():
-        return per_team
-    for line in path.read_text().splitlines():
-        try:
-            fx = json.loads(line)
-        except json.JSONDecodeError:
+        is_fin = fx.get("status") == "finished" and fx.get("home_goals") is not None and fx.get("away_goals") is not None
+        if finished_only and not is_fin:
             continue
         dt = str(fx.get("date") or "")[:10]
         if not dt:
             continue
-        for side in ("home", "away"):
-            per_team.setdefault(fx[side], []).append({
-                "date": dt, "is_away": side == "away",
-            })
+        for side, gf_key, ga_key in (("home", "home_goals", "away_goals"),
+                                     ("away", "away_goals", "home_goals")):
+            team = fx[side]
+            rec: dict = {"date": dt, "is_away": side == "away"}
+            if is_fin:
+                gf, ga = int(fx[gf_key]), int(fx[ga_key])
+                rec["gf"] = gf
+                rec["ga"] = ga
+                rec["pts"] = 3 if gf > ga else (1 if gf == ga else 0)
+            per_team.setdefault(team, []).append(rec)
     for v in per_team.values():
         v.sort(key=lambda x: x["date"])
     return per_team
 
 
+def load_european() -> dict[str, list[dict]]:
+    """Per-team finished European fixture history from the accumulated jsonl."""
+    return _load_competition_jsonl("european_fixtures.jsonl", finished_only=True)
+
+
+def load_european_calendar() -> dict[str, list[dict]]:
+    """All (finished + scheduled) UCL/UEL dates per team."""
+    return _load_competition_jsonl("european_fixtures.jsonl", finished_only=False)
+
+
+def load_rest_calendar(finished_only: bool = False) -> dict[str, list[dict]]:
+    """Combined UCL/UEL + UECL + major domestic cups for physical rest_days."""
+    euro = _load_competition_jsonl("european_fixtures.jsonl", finished_only=finished_only)
+    cups = _load_competition_jsonl("cup_fixtures.jsonl", finished_only=finished_only)
+    if not cups:
+        return euro
+    merged: dict[str, list[dict]] = {t: list(v) for t, v in euro.items()}
+    for team, entries in cups.items():
+        merged.setdefault(team, []).extend(entries)
+    for v in merged.values():
+        v.sort(key=lambda x: x["date"])
+    return merged
+
+
 def load_squad_match_history(league: str) -> dict[str, list[dict]]:
-    """Chronological per-match squad/lineup summaries strictly from prior matches."""
+    """Chronological per-match top-player G+A and GK save stats from lineups parquet."""
     path = settings.data_dir / f"lineups_{league}.parquet"
     if not path.exists():
         return {}
@@ -829,14 +904,13 @@ def load_squad_match_history(league: str) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {}
     for (team, datestr, eid), grp in df.groupby(["team", "date", "espn_id"]):
         player_ga = {
-            str(r.player_name): int(r.goals) + int(r.assists)
+            str(r.player_name): int(getattr(r, "goals", 0) or 0) + int(getattr(r, "assists", 0) or 0)
             for r in grp.itertuples()
         }
         saves = int(grp["saves"].sum())
         faced = int(grp["shots_faced"].sum())
         if "ga_gk" in grp.columns:
             gk_mask = (grp["pos"] == "GK") | (grp["saves"] > 0) if "pos" in grp.columns else (grp["saves"] > 0)
-            # ESPN repeats goals conceded across all starters; use GK rows/max instead of summing all 11.
             ga_gk = max(int(grp.loc[gk_mask, "ga_gk"].sum()), int(grp["ga_gk"].max()))
         else:
             ga_gk = 0
@@ -854,7 +928,7 @@ def load_squad_match_history(league: str) -> dict[str, list[dict]]:
 
 
 def _squad_features_before(hist: list[dict], datestr: str) -> dict[str, float]:
-    """Lagged last-5 squad form features strictly before datestr."""
+    """Lagged top-3 attacker G+A and GK save % over the last 5 matches before datestr."""
     prior = [m for m in hist if m["date"] < datestr]
     if not prior:
         return {}
@@ -971,8 +1045,9 @@ def _extract_row_stats(
     datestr: str,
     home: str,
     away: str,
-) -> tuple[dict, dict]:
-    """Build per-side match stats dicts with fallback to raw CSV HC/AC/HxG/AxG."""
+    xg_calibrator: CausalXGCalibrator | None = None,
+) -> tuple[dict, dict, int]:
+    """Build per-side match stats dicts plus red-card flag with raw CSV fallback."""
     def _num(v) -> float | None:
         return None if v is None or pd.isna(v) else float(v)
 
@@ -1009,6 +1084,12 @@ def _extract_row_stats(
     ay, ar = _num(fx.get("ay")), _num(fx.get("ar"))
     h_cards = ((hy or 0.0) + (hr or 0.0) * 2.0) if (hy is not None or hr is not None) else None
     a_cards = ((ay or 0.0) + (ar or 0.0) * 2.0) if (ay is not None or ar is not None) else None
+    has_red = 1 if ((hr or 0.0) > 0.0 or (ar or 0.0) > 0.0) else 0
+
+    h_xg_p = compute_xg_proxy(hs, hst, hc, real_xg=None if xg_calibrator else hxg,
+                              calibrator=xg_calibrator, is_home=True)
+    a_xg_p = compute_xg_proxy(as_, ast, ac, real_xg=None if xg_calibrator else axg,
+                              calibrator=xg_calibrator, is_home=False)
 
     h_stats = {
         "shots": hs, "shots_conc": as_, "sot": hst,
@@ -1016,7 +1097,8 @@ def _extract_row_stats(
         "shot_diff": (hs - as_) if (hs is not None and as_ is not None) else None,
         "corner_diff": (hc - ac) if (hc is not None and ac is not None) else None,
         "real_xg": hxg,
-        "xg_proxy": compute_xg_proxy(hs, hst, hc, hxg),
+        "xg_proxy": h_xg_p,
+        "xga_proxy": a_xg_p,
         "fouls": hf, "cards": h_cards,
     }
     a_stats = {
@@ -1025,10 +1107,11 @@ def _extract_row_stats(
         "shot_diff": (as_ - hs) if (as_ is not None and hs is not None) else None,
         "corner_diff": (ac - hc) if (ac is not None and hc is not None) else None,
         "real_xg": axg,
-        "xg_proxy": compute_xg_proxy(as_, ast, ac, axg),
+        "xg_proxy": a_xg_p,
+        "xga_proxy": h_xg_p,
         "fouls": af, "cards": a_cards,
     }
-    return h_stats, a_stats
+    return h_stats, a_stats, has_red
 
 
 def latest_team_states(league: str) -> dict[str, dict[str, float]]:
@@ -1039,17 +1122,22 @@ def latest_team_states(league: str) -> dict[str, dict[str, float]]:
     raw_stats_map = load_raw_match_stats(league)
     histories: dict[str, TeamHistory] = {}
     league_stats = OnlineLeagueStats()
+    xg_cal = CausalXGCalibrator()
     cur_season = str(df.iloc[-1]["season"]) if not df.empty else None
     for _, r in df.iterrows():
         datestr = str(r["date"])[:10]
         seas = str(r["season"])
         hg, ag = int(r["home_goals"]), int(r["away_goals"])
-        h_stats, a_stats = _extract_row_stats(r, raw_stats_map, datestr, r["home"], r["away"])
+        h_stats, a_stats, _ = _extract_row_stats(
+            r, raw_stats_map, datestr, r["home"], r["away"], xg_calibrator=xg_cal,
+        )
         priors = league_stats.priors()
         histories.setdefault(r["home"], TeamHistory()).add(
             datestr, "H", hg, ag, h_stats, r["away"], season=seas, league_priors=priors)
         histories.setdefault(r["away"], TeamHistory()).add(
             datestr, "A", ag, hg, a_stats, r["home"], season=seas, league_priors=priors)
+        xg_cal.update(h_stats["shots"], h_stats["sot"], h_stats["corners"], True, hg)
+        xg_cal.update(a_stats["shots"], a_stats["sot"], a_stats["corners"], False, ag)
         league_stats.update(hg, ag, h_stats, a_stats)
     priors = league_stats.priors()
     return {
@@ -1164,9 +1252,10 @@ def compute_rest_days(
 TEAM_MODEL_STAT_KEYS = (
     # form (short 5-match)
     "w5", "d5", "l5", "ppg_l5", "gf5", "ga5", "gf_pg_l5", "ga_pg_l5", "momentum",
-    # season_ewma (EB K=6 + cross-season EWMA HL=15)
+    # season_ewma (EB K=6 + cross-season EWMA HL=15 + finishing/defensive residuals)
     "ppg_eb", "gf_eb", "ga_eb", "cs_rate_eb", "fts_rate_eb",
     "gf_ewma", "ga_ewma", "xg_proxy_eb", "xg_proxy_ewma",
+    "xga_proxy_eb", "xga_proxy_ewma", "fin_resid_ewma", "def_resid_ewma",
     # shots_corners_gap
     "shots_eb", "shots_conc_eb", "sot_eb", "shot_diff_eb",
     "corners_eb", "corners_conc_eb", "corner_diff_eb",
@@ -1176,6 +1265,28 @@ TEAM_MODEL_STAT_KEYS = (
     # discipline
     "fouls_eb", "cards_eb",
 )
+
+
+def _season_stakes(
+    team: str,
+    season_pts: dict[str, int],
+    season_gp: dict[str, int],
+    n_teams: int,
+) -> float:
+    """Late-season motivation proxy in [0, 1] from current-table target proximity."""
+    gp = season_gp.get(team, 0)
+    total_rounds = max(34, (n_teams - 1) * 2) if n_teams >= 10 else 38
+    if gp < 20 or len(season_pts) < 6:
+        return 0.0
+    sorted_pts = sorted(season_pts.values(), reverse=True)
+    pts = season_pts.get(team, 0)
+    p1 = sorted_pts[0]
+    p4 = sorted_pts[min(3, len(sorted_pts) - 1)]
+    drop_idx = max(0, len(sorted_pts) - (3 if n_teams >= 20 else 2))
+    p_drop = sorted_pts[drop_idx]
+    min_dist = min(abs(pts - p1), abs(pts - p4), abs(pts - p_drop))
+    progress = min(1.0, gp / float(total_rounds))
+    return float(progress * max(0.0, 1.0 - float(min_dist) / 9.0))
 
 
 def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict]:
@@ -1188,10 +1299,12 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
     fixtures_path = settings.data_dir / f"fixtures_{league}.csv"
     df = pd.read_csv(fixtures_path, parse_dates=["date"], dtype={"season": str})
     df = df.sort_values("date", kind="mergesort").reset_index(drop=True)
+    n_league_teams = int(settings.leagues.get(league, {}).get("n_teams", 20))
 
     h2h_idx = load_h2h_dated(league)
     euro = load_european()
-    euro_cal = load_european_calendar() if mode == "predict" else euro
+    euro_all = load_european_calendar()
+    rest_cal = load_rest_calendar(finished_only=(mode != "predict"))
     squad_hist = load_squad_match_history(league)
     fetched_date, team_news = _load_team_news_payload(league)
     odds_map = load_devigged_odds(league)
@@ -1220,8 +1333,11 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
 
     histories: dict[str, TeamHistory] = {}
     league_stats = OnlineLeagueStats()
+    xg_cal = CausalXGCalibrator()
     opp_ratings = OnlineOpponentAdjustedRatings()
     pi_ratings = PiRatings()
+    season_pts: dict[str, int] = {}
+    season_gp: dict[str, int] = {}
     last_date: dict[str, str] = {}
     all_dates: dict[str, list[str]] = {}
     elo_ratings: dict[str, float] = {}
@@ -1233,7 +1349,7 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
     rows: list[dict] = []
 
     def _advance_season_and_init_teams(season_str: str, home: str, away: str) -> None:
-        nonlocal first_season, cur_season, active_prev_teams, cur_season_teams
+        nonlocal first_season, cur_season, active_prev_teams, cur_season_teams, season_pts, season_gp
         if first_season is None:
             first_season = season_str
             cur_season = season_str
@@ -1243,6 +1359,8 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
             opp_ratings.on_season_change(cur_season_teams)
             active_prev_teams = cur_season_teams
             cur_season_teams = set()
+            season_pts = {}
+            season_gp = {}
             cur_season = season_str
 
         for t in (home, away):
@@ -1252,7 +1370,9 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
                 elo_ratings[t] = ELO_PROMOTED_START
             cur_season_teams.add(t)
 
-    def feature_row(fx, home: str, away: str, datestr: str, season_str: str) -> dict:
+    def feature_row(fx, home: str, away: str, datestr: str, season_str: str,
+                    raw_stats_h: dict | None = None, raw_stats_a: dict | None = None,
+                    has_red: int = 0) -> dict:
         priors = league_stats.priors()
         hh = histories.setdefault(home, TeamHistory())
         ah = histories.setdefault(away, TeamHistory())
@@ -1271,6 +1391,9 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
             row["away_goals"] = int(fx["away_goals"])
             row["result"] = 2 if fx["home_goals"] > fx["away_goals"] else (
                 1 if fx["home_goals"] == fx["away_goals"] else 0)
+            row["has_red"] = int(has_red)
+            row["ctx_real_xg_home"] = raw_stats_h.get("real_xg") if raw_stats_h else np.nan
+            row["ctx_real_xg_away"] = raw_stats_a.get("real_xg") if raw_stats_a else np.nan
 
         for prefix, feats in (("h_", hf), ("a_", af)):
             for k in TEAM_MODEL_STAT_KEYS:
@@ -1293,14 +1416,15 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
         dt_cur = date.fromisoformat(datestr)
         cut_14d = (dt_cur - timedelta(days=14)).isoformat()
         for prefix, team, side_lbl in (("h_", home, "home"), ("a_", away, "away")):
-            row[f"{prefix}rest_days"] = compute_rest_days(team, datestr, last_date, euro_cal)
+            row[f"{prefix}rest_days"] = compute_rest_days(team, datestr, last_date, rest_cal)
             dom_14 = sum(1 for d in all_dates.get(team, []) if cut_14d <= d < datestr)
-            eur_14 = sum(1 for e in euro_cal.get(team, []) if cut_14d <= e["date"] < datestr)
-            row[f"ctx_games14_{side_lbl}"] = float(dom_14 + eur_14)
+            cup_14 = sum(1 for e in rest_cal.get(team, []) if cut_14d <= e["date"] < datestr)
+            row[f"ctx_games14_{side_lbl}"] = float(dom_14 + cup_14)
         row["rest_diff"] = float(row["h_rest_days"] - row["a_rest_days"])
 
         for prefix, team in (("h_", home), ("a_", away)):
-            cal_played = [e for e in euro_cal.get(team, []) if str(e.get("date", ""))[:10] < datestr]
+            cal_entries = euro_all.get(team, [])
+            cal_played = [e for e in cal_entries if str(e.get("date", ""))[:10] < datestr]
             if cal_played:
                 last_cal = cal_played[-1]
                 raw_gap = max(0, (dt_cur - date.fromisoformat(str(last_cal["date"])[:10])).days)
@@ -1313,6 +1437,18 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
                 row[f"{prefix}euro_days_since"] = EURO_DAYS_CAP
                 row[f"{prefix}euro_midweek"] = 0
                 row[f"{prefix}euro_recency"] = 0.0
+
+            # Forward-looking upcoming UCL/UEL fixture schedule (known pre-kickoff)
+            nxt_gaps = [
+                (date.fromisoformat(str(e["date"])[:10]) - dt_cur).days
+                for e in cal_entries
+                if datestr < str(e.get("date", ""))[:10]
+                and 1 <= (date.fromisoformat(str(e["date"])[:10]) - dt_cur).days <= NEXT_EURO_DAYS_CAP
+            ]
+            nxt_d = min(nxt_gaps) if nxt_gaps else NEXT_EURO_DAYS_CAP
+            row[f"{prefix}next_euro_days"] = nxt_d
+            row[f"{prefix}next_euro_soon"] = 1 if nxt_d <= 4 else 0
+
             played_fin = [e for e in euro.get(team, []) if str(e.get("date", ""))[:10] < datestr]
             season_euro = [
                 e for e in played_fin
@@ -1324,6 +1460,13 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
             else:
                 row[f"{prefix}euro_ppg"] = 1.0
                 row[f"{prefix}euro_gd"] = 0
+
+        # Late-season chronological stakes proxy.
+        h_stk = _season_stakes(home, season_pts, season_gp, n_league_teams)
+        a_stk = _season_stakes(away, season_pts, season_gp, n_league_teams)
+        row["h_stakes"] = h_stk
+        row["a_stakes"] = a_stk
+        row["stakes_diff"] = float(h_stk - a_stk)
 
         # Live injury drags: emitted purely as ctx_* (excluded from ML features)
         # and horizon-gated <= 21 days in predict mode.
@@ -1347,12 +1490,13 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
         row["ctx_key_abs_home"] = h_key
         row["ctx_key_abs_away"] = a_key
 
-        # Elo and Pi-ratings: strictly pre-match (shift(1)).
+        # Elo & Pi-ratings: strictly pre-match (shift(1)).
         rh = elo_ratings[home]
         ra = elo_ratings[away]
+        elo_d = rh - ra
         row["h_elo"] = rh
         row["a_elo"] = ra
-        row["elo_diff"] = rh - ra
+        row["elo_diff"] = elo_d
         pi_h, pi_a, pi_d = pi_ratings.get(home, away)
         row["pi_home"] = pi_h
         row["pi_away"] = pi_a
@@ -1390,7 +1534,11 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
             continue
 
         _advance_season_and_init_teams(season_str, home, away)
-        row = feature_row(fx, home, away, datestr, season_str)
+        hg, ag = int(fx["home_goals"]), int(fx["away_goals"])
+        h_stats, a_stats, has_red = _extract_row_stats(
+            fx, raw_stats_map, datestr, home, away, xg_calibrator=xg_cal,
+        )
+        row = feature_row(fx, home, away, datestr, season_str, h_stats, a_stats, has_red)
         if mode == "train":
             rows.append(row)
         else:
@@ -1398,22 +1546,31 @@ def build_features(league: str, mode: str = "train") -> tuple[pd.DataFrame, dict
                 if not pd.isna(row[col]):
                     squad_obs_vals.append(float(row[col]))
 
-        hg, ag = int(fx["home_goals"]), int(fx["away_goals"])
-        h_stats, a_stats = _extract_row_stats(fx, raw_stats_map, datestr, home, away)
         priors = league_stats.priors()
         histories.setdefault(home, TeamHistory()).add(
             datestr, "H", hg, ag, h_stats, away, season=season_str, league_priors=priors)
         histories.setdefault(away, TeamHistory()).add(
             datestr, "A", ag, hg, a_stats, home, season=season_str, league_priors=priors)
+
+        match_w = RED_CARD_WEIGHT if has_red else 1.0
         opp_ratings.update(
             home, away,
-            {"goals": float(hg), "sot": h_stats["sot"], "corners": h_stats["corners"]},
-            {"goals": float(ag), "sot": a_stats["sot"], "corners": a_stats["corners"]},
+            {"goals": float(hg), "sot": h_stats["sot"], "corners": h_stats["corners"], "xg_proxy": h_stats["xg_proxy"]},
+            {"goals": float(ag), "sot": a_stats["sot"], "corners": a_stats["corners"], "xg_proxy": a_stats["xg_proxy"]},
+            weight=match_w,
         )
-        pi_ratings.update(home, away, hg, ag)
+        pi_ratings.update(home, away, hg, ag, weight=match_w)
+        xg_cal.update(h_stats["shots"], h_stats["sot"], h_stats["corners"], True, hg)
+        xg_cal.update(a_stats["shots"], a_stats["sot"], a_stats["corners"], False, ag)
         rh, ra = elo_update(elo_ratings[home], elo_ratings[away], hg, ag)
         elo_ratings[home], elo_ratings[away] = rh, ra
         league_stats.update(hg, ag, h_stats, a_stats)
+
+        season_pts[home] = season_pts.get(home, 0) + (3 if hg > ag else (1 if hg == ag else 0))
+        season_pts[away] = season_pts.get(away, 0) + (3 if ag > hg else (1 if hg == ag else 0))
+        season_gp[home] = season_gp.get(home, 0) + 1
+        season_gp[away] = season_gp.get(away, 0) + 1
+
         last_date[home] = datestr
         last_date[away] = datestr
         all_dates.setdefault(home, []).append(datestr)

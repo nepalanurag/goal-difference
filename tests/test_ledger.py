@@ -173,3 +173,51 @@ def test_score_deduplicates_incoming_results(tmp_path):
     scored = ledger.score_league(LEAGUE, dup_results, path=path)
     assert len(scored) == 3
 
+
+def test_ledger_rps_brier_market_and_legacy_migration(tmp_path):
+    # Legacy CSV header without forecast_date/lead_days/no_inj/rps/brier/market_logloss
+    path = tmp_path / "predictions_ledger_pl.csv"
+    pd.DataFrame([{
+        "fixture_date": "2026-10-10", "home": "Arsenal", "away": "Chelsea",
+        "p_home_poisson": 0.6, "p_draw_poisson": 0.25, "p_away_poisson": 0.15,
+        "p_home_ml": 0.5, "p_draw_ml": 0.3, "p_away_ml": 0.2,
+        "p_home_ens": 0.55, "p_draw_ens": 0.25, "p_away_ens": 0.2,
+        "model_version": "v2026-10-06",
+        "logloss_poisson": 0.5, "logloss_ml": 0.6, "logloss_ens": 0.59,
+        "calibration_band": "0.5-0.6", "result": 2,
+    }]).to_csv(path, index=False)
+
+    # Upsert an unscored fixture + re-score with closing market probs
+    ledger.upsert_predictions(LEAGUE, [{
+        "fixture_date": "2026-10-18", "forecast_date": "2026-10-16", "lead_days": 2,
+        "home": "Liverpool", "away": "Everton",
+        "p_home_poisson": 0.65, "p_draw_poisson": 0.2, "p_away_poisson": 0.15,
+        "p_home_ml": 0.6, "p_draw_ml": 0.25, "p_away_ml": 0.15,
+        "p_home_ens": 0.62, "p_draw_ens": 0.23, "p_away_ens": 0.15,
+        "p_home_ens_no_inj": 0.68, "p_draw_ens_no_inj": 0.20, "p_away_ens_no_inj": 0.12,
+        "model_version": "v2",
+    }], path=path)
+    # Upserting same unscored fixture before kickoff updates probs without duplicating row
+    ledger.upsert_predictions(LEAGUE, [{
+        "fixture_date": "2026-10-18", "forecast_date": "2026-10-18", "lead_days": 0,
+        "home": "Liverpool", "away": "Everton",
+        "p_home_poisson": 0.70, "p_draw_poisson": 0.2, "p_away_poisson": 0.10,
+        "p_home_ml": 0.6, "p_draw_ml": 0.25, "p_away_ml": 0.15,
+        "p_home_ens": 0.66, "p_draw_ens": 0.22, "p_away_ens": 0.12,
+        "p_home_ens_no_inj": 0.68, "p_draw_ens_no_inj": 0.20, "p_away_ens_no_inj": 0.12,
+        "model_version": "v2",
+    }], path=path)
+    df_mid = pd.read_csv(path)
+    assert len(df_mid) == 2
+    assert df_mid.loc[1, "lead_days"] == 0
+    assert df_mid.loc[1, "p_home_ens"] == pytest.approx(0.66)
+
+    scored = ledger.score_league(LEAGUE, pd.DataFrame([
+        {"fixture_date": "2026-10-10", "home": "Arsenal", "away": "Chelsea", "result": 2,
+         "market_p_home": 0.50, "market_p_draw": 0.28, "market_p_away": 0.22},
+        {"fixture_date": "2026-10-18", "home": "Liverpool", "away": "Everton", "result": 2,
+         "market_p_home": 0.60, "market_p_draw": 0.25, "market_p_away": 0.15},
+    ]), path=path)
+    assert scored.loc[0, "market_logloss"] == pytest.approx(-math.log(0.50))
+    assert scored.loc[1, "rps_ens"] > 0.0 and scored.loc[1, "brier_ens"] > 0.0
+

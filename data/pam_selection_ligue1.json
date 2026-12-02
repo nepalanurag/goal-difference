@@ -1,11 +1,11 @@
 {
- "method": "permutation-assisted group selection; thesis method adapted: K row-permuted decoy copies per group, xgb_tiny gain importance, pi threshold",
+ "method": "permutation-assisted group selection; thesis method adapted: K row-permuted decoy copies per group, xgb_tiny mean-per-feature importance, pi threshold",
  "K": 5,
  "B": 20,
  "pi": 0.6,
  "seed": 42,
  "n_rows": 3965,
- "computed_at": "2026-12-01T07:17:42.373991+00:00",
+ "computed_at": "2026-12-02T10:18:28.954684+00:00",
  "groups": {
   "elo_pi": [
    "h_elo",
@@ -25,6 +25,10 @@
    "h_ga_ewma",
    "h_xg_proxy_eb",
    "h_xg_proxy_ewma",
+   "h_xga_proxy_eb",
+   "h_xga_proxy_ewma",
+   "h_fin_resid_ewma",
+   "h_def_resid_ewma",
    "a_ppg_eb",
    "a_gf_eb",
    "a_ga_eb",
@@ -33,7 +37,11 @@
    "a_gf_ewma",
    "a_ga_ewma",
    "a_xg_proxy_eb",
-   "a_xg_proxy_ewma"
+   "a_xg_proxy_ewma",
+   "a_xga_proxy_eb",
+   "a_xga_proxy_ewma",
+   "a_fin_resid_ewma",
+   "a_def_resid_ewma"
   ],
   "opp_adjusted": [
    "h_opp_att_goals",
@@ -43,7 +51,11 @@
    "h_opp_att_sot",
    "h_opp_def_sot",
    "a_opp_att_sot",
-   "a_opp_def_sot"
+   "a_opp_def_sot",
+   "h_opp_att_xg",
+   "h_opp_def_xg",
+   "a_opp_att_xg",
+   "a_opp_def_xg"
   ],
   "shots_corners_gap": [
    "h_shots_eb",
@@ -132,11 +144,15 @@
    "h_euro_days_since",
    "h_euro_midweek",
    "h_euro_recency",
+   "h_next_euro_days",
+   "h_next_euro_soon",
    "h_euro_ppg",
    "h_euro_gd",
    "a_euro_days_since",
    "a_euro_midweek",
    "a_euro_recency",
+   "a_next_euro_days",
+   "a_next_euro_soon",
    "a_euro_ppg",
    "a_euro_gd"
   ],
@@ -145,24 +161,30 @@
    "h_squad_avail",
    "a_squad_top3_ga_l5",
    "a_squad_avail"
+  ],
+  "stakes": [
+   "h_stakes",
+   "a_stakes",
+   "stakes_diff"
   ]
  },
  "selection_frequency": {
   "elo_pi": 1.0,
-  "season_ewma": 0.9,
-  "opp_adjusted": 0.25,
+  "season_ewma": 0.15,
+  "opp_adjusted": 0.6,
   "shots_corners_gap": 1.0,
-  "venue": 0.6,
+  "venue": 0.9,
   "form": 0.15,
-  "discipline": 0.1,
-  "h2h": 0.95,
+  "discipline": 0.05,
+  "h2h": 1.0,
   "rest_travel": 0.0,
   "european": 0.0,
-  "squad": 1.0
+  "squad": 1.0,
+  "stakes": 0.0
  },
  "selected_groups": [
   "elo_pi",
-  "season_ewma",
+  "opp_adjusted",
   "shots_corners_gap",
   "venue",
   "h2h",
@@ -175,24 +197,18 @@
   "pi_home",
   "pi_away",
   "pi_diff",
-  "h_ppg_eb",
-  "h_gf_eb",
-  "h_ga_eb",
-  "h_cs_rate_eb",
-  "h_fts_rate_eb",
-  "h_gf_ewma",
-  "h_ga_ewma",
-  "h_xg_proxy_eb",
-  "h_xg_proxy_ewma",
-  "a_ppg_eb",
-  "a_gf_eb",
-  "a_ga_eb",
-  "a_cs_rate_eb",
-  "a_fts_rate_eb",
-  "a_gf_ewma",
-  "a_ga_ewma",
-  "a_xg_proxy_eb",
-  "a_xg_proxy_ewma",
+  "h_opp_att_goals",
+  "h_opp_def_goals",
+  "a_opp_att_goals",
+  "a_opp_def_goals",
+  "h_opp_att_sot",
+  "h_opp_def_sot",
+  "a_opp_att_sot",
+  "a_opp_def_sot",
+  "h_opp_att_xg",
+  "h_opp_def_xg",
+  "a_opp_att_xg",
+  "a_opp_def_xg",
   "h_shots_eb",
   "h_shots_conc_eb",
   "h_sot_eb",
@@ -242,7 +258,7 @@
   "a_squad_top3_ga_l5",
   "a_squad_avail"
  ],
- "jaccard_stability": 0.5,
+ "jaccard_stability": 0.6,
  "stability_halves": {
   "first": [
    "elo_pi",
@@ -252,7 +268,6 @@
   ],
   "second": [
    "elo_pi",
-   "season_ewma",
    "shots_corners_gap",
    "venue",
    "h2h"

@@ -373,17 +373,17 @@ def extract_league(league: str, seasons: list[str], prefer_csv: bool) -> pd.Data
 
 
 # ---------------------------------------------------------------- European
-def accumulate_european(dates: list[str], top5_only: bool = True) -> Path:
-    """Accumulate UCL and UEL fixtures for Top-5 clubs via ESPN scoreboard API.
-
-    Fetches the full date range spanned by `dates`, filters to UCL/UEL matches
-    involving at least one canonical Top-5 league team, prunes stale non-UCL/UEL
-    (e.g. UECL) or non-Top-5 rows, and deduplicates by fixture_id sorted by date.
-    """
+def _accumulate_espn_jsonl(
+    out: Path,
+    allowed_comps: dict[str, str] | set[str],
+    fetcher,
+    dates: list[str],
+    top5_only: bool = True,
+    log_event: str = "european_accumulated",
+) -> Path:
+    """Accumulate ESPN competition fixtures into a deduped sorted JSONL file."""
     from .team_names import TOP5_TEAMS, canonicalize_espn
-    from .uefa import ESPN_SLUGS, fetch_espn_uefa
 
-    out = settings.data_dir / "european_fixtures.jsonl"
     existing: dict[str, dict] = {}
     if out.exists():
         with open(out) as f:
@@ -393,8 +393,7 @@ def accumulate_european(dates: list[str], top5_only: bool = True) -> Path:
                     continue
                 try:
                     fx = json.loads(line)
-                    comp = fx.get("competition")
-                    if comp not in ESPN_SLUGS:
+                    if fx.get("competition") not in allowed_comps:
                         continue
                     fx["home"] = canonicalize_espn(fx.get("home", ""))
                     fx["away"] = canonicalize_espn(fx.get("away", ""))
@@ -404,7 +403,6 @@ def accumulate_european(dates: list[str], top5_only: bool = True) -> Path:
                 except (json.JSONDecodeError, KeyError):
                     continue
 
-    # Backfill full UCL/UEL archive on first run or when pre-live seasons are absent.
     live_start = f"{settings.live_season}-08-01"
     has_history = any(fx.get("date", "") < live_start for fx in existing.values())
     fetch_ranges: list[tuple[str, str]] = []
@@ -417,7 +415,7 @@ def accumulate_european(dates: list[str], top5_only: bool = True) -> Path:
     new = 0
     upgraded = 0
     for start_d, end_d in fetch_ranges:
-        for r in fetch_espn_uefa(start_d, end_d, top5_only=top5_only):
+        for r in fetcher(start_d, end_d, top5_only=top5_only):
             fid = r["fixture_id"]
             if fid not in existing:
                 existing[fid] = r
@@ -435,9 +433,37 @@ def accumulate_european(dates: list[str], top5_only: bool = True) -> Path:
     with open(out, "w") as f:
         for row in rows_sorted:
             f.write(json.dumps(row) + "\n")
-    log.info("european_accumulated", new=new, upgraded=upgraded,
+    log.info(log_event, new=new, upgraded=upgraded,
              total=len(rows_sorted), path=str(out))
     return out
+
+
+def accumulate_european(dates: list[str], top5_only: bool = True) -> Path:
+    """Accumulate UCL and UEL fixtures for Top-5 clubs via ESPN scoreboard API."""
+    from .uefa import ESPN_SLUGS, fetch_espn_uefa
+
+    return _accumulate_espn_jsonl(
+        settings.data_dir / "european_fixtures.jsonl",
+        ESPN_SLUGS,
+        fetch_espn_uefa,
+        dates,
+        top5_only=top5_only,
+        log_event="european_accumulated",
+    )
+
+
+def accumulate_cups(dates: list[str], top5_only: bool = True) -> Path:
+    """Accumulate UECL and Top-5 domestic cups for internal rest-day tracking."""
+    from .uefa import CONGESTION_CUP_SLUGS, fetch_espn_cups
+
+    return _accumulate_espn_jsonl(
+        settings.data_dir / "cup_fixtures.jsonl",
+        CONGESTION_CUP_SLUGS,
+        fetch_espn_cups,
+        dates,
+        top5_only=top5_only,
+        log_event="cups_accumulated",
+    )
 
 
 def _reconstruct_missing_rounds(df: pd.DataFrame, league: str, season: str) -> pd.DataFrame:
@@ -561,6 +587,7 @@ def main(argv: list[str] | None = None) -> int:
         live_y = int(settings.live_season)
         dates = [f"{live_y}-08-01", f"{live_y + 1}-06-30"]
         accumulate_european(dates)
+        accumulate_cups(dates)
 
     append_reconstructed_schedules(args.leagues)
 

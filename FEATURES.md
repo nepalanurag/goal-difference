@@ -27,14 +27,16 @@ Model column selection: `etl.features.feature_columns`.
 | `home`, `away` | Canonical team names | Both |
 | `home_goals`, `away_goals` | Final score | Train only |
 | `result` | 2 = home win, 1 = draw, 0 = away win | Train only |
-| `ctx_games14_home`, `ctx_games14_away` | Matches played in past 14 days (domestic + UCL/UEL) | Both |
+| `ctx_games14_home`, `ctx_games14_away` | Matches played in past 14 days (domestic + UCL/UEL/UECL/major domestic cups) | Both |
 | `ctx_gk_save_home`, `ctx_gk_save_away` | Lagged GK save % over last 5 lined-up matches | Both |
 | `ctx_inj_att_home`, `ctx_inj_def_home`, `ctx_inj_att_away`, `ctx_inj_def_away` | Live attacking/defensive injury drag factors used to scale Dixon-Coles expected goals (`0.0` in train; horizon-gated in predict: `1.0` within 7d, linear taper `(22-h)/15` over 8-21d, `0.0` beyond 21d, excluding players with `expected_return < kickoff`) | Both |
 | `ctx_key_abs_home`, `ctx_key_abs_away` | Regular-starter out count (horizon-gated `<= 21` days and `expected_return >= kickoff`) | Both |
-| `bench_odds_p_home`, `bench_odds_p_draw`, `bench_odds_p_away` | Shin de-vigged sharp closing odds (`BFECH -> PSCH -> AvgCH -> B365CH -> B365H`, per Štrumbelj 2014) for external walk-forward benchmarking only — never fed to ML | Both (`1/3` when unavailable) |
+| `ctx_real_xg_home`, `ctx_real_xg_away` | Raw bookmaker/provider expected goals (`HxG`/`AxG`) logged for diagnostics only (never mixed into `xg_proxy` EWMA) | Train only |
+| `has_red` | Binary indicator (`1` if either side received a red card) used to weight Dixon-Coles fitting (`0.5x` down-weight) | Train only |
+| `bench_odds_p_home`, `bench_odds_p_draw`, `bench_odds_p_away` | Shin de-vigged sharp closing odds (`BFECH -> PSCH -> AvgCH -> B365CH -> B365H`, per Štrumbelj 2014) for external walk-forward benchmarking only, never fed to ML | Both (`1/3` when unavailable) |
 | `bench_odds_available` | `1` when closing/opening benchmark odds were matched (`+-1d` UTC fallback), else `0` | Both |
 
-## Model features (`feature_columns(df)` — 117 features in 11 PAM groups)
+## Model features (`feature_columns(df)`, 136 features in 12 PAM groups)
 
 ### 1. Short form (`form`, per team `h_` / `a_`)
 
@@ -62,19 +64,22 @@ EWMA (`half-life = 15` matches, `alpha = 1 - 0.5^(1/15)`).
 | `gf_eb`, `ga_eb` | EB-shrunk season-to-date goals for / against per game |
 | `cs_rate_eb`, `fts_rate_eb` | EB-shrunk clean-sheet and failed-to-score rates |
 | `gf_ewma`, `ga_ewma` | Cross-season EWMA goals for / against (`HL=15`) |
-| `xg_proxy_eb`, `xg_proxy_ewma` | EB-shrunk season and cross-season EWMA of causal `xg_proxy` (`hxg`/`axg` when populated, else `0.05*shots + 0.15*sot + 0.02*corners`) |
+| `xg_proxy_eb`, `xg_proxy_ewma`, `xga_proxy_eb`, `xga_proxy_ewma` | EB-shrunk season and cross-season EWMA of causal `xg_proxy` / `xga_proxy` (`CausalXGCalibrator` online Ridge predicting goals from `[1, sot, off_target_shots, corners, is_home]`, keeping scale consistent across 2015-2026) |
+| `fin_resid_ewma`, `def_resid_ewma` | Cross-season EWMA (`HL=15`) of finishing residual (`gf - xg_proxy`) and defensive residual (`xga_proxy - ga`) |
 
 ### 3. Opponent-adjusted attack & defense (`opp_adjusted`, per team `h_` / `a_`)
 
 Strictly causal `shift(1)` online residual ratings (`OnlineOpponentAdjustedRatings`)
 updated after each finished match relative to causal venue-specific league
-baselines, with `0.75` inter-season persistence. Higher `opp_def_*` indicates
-stronger defense (fewer goals / SoT conceded than expected).
+baselines, with `0.75` inter-season persistence (`0.5x` update weight on red-card
+matches). Higher `opp_def_*` indicates stronger defense (fewer goals / SoT / xG
+conceded than expected).
 
 | Feature | Definition |
 |---|---|
 | `opp_att_goals`, `opp_def_goals` | Online opponent-adjusted goal attack and defense (`lr=0.06`) |
 | `opp_att_sot`, `opp_def_sot` | Online opponent-adjusted SoT attack and defense (`lr=0.08`) |
+| `opp_att_xg`, `opp_def_xg` | Online opponent-adjusted causal xG-proxy attack and defense (`lr=0.08`) |
 
 ### 4. Shots, corners & Wheatcroft GAP (`shots_corners_gap`, per team `h_` / `a_`)
 
@@ -94,7 +99,7 @@ Corner counts (`hc`/`ac`) and real xG (`hxg`/`axg`) are loaded from
 | Feature | Definition |
 |---|---|
 | `h_elo`, `a_elo`, `elo_diff` | ClubElo-style rating (`k=20`, `+100` home bonus, `sqrt(margin)` weighting). Season 1 starts at `1500.0`; at each new season returning clubs mean-revert (`0.75 * elo + 0.25 * 1500.0`) and newly promoted clubs start at `1400.0`. |
-| `pi_home`, `pi_away`, `pi_diff` | Constantinou & Fenton (2013) dynamic Pi-ratings (`c=3.0`, `lambda=0.035`, `gamma=0.70`): home team's home Pi-rating, away team's away Pi-rating, and `pi_home - pi_away`. |
+| `pi_home`, `pi_away`, `pi_diff` | Constantinou & Fenton (2013) dynamic Pi-ratings (`c=3.0`, `lambda=0.035`, `gamma=0.70`, `0.5x` weight on red-card matches): home team's home Pi-rating, away team's away Pi-rating, and `pi_home - pi_away`. |
 
 ### 6. Venue splits (`venue`, per team `h_` / `a_`)
 
@@ -126,7 +131,7 @@ between domestic rivals strictly before `date`.
 | Feature | Definition | Null handling |
 |---|---|---|
 | `h_travel_km`, `a_travel_km` | `0.0` for home; Haversine km between `CITY_COORDS` for away | `0.0` |
-| `h_rest_days`, `a_rest_days` | Days since prior domestic or UCL/UEL match (`>30d -> 14d`, capped at 21) | `7` |
+| `h_rest_days`, `a_rest_days` | Days since prior domestic, UCL/UEL/UECL, or major domestic cup match (`>30d -> 14d`, capped at 21) | `7` |
 | `rest_diff` | `h_rest_days - a_rest_days` | `0` |
 
 ### 10. European congestion & strength (`european`, per team `h_` / `a_`)
@@ -136,6 +141,7 @@ between domestic rivals strictly before `date`.
 | `euro_days_since` | Days since last UCL/UEL fixture, capped at `90` | `90` |
 | `euro_recency` | Bounded recency `exp(-raw_gap / 7)` (`0.0` if `raw_gap > 90` or none) | `0.0` |
 | `euro_midweek` | `1` when last UCL/UEL fixture was within 4 days, else `0` | `0` |
+| `next_euro_days`, `next_euro_soon` | Days to next upcoming UCL/UEL match (capped at `14`) and `<= 4d` flag capturing pre-midweek rotation risk | `14` / `0` |
 | `euro_ppg` | Points per game in UCL/UEL this season (from July 1) | `1.0` |
 | `euro_gd` | Goal difference in UCL/UEL this season | `0` |
 
@@ -145,6 +151,12 @@ between domestic rivals strictly before `date`.
 |---|---|---|
 | `squad_top3_ga_l5` | Goals + assists of each club's top-3 contributors over the last 5 lined-up matches (`lineups_{league}.parquet`, 2023+) | Causal expanding mean in train / observed mean in predict, falling back to `6.5` (prevents pre-2023 era proxy) |
 | `squad_avail` | Binary indicator (`1` if prior lineup history was available, else `0`) | `0` |
+
+### 12. Late-season stakes (`stakes`)
+
+| Feature | Definition | Null handling |
+|---|---|---|
+| `h_stakes`, `a_stakes`, `stakes_diff` | Chronological late-season proximity to 1st, 4th, or relegation zone after `>= 20` GP: `(gp / total_rounds) * max(0, 1 - min_dist / 9)`, plus `h_stakes - a_stakes` | `0.0` |
 
 ## Global cold-start & null handling
 

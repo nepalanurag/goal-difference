@@ -15,9 +15,14 @@ from etl.features import (
     ELO_START,
     EURO_DAYS_CAP,
     EWMA_ALPHA,
+    NEXT_EURO_DAYS_CAP,
+    RED_CARD_WEIGHT,
     SQUAD_TOP3_GA_DEFAULT,
+    CausalXGCalibrator,
+    OnlineOpponentAdjustedRatings,
     PiRatings,
     TeamHistory,
+    _season_stakes,
     compute_xg_proxy,
     elo_update,
     feature_columns,
@@ -604,9 +609,13 @@ def test_online_opp_adjusted_gap_corners_and_raw_xg_fallback(tmp_path, monkeypat
     assert r2["h_opp_att_goals"] > 0.0
     assert r2["h_opp_att_sot"] > 0.0
     assert r2["h_opp_def_goals"] > 0.0  # conceded 0 goals -> strong defense
-    # Real HxG=2.8 entered Arsenal's xg_proxy_ewma cleanly
-    expected_xg_ewma = (1.0 - EWMA_ALPHA) * features.DOMAIN_PRIORS["xg_proxy"] + EWMA_ALPHA * 2.8
+    # Real HxG=2.8 stays in ctx_real_xg_home while xg_proxy uses CausalXGCalibrator
+    assert abs(float(r1["ctx_real_xg_home"]) - 2.8) < 1e-9
+    cal_f1 = CausalXGCalibrator().predict(18, 8, 10, is_home=True)
+    expected_xg_ewma = (1.0 - EWMA_ALPHA) * features.DOMAIN_PRIORS["xg_proxy"] + EWMA_ALPHA * cal_f1
     assert abs(r2["h_xg_proxy_ewma"] - expected_xg_ewma) < 1e-9
+    assert "h_opp_att_xg" in feats.columns and "h_fin_resid_ewma" in feats.columns
+    assert r2["h_opp_att_xg"] > 0.0
 
 
 def test_squad_avail_indicator_and_pre2023_neutral_fill(tmp_path, monkeypatch):
@@ -681,3 +690,78 @@ def test_load_squad_match_history_gk_ga_not_multiplied(tmp_path, monkeypatch):
     out = features.load_squad_match_history("bundesliga")["Bayern Munich"]
     assert len(out) == 1
     assert out[0]["saves"] == 3 and out[0]["shots_faced"] == 4
+
+
+def test_causal_xg_calibrator_and_red_card_half_weight():
+    cal = CausalXGCalibrator()
+    p0 = cal.predict(10, 4, 5, is_home=True)
+    cal.update(10, 4, 5, is_home=True, goals=4)
+    p1 = cal.predict(10, 4, 5, is_home=True)
+    assert p1 > p0
+
+    pi_full, pi_half = PiRatings(), PiRatings()
+    pi_full.update("A", "B", 3, 0, weight=1.0)
+    pi_half.update("A", "B", 3, 0, weight=RED_CARD_WEIGHT)
+    assert abs(pi_half.get("A", "B")[0] - 0.5 * pi_full.get("A", "B")[0]) < 1e-9
+
+    opp_full, opp_half = OnlineOpponentAdjustedRatings(), OnlineOpponentAdjustedRatings()
+    opp_full.update("A", "B", {"goals": 3.0}, {"goals": 0.0}, weight=1.0)
+    opp_half.update("A", "B", {"goals": 3.0}, {"goals": 0.0}, weight=RED_CARD_WEIGHT)
+    assert abs(opp_half.att["goals"]["A"] - 0.5 * opp_full.att["goals"]["A"]) < 1e-9
+
+
+def test_cup_rest_next_euro_stakes_and_draw_geometry(tmp_path, monkeypatch):
+    from etl import config as cfg
+
+    rows = []
+    # 6 clubs so standings & late-season stakes proxy activate once GP >= 20
+    extra_clubs = ["Chelsea", "Everton", "Leeds", "Fulham", "Wolves"]
+    for i in range(22):
+        dt = pd.Timestamp("2025-08-10") + pd.Timedelta(days=7 * i)
+        rows.append({
+            "fixture_id": f"f{i}", "date": dt.strftime("%Y-%m-%d"), "season": "2025",
+            "league": "pl", "home": "Arsenal", "away": extra_clubs[i % len(extra_clubs)],
+            "home_goals": 2, "away_goals": 0, "status": "finished",
+            "provenance": "csv_download", "api_fixture_id": None,
+            "hs": 12.0, "as_": 8.0, "hst": 5.0, "ast": 2.0,
+            "hf": 10.0, "af": 10.0, "hy": 1.0, "ay": 1.0, "hr": 1.0 if i == 0 else 0.0, "ar": 0.0,
+        })
+    last_dt = (pd.Timestamp("2025-08-10") + pd.Timedelta(days=7 * 21))
+    midweek_cup = (last_dt + pd.Timedelta(days=3)).strftime("%Y-%m-%d")
+    next_dom = (last_dt + pd.Timedelta(days=6)).strftime("%Y-%m-%d")
+    upcoming_ucl = (last_dt + pd.Timedelta(days=9)).strftime("%Y-%m-%d")
+    rows.append({
+        "fixture_id": "f_last", "date": next_dom, "season": "2025",
+        "league": "pl", "home": "Arsenal", "away": "Chelsea",
+        "home_goals": 1, "away_goals": 1, "status": "finished",
+        "provenance": "csv_download", "api_fixture_id": None,
+        "hs": 10.0, "as_": 10.0, "hst": 3.0, "ast": 3.0,
+        "hf": 10.0, "af": 10.0, "hy": 1.0, "ay": 1.0, "hr": 0.0, "ar": 0.0,
+    })
+    pd.DataFrame(rows).to_csv(tmp_path / "fixtures_pl.csv", index=False)
+    (tmp_path / "cup_fixtures.jsonl").write_text(
+        json.dumps({
+            "fixture_id": "cup1", "date": midweek_cup, "competition": "FA_CUP",
+            "home": "Arsenal", "away": "Leeds", "home_goals": 1, "away_goals": 0, "status": "finished",
+        }) + "\n"
+    )
+    (tmp_path / "european_fixtures.jsonl").write_text(
+        json.dumps({
+            "fixture_id": "ucl1", "date": upcoming_ucl, "competition": "UCL",
+            "home": "Arsenal", "away": "Real Madrid", "home_goals": None, "away_goals": None, "status": "scheduled",
+        }) + "\n"
+    )
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    monkeypatch.setattr(cfg.settings, "raw_dir", tmp_path)
+
+    feats, _ = features.build_features("pl", mode="train")
+    assert "has_red" in feats.columns and "has_red" not in feature_columns(feats)
+    r_last = feats.iloc[-1]
+    assert r_last["h_rest_days"] == 3.0  # FA Cup midweek counted in rest_days
+    assert r_last["ctx_games14_home"] == 3.0  # 2 domestic + 1 cup in prior 14d
+    assert r_last["h_next_euro_days"] == 3  # upcoming UCL in 3 days
+    assert r_last["h_next_euro_soon"] == 1
+    assert r_last["a_next_euro_days"] == NEXT_EURO_DAYS_CAP
+    assert r_last["h_stakes"] > 0.0 and r_last["a_stakes"] == 0.0
+    assert _season_stakes("Arsenal", {"Arsenal": 60, "B": 59, "C": 55, "D": 50, "E": 30, "F": 25},
+                          {"Arsenal": 30}, 20) > 0.0

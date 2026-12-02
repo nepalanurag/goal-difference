@@ -15,7 +15,13 @@ from etl.extract import (
     fetch_csv,
 )
 from etl.team_names import CANONICAL
-from etl.team_news import _compute_team_drags, build_team_news_pl, merge_multi_source_news
+from etl.team_news import (
+    INJURY_DAMPING,
+    MAX_TEAM_DRAG,
+    _compute_team_drags,
+    build_team_news_pl,
+    merge_multi_source_news,
+)
 
 
 def test_stat_cols_and_csv_map_include_corners_and_xg():
@@ -232,7 +238,7 @@ def test_team_news_uses_minutes_est_in_drags_and_merge():
 
     total_starter_usage = 10 * 820 + 530
     expected_m_share = 530 / total_starter_usage
-    expected_drag = round(0.6 * expected_m_share + 0.4 * 0.25, 4)
+    expected_drag = round(min(MAX_TEAM_DRAG, (0.6 * expected_m_share + 0.4 * 0.25) * INJURY_DAMPING), 4)
     assert barca["drag_att"] == pytest.approx(expected_drag)
 
     k_abs, d_abs, d_att, d_def = _compute_team_drags(
@@ -280,9 +286,10 @@ def test_team_news_excludes_doubtful_from_key_absences_and_keeps_fractional_drag
     assert tn["doubtful_absences"] == 1
 
     m_share = 900 / (11 * 900)
-    out_only_drag = 1.0 * (0.6 * m_share + 0.4 * 0.25)
-    doubtful_drag = 0.5 * (0.6 * m_share + 0.4 * (1.0 / 6.0))
-    assert tn["drag_att"] == pytest.approx(round(out_only_drag + doubtful_drag, 4))
+    out_only_drag = 1.0 * (0.6 * m_share + 0.4 * 0.25) * INJURY_DAMPING
+    doubtful_drag = 0.5 * (0.6 * m_share + 0.4 * (1.0 / 6.0)) * INJURY_DAMPING
+    expected_comb = round(min(MAX_TEAM_DRAG, out_only_drag + doubtful_drag), 4)
+    assert tn["drag_att"] == pytest.approx(expected_comb)
     assert tn["drag_att"] > round(out_only_drag, 4)
 
     # Also verify _compute_team_drags excludes doubtful starters from key_absences
@@ -299,7 +306,7 @@ def test_team_news_excludes_doubtful_from_key_absences_and_keeps_fractional_drag
     )
     assert k_abs == 1
     assert d_abs == 1
-    assert d_att == pytest.approx(round(out_only_drag + doubtful_drag, 4))
+    assert d_att == pytest.approx(expected_comb)
 
 
 def test_team_news_gk_mult_consistent_between_pl_and_compute_team_drags():
@@ -328,8 +335,8 @@ def test_team_news_gk_mult_consistent_between_pl_and_compute_team_drags():
     def_drag = teams["Chelsea"]["drag_def"]
 
     expected_m_share = 900 / (11 * 900)
-    assert def_drag == pytest.approx(round(expected_m_share, 4))
-    assert gk_drag == pytest.approx(round(min(0.18, expected_m_share * 1.2), 4))
+    assert def_drag == pytest.approx(round(min(MAX_TEAM_DRAG, expected_m_share * INJURY_DAMPING), 4))
+    assert gk_drag == pytest.approx(round(min(MAX_TEAM_DRAG, min(0.18, expected_m_share * 1.2) * INJURY_DAMPING), 4))
     assert gk_drag > def_drag
 
     pool = [{"name": "Star Arsenal", "minutes_est": 900, "goals": 0, "assists": 0}] + [

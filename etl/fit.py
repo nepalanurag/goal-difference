@@ -66,8 +66,13 @@ ENSEMBLE_W_ML = 0.6
 ENSEMBLE_W_DC = 0.4
 
 DC_L2 = 0.08
-LOG_POOL_REG_W = 0.3
+LOG_POOL_REG_W = 0.02
 LOG_POOL_REG_B = 2.5
+COVID_START = "2020-05-01"
+COVID_END = "2021-06-30"
+RED_CARD_LIKELIHOOD_WEIGHT = 0.5
+RIDGE_C_CANDIDATES = (0.001, 0.003, 0.006, 0.015)
+ORDINAL_L2 = 80.0
 
 
 def brier_score_3(y: np.ndarray, p: np.ndarray) -> float:
@@ -136,12 +141,13 @@ def _normalize_probs(p: np.ndarray) -> np.ndarray:
 def fit_dixon_coles(homes: list[str], aways: list[str],
                     hg: np.ndarray, ag: np.ndarray,
                     dates: pd.Series, xi: float,
-                    l2: float = DC_L2) -> dict | None:
-    """Weighted MLE of per-league DC params with time-decay xi and L2 shrinkage.
+                    l2: float = DC_L2,
+                    has_red: np.ndarray | None = None,
+                    include_covid: bool = True,
+                    use_tau: bool = True) -> dict | None:
+    """Weighted MLE of per-league DC params with time-decay xi, COVID dummy,
+    red-card down-weighting (0.5x), and staleness/small-sample L2 shrinkage.
 
-    Time-decay weights are normalized to mean 1.0 before optimizing mean NLL
-    plus a light Gaussian L2 penalty on team attack/defense parameters, and a
-    promoted-team empirical prior (lower quartile) is stored for unseen clubs.
     Returns the params dict, or None when the optimizer fails.
     """
     teams = sorted(set(homes) | set(aways))
@@ -153,43 +159,86 @@ def fit_dixon_coles(homes: list[str], aways: list[str],
     hg = np.asarray(hg, dtype=float)
     ag = np.asarray(ag, dtype=float)
     dts = pd.to_datetime(dates)
-    days_ago = (dts.max() - dts).dt.total_seconds().to_numpy() / 86400.0
+    max_dt = dts.max()
+    days_ago = (max_dt - dts).dt.total_seconds().to_numpy() / 86400.0
     n = len(teams)
-    w = np.exp(-xi * days_ago)
-    w_mean = float(w.mean())
-    if w_mean > 0:
-        w = w / w_mean
+
+    w_raw = np.exp(-xi * days_ago)
+    if has_red is not None:
+        red_arr = np.asarray(has_red, dtype=float) > 0.0
+        w_raw = w_raw * np.where(red_arr, RED_CARD_LIKELIHOOD_WEIGHT, 1.0)
+    w_mean = float(w_raw.mean())
+    w = (w_raw / w_mean) if w_mean > 0 else np.ones_like(w_raw)
+
+    # Effective weighted matches and last-seen recency per team (for shrinkage & MC SE).
+    eff_raw = np.zeros(n, dtype=float)
+    np.add.at(eff_raw, hi, w_raw)
+    np.add.at(eff_raw, ai, w_raw)
+    last_dt_map: dict[str, pd.Timestamp] = {}
+    for t_h, t_a, dt_v in zip(homes, aways, dts):
+        if t_h not in last_dt_map or dt_v > last_dt_map[t_h]:
+            last_dt_map[t_h] = dt_v
+        if t_a not in last_dt_map or dt_v > last_dt_map[t_a]:
+            last_dt_map[t_a] = dt_v
+    years_stale = np.array([
+        max(0.0, ((max_dt - last_dt_map[t]).days / 365.25) - 1.0)
+        for t in teams
+    ], dtype=float)
+    team_l2_scale = (
+        (1.0 + 0.5 * np.minimum(years_stale, 4.0))
+        * np.clip(10.0 / np.maximum(eff_raw, 2.0), 1.0, 2.5)
+    )
+
+    covid_mask = ((dts >= COVID_START) & (dts <= COVID_END)).to_numpy()
+    use_covid = bool(include_covid and covid_mask.any() and (~covid_mask).any())
+    covid_f = covid_mask.astype(float)
 
     m00 = (hg == 0) & (ag == 0)
     m10 = (hg == 1) & (ag == 0)
     m01 = (hg == 0) & (ag == 1)
     m11 = (hg == 1) & (ag == 1)
-    pois_h = gammaln(hg + 1)
-    pois_a = gammaln(ag + 1)
+    pois_h = gammaln(hg + 1.0)
+    pois_a = gammaln(ag + 1.0)
+    off = 3 if use_covid else 2
 
     def _weighted_ll(theta: np.ndarray) -> np.ndarray:
         ha, rho = theta[0], theta[1]
-        att, dfn = theta[2:2 + n], theta[2 + n:2 + 2 * n]
-        lh = np.exp(ha + att[hi] - dfn[ai])
+        ha_vec = ha + (theta[2] * covid_f if use_covid else 0.0)
+        att, dfn = theta[off:off + n], theta[off + n:off + 2 * n]
+        lh = np.exp(ha_vec + att[hi] - dfn[ai])
         la = np.exp(att[ai] - dfn[hi])
-        tau = np.ones_like(hg)
-        tau[m00] = 1.0 - lh[m00] * la[m00] * rho
-        tau[m10] = 1.0 + la[m10] * rho
-        tau[m01] = 1.0 + lh[m01] * rho
-        tau[m11] = 1.0 - rho
-        tau = np.clip(tau, 1e-9, None)
+        if use_tau:
+            tau = np.ones_like(hg)
+            tau[m00] = 1.0 - lh[m00] * la[m00] * rho
+            tau[m10] = 1.0 + la[m10] * rho
+            tau[m01] = 1.0 + lh[m01] * rho
+            tau[m11] = 1.0 - rho
+            tau = np.clip(tau, 1e-9, None)
+            tau_ll = np.log(tau)
+        else:
+            tau_ll = 0.0
         return (hg * np.log(np.clip(lh, EPS, None)) - lh - pois_h
                 + ag * np.log(np.clip(la, EPS, None)) - la - pois_a
-                + np.log(tau))
+                + tau_ll)
 
     def nll(theta: np.ndarray) -> float:
-        att, dfn = theta[2:2 + n], theta[2 + n:2 + 2 * n]
-        pen = 0.5 * l2 * float(np.mean(att ** 2) + np.mean(dfn ** 2))
+        att, dfn = theta[off:off + n], theta[off + n:off + 2 * n]
+        pen = 0.5 * l2 * float(
+            np.mean(team_l2_scale * (att ** 2))
+            + np.mean(team_l2_scale * (dfn ** 2))
+        )
+        if use_covid:
+            pen += 0.5 * 0.05 * float(theta[2] ** 2)
         return float(-np.mean(w * _weighted_ll(theta))) + pen
 
-    x0 = np.zeros(2 + 2 * n)
-    x0[0], x0[1] = 0.2, -0.05
-    bounds = [(-1.0, 1.0), (-0.15, 0.15)] + [(-2.5, 2.5)] * (2 * n)
+    x0 = np.zeros(off + 2 * n)
+    x0[0] = 0.2
+    x0[1] = -0.05 if use_tau else 0.0
+    rho_bounds = (-0.15, 0.15) if use_tau else (0.0, 0.0)
+    bounds = [(-1.0, 1.0), rho_bounds]
+    if use_covid:
+        bounds.append((-1.0, 1.0))
+    bounds.extend([(-2.5, 2.5)] * (2 * n))
     try:
         res = minimize(nll, x0, method="L-BFGS-B", bounds=bounds,
                        options={"maxiter": 500})
@@ -197,24 +246,27 @@ def fit_dixon_coles(homes: list[str], aways: list[str],
         return None
     if not res.success or not np.isfinite(res.fun):
         return None
-    # Mean-zero identifiability: demean strengths, fold the shift into
-    # home_adv so every lambda is unchanged.
-    raw_att, raw_dfn = res.x[2:2 + n], res.x[2 + n:2 + 2 * n]
+
+    raw_att, raw_dfn = res.x[off:off + n], res.x[off + n:off + 2 * n]
     ma, md = float(raw_att.mean()), float(raw_dfn.mean())
     att_dict = {t: float(v) for t, v in zip(teams, raw_att - ma)}
     dfn_dict = {t: float(v) for t, v in zip(teams, raw_dfn - md)}
-    prior_att = float(np.quantile(list(att_dict.values()), 0.25))
-    prior_dfn = float(np.quantile(list(dfn_dict.values()), 0.25))
+    active_teams = [t for t in teams if (max_dt - last_dt_map[t]).days <= 400]
+    prior_pool = active_teams if len(active_teams) >= 4 else teams
+    prior_att = float(np.quantile([att_dict[t] for t in prior_pool], 0.25))
+    prior_dfn = float(np.quantile([dfn_dict[t] for t in prior_pool], 0.25))
     return {
         "teams": teams,
         "attack": att_dict,
         "defense": dfn_dict,
         "home_adv": float(res.x[0] + ma - md),
+        "covid_ha": float(res.x[2]) if use_covid else 0.0,
         "rho": float(res.x[1]),
         "xi": float(xi),
         "l2": float(l2),
         "prior_attack": prior_att,
         "prior_defense": prior_dfn,
+        "eff_matches": {t: float(v) for t, v in zip(teams, eff_raw)},
         "neg_loglik": float(-np.sum(w * _weighted_ll(res.x))),
         "n_matches": int(len(hg)),
     }
@@ -295,11 +347,33 @@ def reshape_grid_to_marginals(grid: np.ndarray,
     return out / s if s > 0 else out
 
 
+def _dc_probs_batch(lh: np.ndarray, la: np.ndarray, rho: float,
+                    size: int = DC_GRID_SIZE) -> np.ndarray:
+    """Vectorized Dixon-Coles 1X2 probabilities for batches of expected goals."""
+    lh_c = np.clip(np.asarray(lh, dtype=float), EPS, 10.0)
+    la_c = np.clip(np.asarray(la, dtype=float), EPS, 10.0)
+    k = np.arange(size)[None, :]
+    ph = poisson.pmf(k, lh_c[:, None])
+    pa = poisson.pmf(k, la_c[:, None])
+    grid = np.einsum("ni,nj->nij", ph, pa)
+    if rho != 0.0:
+        grid[:, 0, 0] *= np.clip(1.0 - lh_c * la_c * rho, 1e-9, None)
+        grid[:, 1, 0] *= np.clip(1.0 + la_c * rho, 1e-9, None)
+        grid[:, 0, 1] *= np.clip(1.0 + lh_c * rho, 1e-9, None)
+        grid[:, 1, 1] *= np.clip(1.0 - rho, 1e-9, None)
+    tot = np.clip(grid.sum(axis=(1, 2)), EPS, None)
+    grid = grid / tot[:, None, None]
+    p_home = np.tril(grid, k=-1).sum(axis=(1, 2))
+    p_draw = np.trace(grid, axis1=1, axis2=2)
+    p_away = np.triu(grid, k=1).sum(axis=(1, 2))
+    return _normalize_probs(np.stack([p_away, p_draw, p_home], axis=1))
+
+
 def fit_log_pool(p_dc: np.ndarray, p_ml: np.ndarray, y: np.ndarray,
                  sample_weight: np.ndarray | None = None,
                  reg_w: float = LOG_POOL_REG_W,
                  reg_b: float = LOG_POOL_REG_B) -> dict:
-    """Fit regularized logarithmic opinion pool + temperature/bias calibrator:
+    """Fit regularized logarithmic opinion pool + bias calibrator:
     softmax(w_dc * log(p_dc) + w_ml * log(p_ml) + b)."""
     default = {"method": "log_pool", "w_dc": 0.5, "w_ml": 0.5, "b": [0.0, 0.0, 0.0]}
     y_arr = np.asarray(y, dtype=int)
@@ -317,11 +391,11 @@ def fit_log_pool(p_dc: np.ndarray, p_ml: np.ndarray, y: np.ndarray,
     idx = np.arange(len(y_arr))
 
     def obj(theta: np.ndarray) -> float:
-        wd, wm = theta[0], theta[1]
+        wd, wm_ = theta[0], theta[1]
         b = theta[2:5]
-        z = wd * ldc + wm * lml + b[None, :]
+        z = wd * ldc + wm_ * lml + b[None, :]
         nll = -float(np.mean(w * (z[idx, y_arr] - logsumexp(z, axis=1))))
-        pen = (0.5 * reg_w * float((wd - 0.5) ** 2 + (wm - 0.5) ** 2)
+        pen = (0.5 * reg_w * float((wd - 0.5) ** 2 + (wm_ - 0.5) ** 2)
                + 0.5 * reg_b * float(np.sum(b ** 2)))
         return nll + pen
 
@@ -357,11 +431,18 @@ def apply_log_pool(p_dc: np.ndarray, p_ml: np.ndarray,
 
 def blend_ensemble(p_dc: np.ndarray, p_ml: np.ndarray,
                    calibrator: dict | None = None) -> np.ndarray:
-    """Blend DC and ML 1X2 probabilities via log-pool calibrator if given,
-    else legacy linear pool (kept backward compatible for raw-array callers)."""
+    """Blend DC and ML probabilities via log-pool calibrator or legacy linear pool."""
     if calibrator is not None and "w_dc" in calibrator and "w_ml" in calibrator:
         return apply_log_pool(p_dc, p_ml, calibrator)
     return ENSEMBLE_W_ML * p_ml + ENSEMBLE_W_DC * p_dc
+
+
+def _extract_has_red(df: pd.DataFrame) -> np.ndarray | None:
+    if "has_red" in df.columns:
+        return df["has_red"].fillna(0).to_numpy(dtype=float)
+    if "hr" in df.columns and "ar" in df.columns:
+        return ((df["hr"].fillna(0) > 0) | (df["ar"].fillna(0) > 0)).to_numpy(dtype=float)
+    return None
 
 
 class DixonColesModel:
@@ -377,7 +458,7 @@ class DixonColesModel:
         self.params = fit_dixon_coles(
             df["home"].tolist(), df["away"].tolist(),
             df["home_goals"].to_numpy(), df["away_goals"].to_numpy(),
-            df["date"], xi, l2=l2)
+            df["date"], xi, l2=l2, has_red=_extract_has_red(df))
         return self.params is not None
 
     def lambdas(self, df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
@@ -402,7 +483,8 @@ class DixonColesModel:
                 for h, a in zip(*self.lambdas(df))]
 
     def predict_proba(self, df: pd.DataFrame) -> np.ndarray:
-        return np.array([grid_to_1x2(g) for g in self.grids(df)])
+        lh, la = self.lambdas(df)
+        return _dc_probs_batch(lh, la, float(self.params["rho"]))
 
     def predict_proba_df(self, df: pd.DataFrame,
                          feature_cols: list[str] | None = None) -> np.ndarray:
@@ -476,7 +558,171 @@ class WeightedPipeline(Pipeline):
         return super().fit(X, y, **params)
 
 
-def make_ml(kind: str):
+def _sigmoid(z: np.ndarray) -> np.ndarray:
+    return 1.0 / (1.0 + np.exp(-np.clip(z, -30.0, 30.0)))
+
+
+class OrdinalLogit:
+    """Proportional-odds cumulative link logit for ordered 0=Away < 1=Draw < 2=Home."""
+
+    def __init__(self, C: float = 0.015) -> None:
+        self.C = float(C)
+        self.imputer = SimpleImputer(strategy="median")
+        self.scaler = StandardScaler()
+        self.thresholds_ = np.array([-0.4, 0.7], dtype=float)
+        self.coef_ = np.zeros(1, dtype=float)
+        self.classes_ = np.array(LABELS, dtype=int)
+
+    def fit(self, X: pd.DataFrame, y: np.ndarray,
+            sample_weight: np.ndarray | None = None) -> "OrdinalLogit":
+        Xt = self.imputer.fit_transform(X)
+        Xs = np.nan_to_num(
+            np.clip(self.scaler.fit_transform(Xt), -8.0, 8.0),
+            nan=0.0, posinf=0.0, neginf=0.0,
+        )
+        y_arr = np.asarray(y, dtype=int)
+        n, p = Xs.shape
+        if sample_weight is None:
+            w = np.ones(n, dtype=float)
+        else:
+            w = np.asarray(sample_weight, dtype=float)
+        w_sum = max(float(w.sum()), 1.0)
+        w_norm = w / (w_sum / n)
+        reg = 1.0 / max(self.C * w_sum, 1.0)
+        idx_rows = np.arange(n)
+        m0, m1, m2 = (y_arr == 0), (y_arr == 1), (y_arr == 2)
+
+        self.coef_ = np.zeros(p, dtype=float)
+        if n < 10 or p == 0:
+            return self
+
+        def nll_and_grad(theta: np.ndarray) -> tuple[float, np.ndarray]:
+            a0, log_gap, beta = theta[0], theta[1], theta[2:]
+            gap = float(np.exp(np.clip(log_gap, -12.0, 8.0)))
+            a1 = a0 + gap
+            eta = Xs @ beta
+            q0 = _sigmoid(a0 - eta)
+            q1 = _sigmoid(a1 - eta)
+            p0 = np.clip(q0, EPS, 1.0)
+            p1 = np.clip(q1 - q0, EPS, 1.0)
+            p2 = np.clip(1.0 - q1, EPS, 1.0)
+            probs = np.stack([p0, p1, p2], axis=1)
+            loss = -float(np.mean(w_norm * np.log(probs[idx_rows, y_arr])))
+            obj = loss + 0.5 * reg * float(np.sum(beta ** 2))
+
+            dl_dq0 = np.zeros(n, dtype=float)
+            dl_dq1 = np.zeros(n, dtype=float)
+            dl_dq0[m0] = np.where(q0[m0] > EPS, -w_norm[m0] / p0[m0], 0.0)
+            active1 = m1 & ((q1 - q0) > EPS)
+            dl_dq0[active1] = w_norm[active1] / p1[active1]
+            dl_dq1[active1] = -w_norm[active1] / p1[active1]
+            dl_dq1[m2] = np.where((1.0 - q1[m2]) > EPS, w_norm[m2] / p2[m2], 0.0)
+
+            g0 = (dl_dq0 * q0 * (1.0 - q0)) / n
+            g1 = (dl_dq1 * q1 * (1.0 - q1)) / n
+            grad = np.empty_like(theta)
+            grad[0] = float(np.sum(g0 + g1))
+            grad[1] = float(np.sum(g1)) * gap
+            grad[2:] = -(Xs.T @ (g0 + g1)) + reg * beta
+            return obj, grad
+
+        x0 = np.zeros(2 + p, dtype=float)
+        x0[0], x0[1] = -0.4, 0.1
+        bounds = [(-6.0, 6.0), (-8.0, 4.0)] + [(-10.0, 10.0)] * p
+        try:
+            res = minimize(nll_and_grad, x0, jac=True, method="L-BFGS-B",
+                           bounds=bounds, options={"maxiter": 300})
+            if np.all(np.isfinite(res.x)):
+                a0 = float(res.x[0])
+                a1 = float(a0 + np.exp(np.clip(res.x[1], -12.0, 8.0)))
+                self.thresholds_ = np.array([a0, a1], dtype=float)
+                self.coef_ = np.asarray(res.x[2:], dtype=float)
+        except Exception:
+            pass
+        return self
+
+    def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
+        Xt = self.imputer.transform(X)
+        Xs = np.nan_to_num(
+            np.clip(self.scaler.transform(Xt), -8.0, 8.0),
+            nan=0.0, posinf=0.0, neginf=0.0,
+        )
+        eta = Xs @ self.coef_
+        q0 = _sigmoid(self.thresholds_[0] - eta)
+        q1 = _sigmoid(self.thresholds_[1] - eta)
+        return _normalize_probs(np.stack([q0, np.clip(q1 - q0, EPS, 1.0), 1.0 - q1], axis=1))
+
+    def to_dict(self) -> dict:
+        return {
+            "_kind": "ordinal_logit",
+            "C": self.C,
+            "imputer": self.imputer,
+            "scaler": self.scaler,
+            "thresholds": self.thresholds_,
+            "coef": self.coef_,
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "OrdinalLogit":
+        m = cls(C=float(d.get("C", 0.015)))
+        m.imputer = d["imputer"]
+        m.scaler = d["scaler"]
+        m.thresholds_ = np.asarray(d["thresholds"], dtype=float)
+        m.coef_ = np.asarray(d["coef"], dtype=float)
+        return m
+
+
+class XGBPoissonModel:
+    """Bivariate Poisson XGBoost goal-rate regressors -> DC 1X2 probabilities."""
+
+    def __init__(self, rho: float = -0.05) -> None:
+        from xgboost import XGBRegressor
+        kw = dict(
+            objective="count:poisson", n_estimators=120, max_depth=2,
+            learning_rate=0.05, min_child_weight=20, subsample=0.8,
+            colsample_bytree=0.7, reg_lambda=5.0, random_state=42, n_jobs=4,
+        )
+        self.reg_h = XGBRegressor(**kw)
+        self.reg_a = XGBRegressor(**kw)
+        self.rho_ = float(rho)
+        self.classes_ = np.array(LABELS, dtype=int)
+
+    def fit(self, X: pd.DataFrame, y: np.ndarray | None = None,
+            sample_weight: np.ndarray | None = None,
+            yh: np.ndarray | None = None, ya: np.ndarray | None = None) -> "XGBPoissonModel":
+        if yh is None or ya is None:
+            y_arr = np.asarray(y, dtype=int)
+            yh_fit = np.where(y_arr == 2, 1.8, np.where(y_arr == 1, 1.0, 0.6))
+            ya_fit = np.where(y_arr == 0, 1.8, np.where(y_arr == 1, 1.0, 0.6))
+        else:
+            yh_fit = np.clip(np.asarray(yh, dtype=float), 0.0, 12.0)
+            ya_fit = np.clip(np.asarray(ya, dtype=float), 0.0, 12.0)
+        self.reg_h.fit(X, yh_fit, sample_weight=sample_weight)
+        self.reg_a.fit(X, ya_fit, sample_weight=sample_weight)
+        return self
+
+    def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
+        lh = np.clip(self.reg_h.predict(X), EPS, 8.0)
+        la = np.clip(self.reg_a.predict(X), EPS, 8.0)
+        return _dc_probs_batch(lh, la, self.rho_)
+
+    def to_dict(self) -> dict:
+        return {
+            "_kind": "xgb_poisson",
+            "reg_h": self.reg_h,
+            "reg_a": self.reg_a,
+            "rho": self.rho_,
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "XGBPoissonModel":
+        m = cls(rho=float(d.get("rho", -0.05)))
+        m.reg_h = d["reg_h"]
+        m.reg_a = d["reg_a"]
+        return m
+
+
+def make_ml(kind: str, C: float = 0.015):
     """Named ML configs. Small-data regime: strong regularization wins
     (chosen per league by walk-forward log-loss)."""
     if kind == "xgb_tiny":
@@ -510,13 +756,18 @@ def make_ml(kind: str):
         return WeightedPipeline([
             ("imputer", SimpleImputer(strategy="median")),
             ("scaler", StandardScaler()),
-            ("clf", LogisticRegression(C=0.015, max_iter=1000)),
+            ("clf", LogisticRegression(C=C, max_iter=1000)),
         ])
+    if kind == "ordinal_logit":
+        return OrdinalLogit(C=C)
+    if kind == "xgb_poisson":
+        return XGBPoissonModel()
     raise ValueError(f"unknown ML config: {kind!r}")
 
 
 ML_CONFIGS = (
-    "xgb_tiny", "xgb_reg", "xgb_base", "lgbm_a", "lgbm_b", "multinomial_ridge",
+    "xgb_tiny", "xgb_reg", "xgb_base", "lgbm_a", "lgbm_b",
+    "multinomial_ridge", "ordinal_logit", "xgb_poisson",
 )
 
 
@@ -557,6 +808,37 @@ def _predict_proba_3class(clf, X: pd.DataFrame) -> np.ndarray:
     return _normalize_probs(raw)
 
 
+def _fit_ml(kind: str, X: pd.DataFrame, y: np.ndarray,
+            sample_weight: np.ndarray | None = None,
+            yh: np.ndarray | None = None,
+            ya: np.ndarray | None = None,
+            tune_c: bool = True):
+    """Fit named ML estimator; tunes linear C causally inside CV when enabled."""
+    if kind == "xgb_poisson":
+        return make_ml(kind).fit(X, y, sample_weight=sample_weight, yh=yh, ya=ya)
+    if tune_c and kind in ("multinomial_ridge", "ordinal_logit") and len(X) >= 90:
+        inner = TimeSeriesSplit(n_splits=min(3, max(2, len(X) // 80)))
+        scores: dict[float, list[float]] = {c: [] for c in RIDGE_C_CANDIDATES}
+        w_full_mean = float(np.mean(sample_weight)) if sample_weight is not None else 1.0
+        for itr, ite in inner.split(X):
+            if len(np.unique(y[itr])) < 2:
+                continue
+            if sample_weight is not None:
+                wi_raw = sample_weight[itr]
+                wi_mean = float(np.mean(wi_raw))
+                wi = wi_raw * (w_full_mean / wi_mean) if wi_mean > 0 else wi_raw
+            else:
+                wi = None
+            for c_val in RIDGE_C_CANDIDATES:
+                clf_c = make_ml(kind, C=c_val).fit(X.iloc[itr], y[itr], sample_weight=wi)
+                p_c = _predict_proba_3class(clf_c, X.iloc[ite])
+                scores[c_val].append(float(log_loss(y[ite], p_c, labels=LABELS)))
+        means = {c: float(np.mean(v)) for c, v in scores.items() if v}
+        best_c = min(means, key=means.get) if means else 0.015
+        return make_ml(kind, C=best_c).fit(X, y, sample_weight=sample_weight)
+    return make_ml(kind).fit(X, y, sample_weight=sample_weight)
+
+
 def _fit_predict_dc_or_glm(league: str, df_tr: pd.DataFrame, df_te: pd.DataFrame,
                            X_tr: pd.DataFrame, X_te: pd.DataFrame,
                            yh_tr: np.ndarray, ya_tr: np.ndarray,
@@ -572,9 +854,11 @@ def _fit_predict_dc_or_glm(league: str, df_tr: pd.DataFrame, df_te: pd.DataFrame
 def _eval_ml_fold(Xtr: pd.DataFrame, Xte: pd.DataFrame,
                   ytr: np.ndarray, yte: np.ndarray, wtr: np.ndarray,
                   agg: dict[str, dict[str, list[float]]],
-                  preds_store: dict[str, list[np.ndarray]]) -> None:
+                  preds_store: dict[str, list[np.ndarray]],
+                  yh_tr: np.ndarray | None = None,
+                  ya_tr: np.ndarray | None = None) -> None:
     for kind in ML_CONFIGS:
-        clf = make_ml(kind).fit(Xtr, ytr, sample_weight=wtr)
+        clf = _fit_ml(kind, Xtr, ytr, sample_weight=wtr, yh=yh_tr, ya=ya_tr)
         p = _predict_proba_3class(clf, Xte)
         preds_store[kind].append(p)
         for m, v in _score(p, yte).items():
@@ -623,7 +907,8 @@ def _fit_inner_log_pool(league: str, df_tr: pd.DataFrame,
         p_dc_in.append(_fit_predict_dc_or_glm(
             league, df_tr.iloc[itr], df_tr.iloc[ite],
             X_tr.iloc[itr], X_tr.iloc[ite], yh_tr[itr], ya_tr[itr], iw, fold_xi))
-        clf = make_ml(ml_best).fit(X_tr.iloc[itr], y_tr[itr], sample_weight=iw)
+        clf = _fit_ml(ml_best, X_tr.iloc[itr], y_tr[itr], sample_weight=iw,
+                      yh=yh_tr[itr], ya=ya_tr[itr], tune_c=False)
         p_ml_in.append(_predict_proba_3class(clf, X_tr.iloc[ite]))
         y_in.append(y_tr[ite])
     if not y_in:
@@ -674,10 +959,11 @@ def walkforward(league: str, df: pd.DataFrame,
             yh[tr], ya[tr], w, fold_xi)
         p_dc_folds.append(p_poisson)
 
-        _eval_ml_fold(Xtr, Xte, y[tr], yte, w, full_agg, p_ml_full_folds)
+        _eval_ml_fold(Xtr, Xte, y[tr], yte, w, full_agg, p_ml_full_folds,
+                      yh_tr=yh[tr], ya_tr=ya[tr])
         if use_pam_compare:
             _eval_ml_fold(Xtr[pam_cols], Xte[pam_cols], y[tr], yte, w,
-                          pam_agg, p_ml_pam_folds)
+                          pam_agg, p_ml_pam_folds, yh_tr=yh[tr], ya_tr=ya[tr])
 
         rates = np.bincount(y[tr], minlength=3) / len(tr)
         p_base = np.tile(rates, (len(te), 1))
@@ -903,7 +1189,10 @@ def _fit_league_body(league: str, df: pd.DataFrame, feature_cols: list[str],
             sample_weight=w)
         dc_params = None
         poisson_fallback = True
-    ml_model = make_ml(chosen_ml).fit(X, y, sample_weight=w)
+    ml_model = _fit_ml(
+        chosen_ml, X, y, sample_weight=w,
+        yh=df["home_goals"].to_numpy(), ya=df["away_goals"].to_numpy(),
+    )
 
     models_dir = settings.data_dir / "models"
     models_dir.mkdir(exist_ok=True)
@@ -915,8 +1204,12 @@ def _fit_league_body(league: str, df: pd.DataFrame, feature_cols: list[str],
                      "reg_h": poisson_model.reg_h,
                      "reg_a": poisson_model.reg_a},
                     models_dir / f"{league}_poisson.joblib")
-    ml_to_save = (Pipeline(ml_model.steps)
-                  if isinstance(ml_model, WeightedPipeline) else ml_model)
+    if isinstance(ml_model, (OrdinalLogit, XGBPoissonModel)):
+        ml_to_save = ml_model.to_dict()
+    elif isinstance(ml_model, WeightedPipeline):
+        ml_to_save = Pipeline(ml_model.steps)
+    else:
+        ml_to_save = ml_model
     joblib.dump(ml_to_save, models_dir / f"{league}_{chosen_ml}.joblib")
     joblib.dump(final_feature_cols, models_dir / f"{league}_features.joblib")
 
@@ -1003,7 +1296,16 @@ def load_models(league: str):
         poisson_model = PoissonModel()
         poisson_model.scaler, poisson_model.reg_h, poisson_model.reg_a = (
             parts["scaler"], parts["reg_h"], parts["reg_a"])
-    ml_model = joblib.load(models_dir / f"{league}_{params['chosen_ml']}.joblib")
+    ml_raw = joblib.load(models_dir / f"{league}_{params['chosen_ml']}.joblib")
+    if isinstance(ml_raw, dict):
+        if ml_raw.get("_kind") == "ordinal_logit":
+            ml_model = OrdinalLogit.from_dict(ml_raw)
+        elif ml_raw.get("_kind") == "xgb_poisson":
+            ml_model = XGBPoissonModel.from_dict(ml_raw)
+        else:
+            ml_model = ml_raw
+    else:
+        ml_model = ml_raw
     feature_cols = joblib.load(models_dir / f"{league}_features.joblib")
     return poisson_model, ml_model, feature_cols, params
 
@@ -1030,7 +1332,7 @@ def predict_upcoming(league: str, pred_df: pd.DataFrame | None = None) -> pd.Dat
                 if isinstance(s, pd.Series):
                     return np.clip(
                         pd.to_numeric(s, errors="coerce").fillna(0.0).to_numpy(dtype=float),
-                        0.0, 0.40,
+                        0.0, 0.20,
                     )
         return np.zeros(len(pred_df), dtype=float)
 
@@ -1042,26 +1344,29 @@ def predict_upcoming(league: str, pred_df: pd.DataFrame | None = None) -> pd.Dat
     xg_h_adj = np.clip(xg_h * (1.0 - h_drag_att) * (1.0 + a_drag_def), 0.0, None)
     xg_a_adj = np.clip(xg_a * (1.0 - a_drag_att) * (1.0 + h_drag_def), 0.0, None)
 
-    # Recompute Poisson 1X2 probabilities with adjusted xG (keeping DC rho).
+    # Recompute Poisson 1X2 probabilities with adjusted and unadjusted xG (keeping DC rho).
     is_dc = isinstance(poisson_model, DixonColesModel)
     rho = float(poisson_model.params["rho"]) if is_dc else 0.0
-    p_pois_list = []
-    for lh, la in zip(xg_h_adj, xg_a_adj):
-        if is_dc:
-            pa, pd_, ph = grid_to_1x2(dc_scoreline_grid(lh, la, rho))
-        else:
-            pa, pd_, ph = scoreline_to_1x2(lh, la)
-        p_pois_list.append([pa, pd_, ph])
-    p_poisson = _normalize_probs(np.array(p_pois_list))
+    if is_dc:
+        p_poisson = _dc_probs_batch(xg_h_adj, xg_a_adj, rho)
+        p_poisson_no_inj = _dc_probs_batch(xg_h, xg_a, rho)
+    else:
+        p_poisson = _normalize_probs(
+            np.array([scoreline_to_1x2(lh, la) for lh, la in zip(xg_h_adj, xg_a_adj)])
+        )
+        p_poisson_no_inj = _normalize_probs(
+            np.array([scoreline_to_1x2(lh, la) for lh, la in zip(xg_h, xg_a)])
+        )
 
-    p_ens = _normalize_probs(
-        blend_ensemble(p_poisson, p_ml, calibrator=params.get("log_pool"))
-    )
+    cal = params.get("log_pool")
+    p_ens = _normalize_probs(blend_ensemble(p_poisson, p_ml, calibrator=cal))
+    p_ens_no_inj = _normalize_probs(blend_ensemble(p_poisson_no_inj, p_ml, calibrator=cal))
 
     out = pred_df[["fixture_id", "date", "home", "away"]].copy()
     out["p_away_poisson"], out["p_draw_poisson"], out["p_home_poisson"] = p_poisson.T
     out["p_away_ml"], out["p_draw_ml"], out["p_home_ml"] = p_ml.T
     out["p_away_ens"], out["p_draw_ens"], out["p_home_ens"] = p_ens.T
+    out["p_away_ens_no_inj"], out["p_draw_ens_no_inj"], out["p_home_ens_no_inj"] = p_ens_no_inj.T
     out["xg_home"], out["xg_away"] = xg_h_adj, xg_a_adj
     out["model_version"] = params["model_version"]
     return out

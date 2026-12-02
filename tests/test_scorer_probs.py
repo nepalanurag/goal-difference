@@ -7,9 +7,11 @@ import pytest
 
 from etl.scorer_probs import (
     PENALTY_UPLIFT,
+    POS_PRIOR_PER90,
     PRIOR_90S,
     PRIOR_GOALS,
     _expected_minutes,
+    evaluate_lineup_calibration,
     normalize_laliga_team,
     scorer_prob,
     shrunk_per90,
@@ -111,3 +113,84 @@ def test_compute_scorer_probs_includes_bundesliga_and_excludes_injured(tmp_path,
     }])
     df = compute_scorer_probs({"bundesliga": pred})
     assert list(df["player"]) == ["Fit Striker"]
+
+
+def test_shrunk_per90_position_priors():
+    assert shrunk_per90(0, 0, position="FWD") == pytest.approx(POS_PRIOR_PER90["FWD"])
+    assert shrunk_per90(0, 0, position="Centrocampista") == pytest.approx(POS_PRIOR_PER90["MID"])
+    assert shrunk_per90(0, 0, position="DEF") == pytest.approx(POS_PRIOR_PER90["DEF"])
+
+
+def test_pl_pool_blends_fpl_expected_goals(tmp_path, monkeypatch):
+    import json
+    from etl import config as cfg
+    from etl.scorer_probs import load_player_pool
+
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    (tmp_path / "raw").mkdir()
+    (tmp_path / "players_pl.json").write_text(json.dumps({
+        "players": [
+            {"id": 10, "web_name": "Saka", "team": "Arsenal",
+             "position": "MID", "goals": 4, "minutes": 900},
+        ]
+    }))
+    (tmp_path / "raw" / "fpl_bootstrap_static.json").write_text(json.dumps({
+        "teams": [{"id": 1, "name": "Arsenal"}],
+        "elements": [{"id": 10, "web_name": "Saka", "team": 1,
+                      "starts": 10, "penalties_order": 1, "expected_goals": "8.00"}],
+    }))
+    pool = load_player_pool("pl")
+    assert len(pool) == 1
+    assert pool[0]["goals"] == 4.0
+    assert pool[0]["eff_goals"] == pytest.approx(0.70 * 8.0 + 0.30 * 4.0)
+    assert pool[0]["position"] == "MID"
+    assert pool[0]["penalty"] is True
+
+
+def test_compute_scorer_probs_normalizes_full_squad_to_team_xg(tmp_path, monkeypatch):
+    import json
+    import pandas as pd
+    from etl import config as cfg
+    from etl.scorer_probs import compute_scorer_probs
+
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    players = [
+        {"name": f"Attacker {i}", "team": "Bayern Munich", "position": "FWD" if i < 2 else "MID",
+         "goals": 6 - i, "minutes_est": 810, "appearances": 9, "starts": 9}
+        for i in range(6)
+    ]
+    (tmp_path / "squad_players_bundesliga.json").write_text(json.dumps({"players": players}))
+    pred = pd.DataFrame([{
+        "fixture_id": "b1", "date": "2026-11-28",
+        "home": "Bayern Munich", "away": "Dortmund",
+        "xg_home": 1.85, "xg_away": 1.15,
+    }])
+    df = compute_scorer_probs({"bundesliga": pred})
+    assert len(df) == 6
+    implied_x = sum(-math.log(1.0 - p) for p in df["prob"])
+    from etl.scorer_probs import ATT_GOAL_SHARE
+    assert implied_x == pytest.approx(1.85 * ATT_GOAL_SHARE, abs=0.01)
+
+
+def test_evaluate_lineup_calibration(tmp_path, monkeypatch):
+    import pandas as pd
+    from etl import config as cfg
+    from etl.storage import write_parquet
+
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    rows = []
+    for m_idx in range(7):
+        d = f"2025-09-0{m_idx + 1}"
+        for p_idx in range(5):
+            rows.append({
+                "date": d, "espn_id": f"m{m_idx}", "team": "Arsenal",
+                "opp": "Chelsea", "is_home": True, "player_id": f"p{p_idx}",
+                "player_name": f"Player {p_idx}", "pos": "FWD" if p_idx < 2 else "MID",
+                "starter": True, "sub_in": False,
+                "goals": 1 if (m_idx % 2 == 0 and p_idx == 0) else 0,
+            })
+    write_parquet(pd.DataFrame(rows), tmp_path / "lineups_pl.parquet")
+    res = evaluate_lineup_calibration("pl", min_prior_apps=5)
+    assert res["n"] == 10
+    assert 0.0 < res["mean_pred"] < 1.0
+    assert 0.0 < res["brier"] < 0.5

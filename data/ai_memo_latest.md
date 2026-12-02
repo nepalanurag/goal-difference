@@ -1,4 +1,4 @@
-# Weekly AI forecast memo — 2026-11-30
+# Weekly AI forecast memo (2026-12-02)
 
 > AI-generated. All numbers below come from the fitted models and
 > real fixture results; nothing here was invented by the AI.
@@ -7,11 +7,11 @@
 
 | league | model version | poisson | ML (chosen) | ensemble | baseline |
 | --- | --- | --- | --- | --- | --- |
-| pl | v2026-11-30 | 0.9918 | 0.9755 (multinomial_ridge) | 0.9740 | 1.0675 |
-| laliga | v2026-11-30 | 1.0020 | 0.9988 (multinomial_ridge) | 0.9900 | 1.0695 |
-| bundesliga | v2026-11-30 | 1.0149 | 1.0089 (multinomial_ridge) | 1.0000 | 1.0734 |
-| seriea | v2026-11-30 | 0.9925 | 0.9749 (multinomial_ridge) | 0.9724 | 1.0809 |
-| ligue1 | v2026-11-30 | 1.0155 | 1.0118 (multinomial_ridge) | 1.0007 | 1.0742 |
+| pl | v2026-12-02 | 0.9919 | 0.9730 (ordinal_logit) | 0.9720 | 1.0675 |
+| laliga | v2026-12-02 | 0.9995 | 0.9869 (ordinal_logit) | 0.9880 | 1.0695 |
+| bundesliga | v2026-12-02 | 1.0138 | 1.0002 (ordinal_logit) | 0.9967 | 1.0734 |
+| seriea | v2026-12-02 | 0.9908 | 0.9664 (ordinal_logit) | 0.9709 | 1.0809 |
+| ligue1 | v2026-12-02 | 1.0156 | 1.0009 (ordinal_logit) | 0.9996 | 1.0742 |
 
 ## 2. Ledger scoring this run
 
@@ -73,17 +73,17 @@
 | 0.6-0.7 | 13 | 0.656 | 0.846 |
 | 0.7-0.8 | 9 | 0.727 | 0.889 |
 
-## 4. Model-decay watch
+## 4. Model-decay watch (cohort-isolated & market-relative)
 
-Compares the ledger's overall ensemble log-loss against the walk-forward ensemble log-loss. Flagged when the ledger is worse by more than 0.05.
+Evaluates the active model_version cohort (or rolling last 50 matches) against walk-forward ensemble log-loss and closing Shin market odds. Flagged when delta > +0.05 without market explanation.
 
-- pl: ledger 1.1144 vs walk-forward 0.9740 (delta +0.1404, n=70) — DECAY FLAG.
-- laliga: ledger 1.0249 vs walk-forward 0.9900 (delta +0.0349, n=70) — ok.
-- bundesliga: ledger 1.0884 vs walk-forward 1.0000 (delta +0.0884, n=63) — DECAY FLAG.
-- seriea: ledger 0.9018 vs walk-forward 0.9724 (delta -0.0706, n=80) — ok.
-- ligue1: ledger 0.9199 vs walk-forward 1.0007 (delta -0.0809, n=63) — ok.
+- pl [rolling_last_50, n=50]: ledger 1.1396 vs walk-forward 0.9720 (delta +0.1677, vs market +0.0608 (n=50)) : DECAY FLAG.
+- laliga [rolling_last_50, n=50]: ledger 1.0439 vs walk-forward 0.9880 (delta +0.0560, vs market +0.0896 (n=49)) : DECAY FLAG.
+- bundesliga [rolling_last_50, n=50]: ledger 1.0939 vs walk-forward 0.9967 (delta +0.0972, vs market +0.0878 (n=50)) : DECAY FLAG.
+- seriea [rolling_last_50, n=50]: ledger 0.8762 vs walk-forward 0.9709 (delta -0.0947, vs market +0.0265 (n=48)) : ok.
+- ligue1 [rolling_last_50, n=50]: ledger 0.9421 vs walk-forward 0.9996 (delta -0.0576, vs market +0.0215 (n=50)) : ok.
 
 One or more leagues are flagged. The weekly memo should investigate before the next refresh: check for distribution shift (new season, promoted teams) or stale features.
 
 ---
-_Produced by etl.ai_forecaster — AI as the extra layer over the fitted statistical and ML models._
+_Produced by etl.ai_forecaster: AI as the extra layer over the fitted statistical and ML models._

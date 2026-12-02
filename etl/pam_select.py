@@ -54,7 +54,7 @@ log = get_logger(__name__)
 EXACT_GROUP_KEYS = frozenset({
     "elo_diff", "pi_home", "pi_away", "pi_diff",
     "h2h_edge", "h2h_recent_edge", "h2h_venue_edge", "h2h_meetings",
-    "rest_diff",
+    "rest_diff", "stakes_diff",
 })
 
 GROUP_RULES: list[tuple[str, set[str]]] = [
@@ -62,9 +62,11 @@ GROUP_RULES: list[tuple[str, set[str]]] = [
     ("season_ewma", {
         "ppg_eb", "gf_eb", "ga_eb", "cs_rate_eb", "fts_rate_eb",
         "gf_ewma", "ga_ewma", "xg_proxy_eb", "xg_proxy_ewma",
+        "xga_proxy_eb", "xga_proxy_ewma", "fin_resid_ewma", "def_resid_ewma",
     }),
     ("opp_adjusted", {
         "opp_att_goals", "opp_def_goals", "opp_att_sot", "opp_def_sot",
+        "opp_att_xg", "opp_def_xg",
     }),
     ("shots_corners_gap", {
         "shots_eb", "shots_conc_eb", "sot_eb", "shot_diff_eb",
@@ -85,9 +87,11 @@ GROUP_RULES: list[tuple[str, set[str]]] = [
     ("h2h", {"h2h_edge", "h2h_recent_edge", "h2h_venue_edge", "h2h_meetings"}),
     ("rest_travel", {"rest_days", "rest_diff", "travel_km"}),
     ("european", {
-        "euro_days_since", "euro_midweek", "euro_recency", "euro_ppg", "euro_gd",
+        "euro_days_since", "euro_midweek", "euro_recency",
+        "next_euro_days", "next_euro_soon", "euro_ppg", "euro_gd",
     }),
     ("squad", {"squad_top3_ga_l5", "squad_avail"}),
+    ("stakes", {"stakes", "stakes_diff"}),
 ]
 
 GROUP_ORDER = [name for name, _ in GROUP_RULES]
@@ -104,6 +108,7 @@ GROUP_LABELS = {
     "rest_travel": "Rest diff and travel",
     "european": "European congestion (UCL/UEL)",
     "squad": "Squad availability & top-3 attack",
+    "stakes": "Late-season stakes",
 }
 
 
@@ -139,30 +144,40 @@ def decoy_copy(X: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     return X[rng.permutation(X.shape[0])]
 
 
+def _mean_importance(gains: dict[str, float], cols: list[str]) -> float:
+    return sum(gains.get(c, 0.0) for c in cols) / max(1, len(cols))
+
+
 def group_beats_decoys(gains: dict[str, float], group_cols: list[str],
                        decoy_cols: list[list[str]]) -> bool:
-    """True when the real group's total gain beats every decoy copy's.
+    """True when the real group's mean per-feature gain beats every decoy copy's.
 
-    Strict > : a tie goes to the decoy (conservative, like the thesis
-    counting only strictly-better original entries).
+    Normalizing by group size eliminates large-group cardinality bias. Strict >:
+    ties go to the decoy.
     """
-    real = sum(gains.get(c, 0.0) for c in group_cols)
-    best_decoy = max((sum(gains.get(c, 0.0) for c in dc) for dc in decoy_cols),
-                     default=0.0)
+    real = _mean_importance(gains, group_cols)
+    best_decoy = max((_mean_importance(gains, dc) for dc in decoy_cols), default=0.0)
     return real > best_decoy
 
 
 def _fit_importance(X: pd.DataFrame, y: np.ndarray,
-                    sample_weight: np.ndarray | None) -> dict[str, float]:
+                    sample_weight: np.ndarray | None,
+                    importance_model: str = "xgb_tiny") -> dict[str, float]:
     from .fit import make_ml  # deferred: fit imports this module for wiring
-    clf = make_ml("xgb_tiny")
+    clf = make_ml(importance_model)
     clf.fit(X, y, sample_weight=sample_weight)
+    if importance_model == "multinomial_ridge":
+        lr = clf.named_steps.get("clf", clf) if hasattr(clf, "named_steps") else clf
+        coef = np.asarray(lr.coef_, dtype=float)
+        energy = (coef ** 2).sum(axis=0) if coef.ndim == 2 else coef ** 2
+        return {str(c): float(energy[i]) for i, c in enumerate(X.columns)}
     return dict(clf.get_booster().get_score(importance_type="gain"))
 
 
 def selection_frequencies(df: pd.DataFrame, feature_cols: list[str],
                           groups: dict[str, list[str]],
-                          K: int, B: int, seed: int) -> dict[str, float]:
+                          K: int, B: int, seed: int,
+                          importance_model: str = "xgb_tiny") -> dict[str, float]:
     """Fraction of B permutations in which each group beats its K decoys."""
     X = df[feature_cols].to_numpy(dtype=np.float64)
     y = df["result"].to_numpy()
@@ -181,7 +196,7 @@ def selection_frequencies(df: pd.DataFrame, feature_cols: list[str],
                 names.extend(dcols)
                 decoy_slices[g].append(dcols)
         Xb = pd.DataFrame(np.hstack(parts), columns=names)
-        gains = _fit_importance(Xb, y, w)
+        gains = _fit_importance(Xb, y, w, importance_model=importance_model)
         for g, cols in groups.items():
             if group_beats_decoys(gains, cols, decoy_slices[g]):
                 wins[g] += 1
@@ -207,12 +222,14 @@ def jaccard(a: set[str] | list[str], b: set[str] | list[str]) -> float:
 # ----------------------------------------------------------------------------
 def run_pam(df: pd.DataFrame, feature_cols: list[str], K: int = 5,
             B: int = 20, pi: float = 0.6, seed: int = 42,
-            stability: bool = True) -> dict:
+            stability: bool = True, importance_model: str = "xgb_tiny") -> dict:
     """Full PAM selection; returns the JSON-serializable result dict."""
     groups = feature_groups(feature_cols)
-    log.info("pam_start", n_rows=len(df), n_groups=len(groups), K=K, B=B, pi=pi)
+    log.info("pam_start", n_rows=len(df), n_groups=len(groups), K=K, B=B, pi=pi,
+             model=importance_model)
 
-    freqs = selection_frequencies(df, feature_cols, groups, K, B, seed)
+    freqs = selection_frequencies(df, feature_cols, groups, K, B, seed,
+                                  importance_model=importance_model)
     selected = select_groups(freqs, pi)
 
     stab, halves = None, None
@@ -226,7 +243,8 @@ def run_pam(df: pd.DataFrame, feature_cols: list[str], K: int = 5,
                 pw_mean = float(part_w.mean())
                 if pw_mean > 0:
                     part["sample_weight"] = part_w / pw_mean
-            f = selection_frequencies(part, feature_cols, groups, K, B, seed + 1000)
+            f = selection_frequencies(part, feature_cols, groups, K, B, seed + 1000,
+                                      importance_model=importance_model)
             halves[name] = select_groups(f, pi)
         stab = jaccard(halves["first"], halves["second"])
         log.info("pam_stability", jaccard=round(stab, 3), **halves)
@@ -238,7 +256,7 @@ def run_pam(df: pd.DataFrame, feature_cols: list[str], K: int = 5,
     return {
         "method": ("permutation-assisted group selection; thesis method "
                    "adapted: K row-permuted decoy copies per group, "
-                   "xgb_tiny gain importance, pi threshold"),
+                   f"{importance_model} mean-per-feature importance, pi threshold"),
         "K": K, "B": B, "pi": pi, "seed": seed,
         "n_rows": len(df),
         "computed_at": datetime.now(timezone.utc).isoformat(),
@@ -248,7 +266,7 @@ def run_pam(df: pd.DataFrame, feature_cols: list[str], K: int = 5,
         "selected_features": selected_features,
         "jaccard_stability": stab,
         "stability_halves": halves,
-        "ml_model": "xgb_tiny",
+        "ml_model": importance_model,
     }
 
 

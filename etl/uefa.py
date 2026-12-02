@@ -26,6 +26,18 @@ ESPN_SLUGS = {
     "UEL": "uefa.europa",
 }
 
+# Secondary UEFA + major Top-5 domestic cups used strictly internally for
+# physical rest_days and 14-day congestion counts (never shown on europe.html).
+CONGESTION_CUP_SLUGS = {
+    "UECL": "uefa.europa.conf",
+    "FA_CUP": "eng.fa",
+    "EFL_CUP": "eng.league_cup",
+    "COPA_REY": "esp.copa_del_rey",
+    "DFB_POKAL": "ger.dfb_pokal",
+    "COPPA_ITALIA": "ita.coppa_italia",
+    "COUPE_FRANCE": "fra.coupe_de_france",
+}
+
 # Domestic league slugs for real fixture data (replaces schedule reconstruction).
 LEAGUE_SLUGS = {
     "laliga": "esp.1",
@@ -104,22 +116,24 @@ def _months_between(start_date: str, end_date: str) -> list[str]:
     return months
 
 
-def fetch_espn_uefa(start_date: str, end_date: str, top5_only: bool = True) -> list[dict]:
-    """Fetch UCL and UEL fixtures for [start_date, end_date] via batch monthly queries.
-
-    When top5_only is True (default), keeps only matches involving at least one
-    team from Europe's top-5 domestic leagues.
-    """
+def _fetch_espn_competitions(
+    slugs: dict[str, str],
+    start_date: str,
+    end_date: str,
+    top5_only: bool = True,
+    log_event: str = "espn_uefa_fetched",
+) -> list[dict]:
+    """Fetch fixtures across an ESPN slug map for [start_date, end_date]."""
     rows: list[dict] = []
     seen: set[str] = set()
     months = _months_between(start_date, end_date)
-    queries = [(ym, comp, slug) for ym in months for comp, slug in ESPN_SLUGS.items()]
+    queries = [(ym, comp, slug) for ym in months for comp, slug in slugs.items()]
 
     def _fetch_one(q: tuple[str, str, str]) -> tuple[str, dict | None]:
         ym, comp, slug = q
         return comp, _get_json(f"{_BASE}/{slug}/scoreboard?dates={ym}&limit=100")
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         results = list(pool.map(_fetch_one, queries))
 
     for comp, data in results:
@@ -135,8 +149,26 @@ def fetch_espn_uefa(start_date: str, end_date: str, top5_only: bool = True) -> l
                 seen.add(row["fixture_id"])
                 rows.append(row)
     rows.sort(key=lambda r: r["date"])
-    log.info("espn_uefa_fetched", start=start_date, end=end_date, top5_only=top5_only, n=len(rows))
+    log.info(log_event, start=start_date, end=end_date, top5_only=top5_only, n=len(rows))
     return rows
+
+
+def fetch_espn_uefa(start_date: str, end_date: str, top5_only: bool = True) -> list[dict]:
+    """Fetch UCL and UEL fixtures for [start_date, end_date] via batch monthly queries.
+
+    When top5_only is True (default), keeps only matches involving at least one
+    team from Europe's top-5 domestic leagues.
+    """
+    return _fetch_espn_competitions(
+        ESPN_SLUGS, start_date, end_date, top5_only=top5_only, log_event="espn_uefa_fetched",
+    )
+
+
+def fetch_espn_cups(start_date: str, end_date: str, top5_only: bool = True) -> list[dict]:
+    """Fetch UECL and major Top-5 domestic cup fixtures for internal rest-day tracking."""
+    return _fetch_espn_competitions(
+        CONGESTION_CUP_SLUGS, start_date, end_date, top5_only=top5_only, log_event="espn_cups_fetched",
+    )
 
 
 def fetch_espn_league(league: str, start_date: str, end_date: str) -> list[dict]:
