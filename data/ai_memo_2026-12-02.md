@@ -17,7 +17,7 @@
 
 | league | newly scored | logloss poisson | logloss ML | logloss ensemble |
 | --- | --- | --- | --- | --- |
-| pl | 0 | n/a | n/a | n/a |
+| pl | 1 | 0.6917 | 0.7332 | 0.7163 |
 | laliga | 0 | n/a | n/a | n/a |
 | bundesliga | 0 | n/a | n/a | n/a |
 | seriea | 0 | n/a | n/a | n/a |
@@ -29,7 +29,7 @@
 | band | n | mean P(predicted outcome) | hit rate |
 | --- | --- | --- | --- |
 | 0.3-0.4 | 19 | 0.370 | 0.526 |
-| 0.4-0.5 | 20 | 0.446 | 0.600 |
+| 0.4-0.5 | 21 | 0.448 | 0.619 |
 | 0.5-0.6 | 15 | 0.560 | 0.400 |
 | 0.6-0.7 | 8 | 0.650 | 0.250 |
 | 0.7-0.8 | 6 | 0.749 | 0.500 |
@@ -77,10 +77,10 @@
 
 Evaluates the active model_version cohort (or rolling last 50 matches) against walk-forward ensemble log-loss and closing Shin market odds. Flagged when delta > +0.05 without market explanation.
 
-- pl [rolling_last_50, n=50]: ledger 1.1396 vs walk-forward 0.9720 (delta +0.1677, vs market +0.0608 (n=50)) : DECAY FLAG.
-- laliga [rolling_last_50, n=50]: ledger 1.0439 vs walk-forward 0.9880 (delta +0.0560, vs market +0.0896 (n=49)) : DECAY FLAG.
+- pl [rolling_last_50, n=50]: ledger 1.1200 vs walk-forward 0.9720 (delta +0.1480, vs market +0.0534 (n=49)) : DECAY FLAG.
+- laliga [rolling_last_50, n=50]: ledger 1.0439 vs walk-forward 0.9880 (delta +0.0560, vs market +0.0889 (n=50)) : DECAY FLAG.
 - bundesliga [rolling_last_50, n=50]: ledger 1.0939 vs walk-forward 0.9967 (delta +0.0972, vs market +0.0878 (n=50)) : DECAY FLAG.
-- seriea [rolling_last_50, n=50]: ledger 0.8762 vs walk-forward 0.9709 (delta -0.0947, vs market +0.0265 (n=48)) : ok.
+- seriea [rolling_last_50, n=50]: ledger 0.8762 vs walk-forward 0.9709 (delta -0.0947, vs market +0.0325 (n=50)) : ok.
 - ligue1 [rolling_last_50, n=50]: ledger 0.9421 vs walk-forward 0.9996 (delta -0.0576, vs market +0.0215 (n=50)) : ok.
 
 One or more leagues are flagged. The weekly memo should investigate before the next refresh: check for distribution shift (new season, promoted teams) or stale features.
