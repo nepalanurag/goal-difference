@@ -2,29 +2,26 @@
 
 Every matchday I rebuild a matchday analysis site for Europe's top 5 leagues:
 Premier League, LaLiga, Bundesliga, Serie A, Ligue 1. Title odds, fixture
-previews, team dashboards, player form. Two models per league (Poisson and
-gradient-boosted trees), a 10,000-run Monte Carlo season simulation, and a
+previews, team dashboards, player form. Two models per league (Dixon-Coles Poisson and
+ordinal logistic regression), a 10,000-run Monte Carlo season simulation, and a
 track record page that keeps me honest by scoring every model against a
-naive baseline.
+naive baseline and implied odds.
 
 **Live site:** https://nepalanurag.github.io/goal-difference/
 
 ## Key results
 
-Walk-forward log-loss (lower is better), refit on the 2026-10-07 refresh:
+Walk-forward scores (lower is better for log-loss and Brier), calibration v2026-12-02, refit 2026-12-02:
 
-| League | Poisson | ML (XGBoost/LightGBM) | Ensemble | Naive baseline |
-|---|---|---|---|---|
-| Premier League | 1.0118 | 0.9430 | 0.9396 | 1.0849 |
-| LaLiga | 1.0308 | 0.9364 | 0.9368 | 1.0661 |
-| Bundesliga | 1.0663 | 0.9255 | 0.9347 | 1.0824 |
-| Serie A | 1.0342 | 0.9533 | 0.9514 | 1.0943 |
-| Ligue 1 | 1.0766 | 0.9303 | 0.9457 | 1.0728 |
+| League | Ensemble log-loss | Ensemble Brier | Ensemble acc. | ML log-loss | Poisson log-loss | Naive baseline log-loss | Implied odds log-loss |
+|---|---|---|---|---|---|---|---|
+| Premier League | 0.9720 | 0.578 | 53.7% | 0.9730 | 0.9919 | 1.0675 | 0.9539 |
+| LaLiga | 0.9880 | 0.589 | 52.5% | 0.9869 | 0.9995 | 1.0695 | 0.9675 |
+| Bundesliga | 0.9967 | 0.595 | 51.4% | 1.0002 | 1.0138 | 1.0734 | 0.9764 |
+| Serie A | 0.9709 | 0.577 | 54.4% | 0.9664 | 0.9908 | 1.0809 | 0.9477 |
+| Ligue 1 | 0.9996 | 0.597 | 51.2% | 1.0009 | 1.0156 | 1.0742 | 0.9795 |
 
-The ML model and the ensemble beat the baseline in all five leagues. Poisson
-beats it in four of five: in Ligue 1, Poisson (1.0766) comes in slightly
-worse than the baseline (1.0728), and the track record page shows that too
-instead of hiding it.
+The ensemble beats the naive baseline in all five leagues on all three metrics (log-loss, Brier, accuracy). The ML model is ordinal logistic regression, which won the per-league walk-forward comparison in all five leagues. Honest note: implied odds still beat the ensemble in all five leagues on all three metrics — the market is still ahead of the model, and the track record page shows that instead of hiding it. Full per-model numbers live in `data/params_*.json` (`walkforward`).
 
 Every prediction goes into a per-league ledger and gets scored as results
 come in. The ledger is still young, so the long-run scored numbers are
@@ -55,11 +52,18 @@ CI needs one repo secret: `API_FOOTBALL_KEY` (European fixture accumulation,
 
 ## How the models work
 
-- Per-league Poisson goal regressions on shift(1)-lagged team features (no
+- Dixon-Coles Poisson goal regressions on shift(1)-lagged team features (no
   leakage), converted to 1X2 through a scoreline matrix.
-- XGBoost / LightGBM on the same features; the better walk-forward log-loss
-  wins per league.
-- The headline probability is the plain mean of the two.
+- Ordinal logistic regression on the same features; it won the per-league
+  walk-forward log-loss comparison in all five leagues under calibration
+  v2026-12-02 (XGBoost / LightGBM variants are evaluated too — see
+  `walkforward` in `data/params_*.json`).
+- The headline probability is a log-pool of the Poisson and ML models, with
+  weights fit per league.
+- Features (logic `8c5ab17517f1`): Elo and PI ratings, opponent-adjusted
+  attack/defence, and shots/corners form, all shift(1)-lagged.
+- Calibration v2026-12-02; top-scorer probabilities in
+  `data/scorer_probs.csv`.
 - Every refresh refits on the full history with exponential recency weighting
   (half-life 180 days).
 
