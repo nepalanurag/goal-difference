@@ -2,7 +2,7 @@
  "league": "bundesliga",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-03T16:24:42.107749+00:00",
+ "fetched_at": "2026-12-04T21:54:32.492063+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Augsburg": {
@@ -89,7 +89,7 @@
      "assists": 0,
      "reason": "Other",
      "news": "Other",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -150,7 +150,7 @@
      "assists": 7,
      "reason": "Ankle",
      "news": "Ankle",
-     "expected_return": null,
+     "expected_return": "2027-03-06",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
@@ -214,6 +214,42 @@
     }
    ],
    "doubtful": [
+    {
+     "player": "Dayot Upamecano",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 10,
+     "goals": 3,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 820
+    },
+    {
+     "player": "Jonas Urbig",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "GK",
+     "matches": 7,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Head",
+     "news": "Head",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 516
+    },
     {
      "player": "Konrad Laimer",
      "bucket": "doubtful",
@@ -305,9 +341,9 @@
     }
    ],
    "key_absences": 2,
-   "doubtful_absences": 1,
+   "doubtful_absences": 3,
    "drag_att": 0.1224,
-   "drag_def": 0.0991
+   "drag_def": 0.1468
   },
   "Dortmund": {
    "out": [
@@ -373,9 +409,9 @@
      "matches": 9,
      "goals": 0,
      "assists": 3,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
+     "reason": "Knock",
+     "news": "Knock",
+     "expected_return": "2026-12-08",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -429,6 +465,42 @@
    ],
    "doubtful": [
     {
+     "player": "Ritsu Doan",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 10,
+     "goals": 0,
+     "assists": 1,
+     "reason": "Ankle",
+     "news": "Ankle",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 820
+    },
+    {
+     "player": "Robin Koch",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 11,
+     "goals": 0,
+     "assists": 2,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 902
+    },
+    {
      "player": "Jessic Ngankam",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -444,12 +516,29 @@
      "sources": [
       "SportsGambler"
      ]
+    },
+    {
+     "player": "Oscar Hoejlund",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 4,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 0,
-   "drag_att": 0.0,
-   "drag_def": 0.0
+   "doubtful_absences": 2,
+   "drag_att": 0.023,
+   "drag_def": 0.0265
   },
   "Elversberg": {
    "out": [
@@ -515,6 +604,24 @@
       "SportsGambler"
      ],
      "minutes": 424
+    },
+    {
+     "player": "Joel Schmied",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 8,
+     "goals": 0,
+     "assists": 1,
+     "reason": "Muscle",
+     "news": "Muscle",
+     "expected_return": "2027-01-08",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 482
     },
     {
      "player": "Jusuf Gazibegovic",
@@ -609,7 +716,7 @@
    "key_absences": 0,
    "doubtful_absences": 0,
    "drag_att": 0.0361,
-   "drag_def": 0.0
+   "drag_def": 0.0299
   },
   "Freiburg": {
    "out": [
@@ -650,6 +757,24 @@
    ],
    "doubtful": [
     {
+     "player": "Derry Scherhant",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 11,
+     "goals": 2,
+     "assists": 4,
+     "reason": "Foot",
+     "news": "Foot",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 902
+    },
+    {
      "player": "Karl Steinmann",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -668,8 +793,8 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 0,
-   "drag_att": 0.0,
+   "doubtful_absences": 1,
+   "drag_att": 0.0307,
    "drag_def": 0.0
   },
   "Hamburg": {
@@ -704,7 +829,7 @@
      "assists": 1,
      "reason": "Calf",
      "news": "Calf",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -740,7 +865,7 @@
      "assists": 1,
      "reason": "Ankle",
      "news": "Ankle",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -776,7 +901,7 @@
      "assists": 0,
      "reason": "Hip",
      "news": "Hip",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -794,7 +919,7 @@
      "assists": 0,
      "reason": "Other",
      "news": "Other",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -981,7 +1106,26 @@
    "drag_def": 0.1044
   },
   "Leverkusen": {
-   "out": [],
+   "out": [
+    {
+     "player": "Facundo Medina",
+     "bucket": "out",
+     "kind": "suspended",
+     "position": "DEF",
+     "matches": 10,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Red card (direct)",
+     "news": "Red card (direct)",
+     "expected_return": "2027-01-24",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 762
+    }
+   ],
    "doubtful": [
     {
      "player": "Abdoulaye Faye",
@@ -1044,7 +1188,7 @@
      "assists": 0,
      "reason": "Other",
      "news": "Other",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -1089,10 +1233,10 @@
      "minutes": 226
     }
    ],
-   "key_absences": 0,
+   "key_absences": 1,
    "doubtful_absences": 0,
    "drag_att": 0.0059,
-   "drag_def": 0.0065
+   "drag_def": 0.0486
   },
   "M'gladbach": {
    "out": [
@@ -1223,7 +1367,7 @@
      "assists": 1,
      "reason": "Ankle",
      "news": "Ankle",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -1277,23 +1421,6 @@
    "out": [],
    "doubtful": [
     {
-     "player": "Marcel Hoffmeier",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2026-12-04",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "N. Awortwie-Grant",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1309,24 +1436,6 @@
      "sources": [
       "SportsGambler"
      ]
-    },
-    {
-     "player": "Oliver Batista Meier",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 3,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Knee",
-     "news": "Knee",
-     "expected_return": "2026-12-04",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 72
     },
     {
      "player": "Timur Gayret",
@@ -1348,7 +1457,7 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0012,
+   "drag_att": 0.0,
    "drag_def": 0.0
   },
   "RB Leipzig": {
@@ -1585,6 +1694,24 @@
   "Stuttgart": {
    "out": [
     {
+     "player": "Jeff Chabot",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 11,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": "2027-01-08",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 844
+    },
+    {
      "player": "Jeremy Arevalo",
      "bucket": "out",
      "kind": "injured",
@@ -1621,10 +1748,10 @@
      ]
     }
    ],
-   "key_absences": 0,
+   "key_absences": 1,
    "doubtful_absences": 0,
    "drag_att": 0.0107,
-   "drag_def": 0.0
+   "drag_def": 0.0545
   },
   "Union Berlin": {
    "out": [
@@ -1807,7 +1934,7 @@
      "assists": 0,
      "reason": "Muscle",
      "news": "Muscle",
-     "expected_return": "2026-12-05",
+     "expected_return": null,
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -1878,7 +2005,7 @@
      "assists": 6,
      "reason": "Calf",
      "news": "Calf",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -1895,6 +2022,23 @@
      "assists": 0,
      "reason": "Other",
      "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "Niklas Stark",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Illness",
+     "news": "Illness",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,

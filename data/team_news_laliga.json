@@ -2,7 +2,7 @@
  "league": "laliga",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-03T16:24:41.485537+00:00",
+ "fetched_at": "2026-12-04T21:54:32.384014+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Alaves": {
@@ -23,6 +23,24 @@
      "sources": [
       "SportsGambler"
      ]
+    },
+    {
+     "player": "Hugo Novoa",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 4,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Hamstring",
+     "news": "Hamstring",
+     "expected_return": "2026-12-26",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 96
     },
     {
      "player": "Mikel Rodriguez",
@@ -61,30 +79,12 @@
       "SportsGambler"
      ],
      "minutes": 260
-    },
-    {
-     "player": "Hugo Novoa",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 4,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 96
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
    "drag_att": 0.0147,
-   "drag_def": 0.0022
+   "drag_def": 0.0044
   },
   "Ath Bilbao": {
    "out": [
@@ -340,6 +340,24 @@
      "minutes": 868
     },
     {
+     "player": "Lamine Yamal",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "FWD",
+     "matches": 15,
+     "goals": 12,
+     "assists": 11,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": "2027-01-09",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1230
+    },
+    {
      "player": "Roony Bardghji",
      "bucket": "out",
      "kind": "injured",
@@ -359,6 +377,24 @@
    ],
    "doubtful": [
     {
+     "player": "Andreas Christensen",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 9,
+     "goals": 0,
+     "assists": 1,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 448
+    },
+    {
      "player": "Frenkie de Jong",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -375,6 +411,24 @@
       "SportsGambler"
      ],
      "minutes": 294
+    },
+    {
+     "player": "Jules Kounde",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 9,
+     "goals": 1,
+     "assists": 1,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 448
     },
     {
      "player": "Marc Bernal",
@@ -395,10 +449,10 @@
      "minutes": 554
     }
    ],
-   "key_absences": 1,
+   "key_absences": 2,
    "doubtful_absences": 0,
-   "drag_att": 0.0643,
-   "drag_def": 0.0
+   "drag_att": 0.1449,
+   "drag_def": 0.021
   },
   "Betis": {
    "out": [
@@ -504,6 +558,41 @@
    ],
    "doubtful": [
     {
+     "player": "Borja Iglesias",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 4,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 96
+    },
+    {
+     "player": "Carlos Dotor",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 12,
+     "goals": 2,
+     "assists": 0,
+     "reason": "Hamstring",
+     "news": "Hamstring",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
      "player": "Hugo Gonzalez",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -520,6 +609,24 @@
       "SportsGambler"
      ],
      "minutes": 516
+    },
+    {
+     "player": "Iago Aspas",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 12,
+     "goals": 1,
+     "assists": 1,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 462
     },
     {
      "player": "Miguel Roman",
@@ -542,7 +649,7 @@
    ],
    "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0734,
+   "drag_att": 0.1149,
    "drag_def": 0.044
   },
   "Elche": {
@@ -609,24 +716,6 @@
   },
   "Espanyol": {
    "out": [
-    {
-     "player": "Clemens Riedel",
-     "bucket": "out",
-     "kind": "suspended",
-     "position": "DEF",
-     "matches": 9,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Yellow cards",
-     "news": "Yellow cards",
-     "expected_return": "2026-12-04",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 622
-    },
     {
      "player": "Pol Lozano",
      "bucket": "out",
@@ -699,10 +788,10 @@
      ]
     }
    ],
-   "key_absences": 2,
+   "key_absences": 1,
    "doubtful_absences": 0,
    "drag_att": 0.0483,
-   "drag_def": 0.0342
+   "drag_def": 0.0
   },
   "Getafe": {
    "out": [
@@ -803,6 +892,23 @@
       "SportsGambler"
      ],
      "minutes": 434
+    },
+    {
+     "player": "Noe Carrillo",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     }
    ],
    "key_absences": 0,
@@ -1190,11 +1296,30 @@
      ]
     }
    ],
-   "doubtful": [],
+   "doubtful": [
+    {
+     "player": "Ibrahima Konate",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 13,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Lower leg",
+     "news": "Lower leg",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1066
+    }
+   ],
    "key_absences": 1,
-   "doubtful_absences": 0,
+   "doubtful_absences": 1,
    "drag_att": 0.0636,
-   "drag_def": 0.0
+   "drag_def": 0.0239
   },
   "Real Sociedad": {
    "out": [
@@ -1237,6 +1362,24 @@
      "minutes": 728
     },
     {
+     "player": "Orri Oskarsson",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 12,
+     "goals": 4,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 752
+    },
+    {
      "player": "Yangel Herrera",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1256,8 +1399,8 @@
     }
    ],
    "key_absences": 1,
-   "doubtful_absences": 1,
-   "drag_att": 0.0306,
+   "doubtful_absences": 2,
+   "drag_att": 0.051,
    "drag_def": 0.0426
   },
   "Santander": {
@@ -1317,10 +1460,29 @@
      "minutes": 226
     }
    ],
-   "doubtful": [],
+   "doubtful": [
+    {
+     "player": "Pablo Garcia",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 13,
+     "goals": 4,
+     "assists": 0,
+     "reason": "Hamstring",
+     "news": "Hamstring",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 414
+    }
+   ],
    "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0301,
+   "drag_att": 0.0483,
    "drag_def": 0.0407
   },
   "Sevilla": {
@@ -1462,6 +1624,24 @@
    ],
    "doubtful": [
     {
+     "player": "Aliou Dieng",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 7,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Hamstring",
+     "news": "Hamstring",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 284
+    },
+    {
      "player": "Diego Lopez",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1516,7 +1696,7 @@
    ],
    "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.028,
+   "drag_att": 0.0324,
    "drag_def": 0.0122
   },
   "Villarreal": {
@@ -1551,7 +1731,7 @@
      "assists": 1,
      "reason": "Knee",
      "news": "Knee",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [

@@ -2,7 +2,7 @@
  "league": "ligue1",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-03T16:24:43.235351+00:00",
+ "fetched_at": "2026-12-04T21:54:32.638379+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Angers": {
@@ -28,6 +28,24 @@
    ],
    "doubtful": [
     {
+     "player": "Jordan Lefort",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 10,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Groin",
+     "news": "Groin",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 820
+    },
+    {
      "player": "Melvin Zinga",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -46,9 +64,9 @@
     }
    ],
    "key_absences": 1,
-   "doubtful_absences": 0,
+   "doubtful_absences": 1,
    "drag_att": 0.0317,
-   "drag_def": 0.0
+   "drag_def": 0.022
   },
   "Auxerre": {
    "out": [
@@ -62,7 +80,7 @@
      "assists": 0,
      "reason": "Red card (direct)",
      "news": "Red card (direct)",
-     "expected_return": "2026-12-11",
+     "expected_return": "2027-01-02",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
@@ -257,7 +275,7 @@
      "assists": 0,
      "reason": "Red card (direct)",
      "news": "Red card (direct)",
-     "expected_return": "2026-12-12",
+     "expected_return": "2027-01-03",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
@@ -284,6 +302,24 @@
     }
    ],
    "doubtful": [
+    {
+     "player": "Rayan Fofana",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 10,
+     "goals": 2,
+     "assists": 1,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 530
+    },
     {
      "player": "Simon Ebonog",
      "bucket": "doubtful",
@@ -339,8 +375,8 @@
     }
    ],
    "key_absences": 3,
-   "doubtful_absences": 1,
-   "drag_att": 0.142,
+   "doubtful_absences": 2,
+   "drag_att": 0.1702,
    "drag_def": 0.0154
   },
   "Le Mans": {
@@ -1061,7 +1097,7 @@
      "assists": 1,
      "reason": "Cruciate ligame",
      "news": "Cruciate ligame",
-     "expected_return": null,
+     "expected_return": "2027-07-17",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
@@ -1089,6 +1125,24 @@
     }
    ],
    "doubtful": [
+    {
+     "player": "Fabian Ruiz",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 9,
+     "goals": 0,
+     "assists": 2,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 564
+    },
     {
      "player": "Alessandro Longoni",
      "bucket": "doubtful",
@@ -1126,8 +1180,8 @@
     }
    ],
    "key_absences": 1,
-   "doubtful_absences": 0,
-   "drag_att": 0.063,
+   "doubtful_absences": 1,
+   "drag_att": 0.078,
    "drag_def": 0.0085
   },
   "Rennes": {
@@ -1233,6 +1287,24 @@
     }
    ],
    "doubtful": [
+    {
+     "player": "Genesis Antwi",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 9,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Hamstring",
+     "news": "Hamstring",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 738
+    },
     {
      "player": "Jeyland Mitchell",
      "bucket": "doubtful",
@@ -1358,9 +1430,9 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 2,
+   "doubtful_absences": 3,
    "drag_att": 0.0214,
-   "drag_def": 0.0371
+   "drag_def": 0.0604
   },
   "Toulouse": {
    "out": [

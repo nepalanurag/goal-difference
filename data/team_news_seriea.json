@@ -2,11 +2,29 @@
  "league": "seriea",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-03T16:24:42.619131+00:00",
+ "fetched_at": "2026-12-04T21:54:32.600713+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Atalanta": {
    "out": [
+    {
+     "player": "Marco Carnesecchi",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "GK",
+     "matches": 11,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": "2027-01-05",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 902
+    },
     {
      "player": "Isak Hien",
      "bucket": "out",
@@ -26,24 +44,6 @@
     }
    ],
    "doubtful": [
-    {
-     "player": "Marco Carnesecchi",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "GK",
-     "matches": 11,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Knee",
-     "news": "Knee",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 902
-    },
     {
      "player": "Giacomo Raspadori",
      "bucket": "doubtful",
@@ -72,7 +72,7 @@
      "assists": 0,
      "reason": "Thigh",
      "news": "Thigh",
-     "expected_return": null,
+     "expected_return": "2026-12-06",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -81,10 +81,10 @@
      "minutes": 328
     }
    ],
-   "key_absences": 0,
-   "doubtful_absences": 1,
+   "key_absences": 1,
+   "doubtful_absences": 0,
    "drag_att": 0.0066,
-   "drag_def": 0.0413
+   "drag_def": 0.0729
   },
   "Bologna": {
    "out": [
@@ -126,42 +126,6 @@
    ],
    "doubtful": [
     {
-     "player": "Juan Miranda",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 10,
-     "goals": 0,
-     "assists": 5,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2026-12-04",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 704
-    },
-    {
-     "player": "Lorenzo De Silvestri",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 1,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Calf",
-     "news": "Calf",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 24
-    },
-    {
      "player": "Oussama El Azzouzi",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -171,7 +135,7 @@
      "assists": 0,
      "reason": "Thigh",
      "news": "Thigh",
-     "expected_return": "2026-12-04",
+     "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -198,9 +162,9 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 1,
+   "doubtful_absences": 0,
    "drag_att": 0.0021,
-   "drag_def": 0.0347
+   "drag_def": 0.0158
   },
   "Cagliari": {
    "out": [
@@ -330,7 +294,7 @@
      "assists": 0,
      "reason": "Knee",
      "news": "Knee",
-     "expected_return": "2027-01-02",
+     "expected_return": "2027-01-03",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -376,7 +340,7 @@
      "assists": 0,
      "reason": "Other",
      "news": "Other",
-     "expected_return": "2026-12-20",
+     "expected_return": "2026-12-13",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
@@ -418,6 +382,24 @@
       "SportsGambler"
      ],
      "minutes": 434
+    },
+    {
+     "player": "Marin Pongracic",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 5,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": "2026-12-20",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 294
     }
    ],
    "doubtful": [
@@ -431,31 +413,13 @@
      "assists": 0,
      "reason": "Calf",
      "news": "Calf",
-     "expected_return": null,
+     "expected_return": "2026-12-07",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
       "SportsGambler"
      ],
      "minutes": 1066
-    },
-    {
-     "player": "Marin Pongracic",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 5,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2026-12-07",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 294
     },
     {
      "player": "Moise Kean",
@@ -495,7 +459,7 @@
    "key_absences": 1,
    "doubtful_absences": 1,
    "drag_att": 0.0081,
-   "drag_def": 0.1007
+   "drag_def": 0.1083
   },
   "Frosinone": {
    "out": [],
@@ -554,7 +518,7 @@
      "assists": 0,
      "reason": "Other",
      "news": "Other",
-     "expected_return": null,
+     "expected_return": "2027-01-02",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -609,7 +573,7 @@
      "assists": 0,
      "reason": "Illness",
      "news": "Illness",
-     "expected_return": "2026-12-06",
+     "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -624,6 +588,24 @@
   },
   "Inter": {
    "out": [
+    {
+     "player": "Alessandro Bastoni",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 11,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": "2026-12-18",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 902
+    },
     {
      "player": "Hakan Calhanoglu",
      "bucket": "out",
@@ -645,24 +627,6 @@
    ],
    "doubtful": [
     {
-     "player": "Alessandro Bastoni",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 11,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 902
-    },
-    {
      "player": "Josep Martinez",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -672,7 +636,7 @@
      "assists": 0,
      "reason": "Thigh",
      "news": "Thigh",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -699,10 +663,10 @@
      "minutes": 298
     }
    ],
-   "key_absences": 0,
-   "doubtful_absences": 2,
+   "key_absences": 1,
+   "doubtful_absences": 1,
    "drag_att": 0.0411,
-   "drag_def": 0.0519
+   "drag_def": 0.0768
   },
   "Juventus": {
    "out": [
@@ -741,6 +705,24 @@
       "SportsGambler"
      ],
      "minutes": 1066
+    },
+    {
+     "player": "Juan Cabal",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 6,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Groin",
+     "news": "Groin",
+     "expected_return": "2027-02-05",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 318
     },
     {
      "player": "K. Thuram-Ulien",
@@ -794,44 +776,9 @@
       "SportsGambler"
      ],
      "minutes": 246
-    },
-    {
-     "player": "Nico Gonzalez",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 6,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": null,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 434
     }
    ],
    "doubtful": [
-    {
-     "player": "Arkadiusz Milik",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
     {
      "player": "Ikoma Lois Openda",
      "bucket": "doubtful",
@@ -852,8 +799,8 @@
    ],
    "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0903,
-   "drag_def": 0.056
+   "drag_att": 0.0708,
+   "drag_def": 0.0727
   },
   "Lazio": {
    "out": [
@@ -1038,7 +985,7 @@
      "assists": 1,
      "reason": "Other",
      "news": "Other",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -1172,7 +1119,7 @@
      "assists": 2,
      "reason": "Thigh",
      "news": "Thigh",
-     "expected_return": null,
+     "expected_return": "2026-12-06",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -1190,7 +1137,7 @@
      "assists": 1,
      "reason": "Illness",
      "news": "Illness",
-     "expected_return": null,
+     "expected_return": "2026-12-06",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -1208,7 +1155,7 @@
      "assists": 0,
      "reason": "Other",
      "news": "Other",
-     "expected_return": null,
+     "expected_return": "2026-12-06",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -1337,6 +1284,40 @@
       "SportsGambler"
      ],
      "minutes": 424
+    },
+    {
+     "player": "Cyril Ngonge",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "FWD",
+     "matches": 4,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2026-12-14",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "Michael Folorunsho",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "MID",
+     "matches": 7,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Calf",
+     "news": "Calf",
+     "expected_return": "2026-12-14",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     }
    ],
    "doubtful": [
@@ -1350,7 +1331,7 @@
      "assists": 2,
      "reason": "Thigh",
      "news": "Thigh",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -1368,7 +1349,7 @@
      "assists": 1,
      "reason": "Muscle",
      "news": "Muscle",
-     "expected_return": null,
+     "expected_return": "2026-12-05",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -1430,33 +1411,16 @@
      "minutes": 212
     },
     {
-     "player": "Cyril Ngonge",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 4,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
-     "player": "Michael Folorunsho",
+     "player": "Jesper Lindstroem",
      "bucket": "doubtful",
      "kind": "doubtful",
      "position": "MID",
-     "matches": 7,
+     "matches": 0,
      "goals": 0,
      "assists": 0,
-     "reason": "Calf",
-     "news": "Calf",
-     "expected_return": "2026-12-05",
+     "reason": "Hamstring",
+     "news": "Hamstring",
+     "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -1466,7 +1430,7 @@
    ],
    "key_absences": 1,
    "doubtful_absences": 2,
-   "drag_att": 0.1028,
+   "drag_att": 0.1171,
    "drag_def": 0.0436
   },
   "Parma": {
@@ -1592,24 +1556,6 @@
    ],
    "doubtful": [
     {
-     "player": "Donyell Malen",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 12,
-     "goals": 13,
-     "assists": 3,
-     "reason": "Foot",
-     "news": "Foot",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 926
-    },
-    {
      "player": "Devis Vasquez",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1646,8 +1592,8 @@
     }
    ],
    "key_absences": 1,
-   "doubtful_absences": 1,
-   "drag_att": 0.04,
+   "doubtful_absences": 0,
+   "drag_att": 0.0,
    "drag_def": 0.0634
   },
   "Sassuolo": {
@@ -1705,21 +1651,22 @@
      "minutes": 574
     },
     {
-     "player": "Yeferson Paz",
+     "player": "Vasilije Adzic",
      "bucket": "out",
      "kind": "injured",
-     "position": "DEF",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Cruciate ligame",
-     "news": "Cruciate ligame",
-     "expected_return": null,
+     "position": "MID",
+     "matches": 9,
+     "goals": 3,
+     "assists": 1,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": "2027-06-05",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
-     ]
+     ],
+     "minutes": 564
     }
    ],
    "doubtful": [
@@ -1739,47 +1686,11 @@
      "sources": [
       "SportsGambler"
      ]
-    },
-    {
-     "player": "Laurs Skjellerup",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 1,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 24
-    },
-    {
-     "player": "Vasilije Adzic",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 9,
-     "goals": 3,
-     "assists": 1,
-     "reason": "Knee",
-     "news": "Knee",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 564
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0472,
+   "drag_att": 0.0739,
    "drag_def": 0.0
   },
   "Torino": {
@@ -1883,22 +1794,22 @@
      "minutes": 1066
     },
     {
-     "player": "Keinan Davis",
+     "player": "Jakub Piotrowski",
      "bucket": "out",
      "kind": "injured",
-     "position": "FWD",
-     "matches": 10,
-     "goals": 0,
-     "assists": 2,
+     "position": "MID",
+     "matches": 9,
+     "goals": 1,
+     "assists": 0,
      "reason": "Other",
      "news": "Other",
-     "expected_return": "2026-12-11",
+     "expected_return": "2027-01-07",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 762
+     "minutes": 564
     },
     {
      "player": "Idrissa Gueye",
@@ -1974,22 +1885,22 @@
    ],
    "doubtful": [
     {
-     "player": "Jakub Piotrowski",
+     "player": "Keinan Davis",
      "bucket": "doubtful",
      "kind": "doubtful",
-     "position": "MID",
-     "matches": 9,
-     "goals": 1,
-     "assists": 0,
+     "position": "FWD",
+     "matches": 10,
+     "goals": 0,
+     "assists": 2,
      "reason": "Other",
      "news": "Other",
-     "expected_return": null,
+     "expected_return": "2026-12-11",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 564
+     "minutes": 762
     },
     {
      "player": "Enzo Ebosse",
@@ -2001,7 +1912,7 @@
      "assists": 0,
      "reason": "Ankle",
      "news": "Ankle",
-     "expected_return": null,
+     "expected_return": "2026-12-06",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -2012,7 +1923,7 @@
    ],
    "key_absences": 2,
    "doubtful_absences": 1,
-   "drag_att": 0.16,
+   "drag_att": 0.1521,
    "drag_def": 0.0478
   },
   "Venezia": {
