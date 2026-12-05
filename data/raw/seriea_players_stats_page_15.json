@@ -640,22 +640,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Ground Duels won",
-     "statsLabel": "Ground Duels won",
-     "statsLabelAbbreviation": null,
-     "statsValue": 2,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Aerial Duels lost",
-     "statsLabel": "Aerial Duels lost",
-     "statsLabelAbbreviation": null,
-     "statsValue": 5,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "Total Red Cards",
      "statsLabel": "Total Red Cards",
      "statsLabelAbbreviation": null,
@@ -672,10 +656,10 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Duels lost",
-     "statsLabel": "Duels lost",
+     "statsId": "Ground Duels won",
+     "statsLabel": "Ground Duels won",
      "statsLabelAbbreviation": null,
-     "statsValue": 16,
+     "statsValue": 2,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -696,10 +680,18 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Unsuccessful Crosses & Corners",
-     "statsLabel": "Unsuccessful Crosses & Corners",
+     "statsId": "Aerial Duels lost",
+     "statsLabel": "Aerial Duels lost",
      "statsLabelAbbreviation": null,
-     "statsValue": 8,
+     "statsValue": 5,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Successful Crosses open play",
+     "statsLabel": "Successful Crosses open play",
+     "statsLabelAbbreviation": null,
+     "statsValue": 1,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -708,6 +700,14 @@
      "statsLabel": "Recoveries",
      "statsLabelAbbreviation": null,
      "statsValue": 4,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Duels lost",
+     "statsLabel": "Duels lost",
+     "statsLabelAbbreviation": null,
+     "statsValue": 16,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -748,6 +748,14 @@
      "statsLabel": "Duels won",
      "statsLabelAbbreviation": null,
      "statsValue": 5,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Unsuccessful Crosses & Corners",
+     "statsLabel": "Unsuccessful Crosses & Corners",
+     "statsLabelAbbreviation": null,
+     "statsValue": 8,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -804,14 +812,6 @@
      "statsLabel": "Ground Duels lost",
      "statsLabelAbbreviation": null,
      "statsValue": 11,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Successful Crosses open play",
-     "statsLabel": "Successful Crosses open play",
-     "statsLabelAbbreviation": null,
-     "statsValue": 1,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -1184,14 +1184,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "openPlayCrossFromLeft",
-     "statsLabel": "openPlayCrossFromLeft",
-     "statsLabelAbbreviation": null,
-     "statsValue": 8,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "defTurnover",
      "statsLabel": "defTurnover",
      "statsLabelAbbreviation": null,
@@ -1200,10 +1192,18 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "setPieceGoal",
-     "statsLabel": "setPieceGoal",
+     "statsId": "accuratePassAvg",
+     "statsLabel": "accuratePassAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 1,
+     "statsValue": 12.9,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "openPlayCrossFromLeft",
+     "statsLabel": "openPlayCrossFromLeft",
+     "statsLabelAbbreviation": null,
+     "statsValue": 8,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -1224,6 +1224,22 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "lateCrossFromRight",
+     "statsLabel": "lateCrossFromRight",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "offHalfAerialDuelsWon",
+     "statsLabel": "offHalfAerialDuelsWon",
+     "statsLabelAbbreviation": null,
+     "statsValue": 2,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "penaltyFoul",
      "statsLabel": "penaltyFoul",
      "statsLabelAbbreviation": null,
@@ -1236,6 +1252,14 @@
      "statsLabel": "shotsFailed",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "setPieceGoal",
+     "statsLabel": "setPieceGoal",
+     "statsLabelAbbreviation": null,
+     "statsValue": 1,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -1402,14 +1426,6 @@
     {
      "statsId": "freeKickDanger",
      "statsLabel": "freeKickDanger",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "lateCrossFromRight",
-     "statsLabel": "lateCrossFromRight",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -1676,14 +1692,6 @@
      "statsLabel": "offHalfBackwardPass",
      "statsLabelAbbreviation": null,
      "statsValue": 8,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "offHalfAerialDuelsWon",
-     "statsLabel": "offHalfAerialDuelsWon",
-     "statsLabelAbbreviation": null,
-     "statsValue": 2,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -2396,14 +2404,6 @@
      "statsLabel": "defHalfGroundDuelsWonPerc",
      "statsLabelAbbreviation": null,
      "statsValue": 25,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "accuratePassAvg",
-     "statsLabel": "accuratePassAvg",
-     "statsLabelAbbreviation": null,
-     "statsValue": 12.9,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -3208,6 +3208,22 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "Games Played",
+     "statsLabel": "Games Played",
+     "statsLabelAbbreviation": null,
+     "statsValue": 8,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Substitute Off",
+     "statsLabel": "Substitute Off",
+     "statsLabelAbbreviation": null,
+     "statsValue": 2,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "Set Piece Goals",
      "statsLabel": "Set Piece Goals",
      "statsLabelAbbreviation": null,
@@ -3584,22 +3600,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Substitute Off",
-     "statsLabel": "Substitute Off",
-     "statsLabelAbbreviation": null,
-     "statsValue": 2,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Games Played",
-     "statsLabel": "Games Played",
-     "statsLabelAbbreviation": null,
-     "statsValue": 8,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "Time Played",
      "statsLabel": "Time Played",
      "statsLabelAbbreviation": null,
@@ -3752,18 +3752,18 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "totalShotsAvg",
-     "statsLabel": "totalShotsAvg",
+     "statsId": "accurateDefHalfBackwardPass",
+     "statsLabel": "accurateDefHalfBackwardPass",
      "statsLabelAbbreviation": null,
-     "statsValue": 2.44,
+     "statsValue": 7,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "offHalfGroundDuelsWon",
-     "statsLabel": "offHalfGroundDuelsWon",
+     "statsId": "totalShotsAvg",
+     "statsLabel": "totalShotsAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 2,
+     "statsValue": 2.44,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -3816,6 +3816,22 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "setPieceGoal",
+     "statsLabel": "setPieceGoal",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "accurateOffThirdHorizPass",
+     "statsLabel": "accurateOffThirdHorizPass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 4,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "accurateOpenPlayCrossFromLeft",
      "statsLabel": "accurateOpenPlayCrossFromLeft",
      "statsLabelAbbreviation": null,
@@ -3824,10 +3840,10 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "freeKickPass",
-     "statsLabel": "freeKickPass",
+     "statsId": "setPieceCross",
+     "statsLabel": "setPieceCross",
      "statsLabelAbbreviation": null,
-     "statsValue": 1,
+     "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -3840,14 +3856,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "totalShotsLeft",
-     "statsLabel": "totalShotsLeft",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "accurateDefHalfHorizPass",
      "statsLabel": "accurateDefHalfHorizPass",
      "statsLabelAbbreviation": null,
@@ -3856,18 +3864,18 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "offHalfBallActions",
-     "statsLabel": "offHalfBallActions",
+     "statsId": "freeKickDanger",
+     "statsLabel": "freeKickDanger",
      "statsLabelAbbreviation": null,
-     "statsValue": 46,
+     "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "totalDribblingAvg",
-     "statsLabel": "totalDribblingAvg",
+     "statsId": "offHalfBallActions",
+     "statsLabel": "offHalfBallActions",
      "statsLabelAbbreviation": null,
-     "statsValue": 1.53,
+     "statsValue": 46,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -3928,14 +3936,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "accurateDefHalfBackwardPass",
-     "statsLabel": "accurateDefHalfBackwardPass",
-     "statsLabelAbbreviation": null,
-     "statsValue": 7,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "smartPass",
      "statsLabel": "smartPass",
      "statsLabelAbbreviation": null,
@@ -3960,6 +3960,14 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "freeKickPass",
+     "statsLabel": "freeKickPass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 1,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "openPlayCross",
      "statsLabel": "openPlayCross",
      "statsLabelAbbreviation": null,
@@ -3968,10 +3976,42 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "totalShotsLeft",
+     "statsLabel": "totalShotsLeft",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "accurateOffHalfBackwardPass",
      "statsLabel": "accurateOffHalfBackwardPass",
      "statsLabelAbbreviation": null,
      "statsValue": 5,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "offTurnover",
+     "statsLabel": "offTurnover",
+     "statsLabelAbbreviation": null,
+     "statsValue": 23,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "offHalfGroundDuelsWonPerc",
+     "statsLabel": "offHalfGroundDuelsWonPerc",
+     "statsLabelAbbreviation": null,
+     "statsValue": 11.11,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "totalDribblingAvg",
+     "statsLabel": "totalDribblingAvg",
+     "statsLabelAbbreviation": null,
+     "statsValue": 1.53,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -4048,6 +4088,14 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "offThirdBallActions",
+     "statsLabel": "offThirdBallActions",
+     "statsLabelAbbreviation": null,
+     "statsValue": 35,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "accurateEarlyCrossFromRight",
      "statsLabel": "accurateEarlyCrossFromRight",
      "statsLabelAbbreviation": null,
@@ -4112,18 +4160,18 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "setPieceCross",
-     "statsLabel": "setPieceCross",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "offRecovery",
      "statsLabel": "offRecovery",
      "statsLabelAbbreviation": null,
      "statsValue": 2,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "openPlayShots",
+     "statsLabel": "openPlayShots",
+     "statsLabelAbbreviation": null,
+     "statsValue": 8,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -4232,6 +4280,14 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "offHalfGroundDuelsWon",
+     "statsLabel": "offHalfGroundDuelsWon",
+     "statsLabelAbbreviation": null,
+     "statsValue": 2,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "horizPass",
      "statsLabel": "horizPass",
      "statsLabelAbbreviation": null,
@@ -4268,14 +4324,6 @@
      "statsLabel": "defHalfTotalDuelsWonPerc",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "accurateOffThirdHorizPass",
-     "statsLabel": "accurateOffThirdHorizPass",
-     "statsLabelAbbreviation": null,
-     "statsValue": 4,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -4520,14 +4568,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "offHalfGroundDuelsWonPerc",
-     "statsLabel": "offHalfGroundDuelsWonPerc",
-     "statsLabelAbbreviation": null,
-     "statsValue": 11.11,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "accurateForwardPassPerc",
      "statsLabel": "accurateForwardPassPerc",
      "statsLabelAbbreviation": null,
@@ -4584,14 +4624,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "openPlayShots",
-     "statsLabel": "openPlayShots",
-     "statsLabelAbbreviation": null,
-     "statsValue": 8,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "offThirdHorizPass",
      "statsLabel": "offThirdHorizPass",
      "statsLabelAbbreviation": null,
@@ -4624,14 +4656,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "offThirdBallActions",
-     "statsLabel": "offThirdBallActions",
-     "statsLabelAbbreviation": null,
-     "statsValue": 35,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "cornerGoal",
      "statsLabel": "cornerGoal",
      "statsLabelAbbreviation": null,
@@ -4656,14 +4680,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "setPieceGoal",
-     "statsLabel": "setPieceGoal",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "officialPlayTime",
      "statsLabel": "officialPlayTime",
      "statsLabelAbbreviation": null,
@@ -4682,14 +4698,6 @@
     {
      "statsId": "subsInTotalGoal",
      "statsLabel": "subsInTotalGoal",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "freeKickDanger",
-     "statsLabel": "freeKickDanger",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -4884,14 +4892,6 @@
      "statsLabel": "offThirdBackwardPass",
      "statsLabelAbbreviation": null,
      "statsValue": 4,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "offTurnover",
-     "statsLabel": "offTurnover",
-     "statsLabelAbbreviation": null,
-     "statsValue": 23,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -7699,7 +7699,7 @@
      "statsId": "games-played",
      "statsLabel": "Games Played",
      "statsLabelAbbreviation": "GP",
-     "statsValue": 6,
+     "statsValue": 7,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -7707,7 +7707,7 @@
      "statsId": "minutes-played",
      "statsLabel": "Minutes Played",
      "statsLabelAbbreviation": "Mins",
-     "statsValue": 578,
+     "statsValue": 673,
      "statsUnit": "minutes",
      "statsUnitAbbreviation": "'"
     },
@@ -7819,7 +7819,7 @@
      "statsId": "accurate-pass-percentage",
      "statsLabel": "Accurate Pass Percentage",
      "statsLabelAbbreviation": "Pass%",
-     "statsValue": 77,
+     "statsValue": 78,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -7827,7 +7827,7 @@
      "statsId": "goals-conceded",
      "statsLabel": "Goals Conceded",
      "statsLabelAbbreviation": "",
-     "statsValue": 3,
+     "statsValue": 4,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -7939,7 +7939,7 @@
      "statsId": "total-distance-covered",
      "statsLabel": "Total Distance Covered",
      "statsLabelAbbreviation": "",
-     "statsValue": 30.41428,
+     "statsValue": 34.69401,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -7947,7 +7947,7 @@
      "statsId": "avg-distance-covered",
      "statsLabel": "Average Distance Covered",
      "statsLabelAbbreviation": "",
-     "statsValue": 5.06905,
+     "statsValue": 4.95629,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -7955,7 +7955,7 @@
      "statsId": "total-distance-covered-walking",
      "statsLabel": "Total Distance Covered Walking",
      "statsLabelAbbreviation": "",
-     "statsValue": 21.71852,
+     "statsValue": 24.7641,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -7963,7 +7963,7 @@
      "statsId": "average-distance-covered-walking",
      "statsLabel": "Average Distance Covered Walking",
      "statsLabelAbbreviation": "",
-     "statsValue": 3.61975,
+     "statsValue": 3.53773,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -7971,7 +7971,7 @@
      "statsId": "total-distance-covered-jogging",
      "statsLabel": "Total Distance Covered Jogging",
      "statsLabelAbbreviation": "",
-     "statsValue": 6.7287,
+     "statsValue": 7.58945,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -7979,7 +7979,7 @@
      "statsId": "average-distance-covered-jogging",
      "statsLabel": "Average Distance Covered Jogging",
      "statsLabelAbbreviation": "",
-     "statsValue": 1.12145,
+     "statsValue": 1.08421,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -7987,7 +7987,7 @@
      "statsId": "total-distance-covered-low-intensity-running",
      "statsLabel": "Total Distance Covered Low Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.89624,
+     "statsValue": 1.07099,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -7995,7 +7995,7 @@
      "statsId": "average-distance-covered-low-intensity-running",
      "statsLabel": "Average Distance Covered Low Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.14937,
+     "statsValue": 0.153,
      "statsUnit": "kilometres",
      "statsUnitAbbreviation": "km"
     },
@@ -8003,7 +8003,7 @@
      "statsId": "total-distance-covered-sprinting",
      "statsLabel": "Total Distance Covered Sprinting",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.00282,
+     "statsValue": 0.02479,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8011,7 +8011,7 @@
      "statsId": "average-distance-covered-sprinting",
      "statsLabel": "Average Distance Covered Sprinting",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.00282,
+     "statsValue": 0.01239,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8019,7 +8019,7 @@
      "statsId": "total-distance-covered-high-intensity-running",
      "statsLabel": "Total Distance Covered High Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.16123,
+     "statsValue": 0.20064,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8027,7 +8027,7 @@
      "statsId": "average-distance-covered-high-intensity-running",
      "statsLabel": "Average Distance Covered High Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.02687,
+     "statsValue": 0.02866,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8035,7 +8035,7 @@
      "statsId": "sprints",
      "statsLabel": "Sprints",
      "statsLabelAbbreviation": "",
-     "statsValue": 1,
+     "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8043,7 +8043,7 @@
      "statsId": "average-speed",
      "statsLabel": "Average Speed",
      "statsLabelAbbreviation": "",
-     "statsValue": 3.1,
+     "statsValue": 3.06,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8051,7 +8051,7 @@
      "statsId": "top-speed",
      "statsLabel": "Top Speed",
      "statsLabelAbbreviation": "",
-     "statsValue": 23.97,
+     "statsValue": 24.52,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8059,7 +8059,7 @@
      "statsId": "accurate-pass",
      "statsLabel": "Accurate pass",
      "statsLabelAbbreviation": "P",
-     "statsValue": 192,
+     "statsValue": 214,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8099,7 +8099,7 @@
      "statsId": "accurate-long-balls",
      "statsLabel": "Accurate long balls",
      "statsLabelAbbreviation": "LB",
-     "statsValue": 64,
+     "statsValue": 105,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8131,7 +8131,7 @@
      "statsId": "long-pass-attempts",
      "statsLabel": "Long Pass Attempts",
      "statsLabelAbbreviation": "",
-     "statsValue": 119,
+     "statsValue": 160,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8139,7 +8139,7 @@
      "statsId": "long-passes-successful",
      "statsLabel": "Long Passes Successful",
      "statsLabelAbbreviation": "",
-     "statsValue": 64,
+     "statsValue": 105,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8267,7 +8267,7 @@
      "statsId": "saves",
      "statsLabel": "Saves",
      "statsLabelAbbreviation": "Saves",
-     "statsValue": 18,
+     "statsValue": 20,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8283,7 +8283,7 @@
      "statsId": "long-ball-percentage",
      "statsLabel": "Long ball percentage",
      "statsLabelAbbreviation": "LB%",
-     "statsValue": 54,
+     "statsValue": 66,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8312,6 +8312,598 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "Successful Dribbles",
+     "statsLabel": "Successful Dribbles",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Ground Duels won",
+     "statsLabel": "Ground Duels won",
+     "statsLabelAbbreviation": null,
+     "statsValue": 1,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Duels",
+     "statsLabel": "Duels",
+     "statsLabelAbbreviation": null,
+     "statsValue": 5,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Goals from Inside Box",
+     "statsLabel": "Goals from Inside Box",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Unsuccessful Crosses & Corners",
+     "statsLabel": "Unsuccessful Crosses & Corners",
+     "statsLabelAbbreviation": null,
+     "statsValue": 32,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Successful Crosses and Corners",
+     "statsLabel": "Successful Crosses and Corners",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Goals Conceded",
+     "statsLabel": "Goals Conceded",
+     "statsLabelAbbreviation": null,
+     "statsValue": 4,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Unsuccessful Dribbles",
+     "statsLabel": "Unsuccessful Dribbles",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Successful Short Passes",
+     "statsLabel": "Successful Short Passes",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Through Balls",
+     "statsLabel": "Through Balls",
+     "statsLabelAbbreviation": null,
+     "statsValue": 5,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Catches",
+     "statsLabel": "Catches",
+     "statsLabelAbbreviation": null,
+     "statsValue": 14,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Aerial Duels lost",
+     "statsLabel": "Aerial Duels lost",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Successful Crosses open play",
+     "statsLabel": "Successful Crosses open play",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Penalties Taken",
+     "statsLabel": "Penalties Taken",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Games Played",
+     "statsLabel": "Games Played",
+     "statsLabelAbbreviation": null,
+     "statsValue": 7,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Offsides",
+     "statsLabel": "Offsides",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Goals from Outside Box",
+     "statsLabel": "Goals from Outside Box",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Penalty Goals",
+     "statsLabel": "Penalty Goals",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Successful Passes Opposition Half",
+     "statsLabel": "Successful Passes Opposition Half",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Tackles Won",
+     "statsLabel": "Tackles Won",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Penalties Conceded",
+     "statsLabel": "Penalties Conceded",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Yellow Cards",
+     "statsLabel": "Yellow Cards",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Total Successful Passes ( Excl Crosses & Corners )",
+     "statsLabel": "Total Successful Passes ( Excl Crosses & Corners )",
+     "statsLabelAbbreviation": null,
+     "statsValue": 214,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Left Foot Goals",
+     "statsLabel": "Left Foot Goals",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Right Foot Goals",
+     "statsLabel": "Right Foot Goals",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Blocked Shots",
+     "statsLabel": "Blocked Shots",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Red Card - 2nd Yellow",
+     "statsLabel": "Red Card - 2nd Yellow",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Aerial Duels",
+     "statsLabel": "Aerial Duels",
+     "statsLabelAbbreviation": null,
+     "statsValue": 4,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Total Red Cards",
+     "statsLabel": "Total Red Cards",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Starts",
+     "statsLabel": "Starts",
+     "statsLabelAbbreviation": null,
+     "statsValue": 7,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Total Shots",
+     "statsLabel": "Total Shots",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Total Fouls Won",
+     "statsLabel": "Total Fouls Won",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Set Piece Goals",
+     "statsLabel": "Set Piece Goals",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Straight Red Cards",
+     "statsLabel": "Straight Red Cards",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Own Goal Scored",
+     "statsLabel": "Own Goal Scored",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Substitute On",
+     "statsLabel": "Substitute On",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Successful Long Passes",
+     "statsLabel": "Successful Long Passes",
+     "statsLabelAbbreviation": null,
+     "statsValue": 105,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Total Touches in Opposition Box",
+     "statsLabel": "Total Touches in Opposition Box",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Touches",
+     "statsLabel": "Touches",
+     "statsLabelAbbreviation": null,
+     "statsValue": 259,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Goals",
+     "statsLabel": "Goals",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Total Losses Of Possession",
+     "statsLabel": "Total Losses Of Possession",
+     "statsLabelAbbreviation": null,
+     "statsValue": 23,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Ground Duels",
+     "statsLabel": "Ground Duels",
+     "statsLabelAbbreviation": null,
+     "statsValue": 1,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Interceptions",
+     "statsLabel": "Interceptions",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Aerial Duels won",
+     "statsLabel": "Aerial Duels won",
+     "statsLabelAbbreviation": null,
+     "statsValue": 4,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Total Passes",
+     "statsLabel": "Total Passes",
+     "statsLabelAbbreviation": null,
+     "statsValue": 273,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Time Played",
+     "statsLabel": "Time Played",
+     "statsLabelAbbreviation": null,
+     "statsValue": 673,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Hit Woodwork",
+     "statsLabel": "Hit Woodwork",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Backward Passes",
+     "statsLabel": "Backward Passes",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Recoveries",
+     "statsLabel": "Recoveries",
+     "statsLabelAbbreviation": null,
+     "statsValue": 17,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Substitute Off",
+     "statsLabel": "Substitute Off",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Headed Goals",
+     "statsLabel": "Headed Goals",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Shots Off Target (inc woodwork)",
+     "statsLabel": "Shots Off Target (inc woodwork)",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Goal Assists",
+     "statsLabel": "Goal Assists",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Ground Duels lost",
+     "statsLabel": "Ground Duels lost",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Shots On Target ( inc goals )",
+     "statsLabel": "Shots On Target ( inc goals )",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Total Fouls Conceded",
+     "statsLabel": "Total Fouls Conceded",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Total Clearances",
+     "statsLabel": "Total Clearances",
+     "statsLabelAbbreviation": null,
+     "statsValue": 6,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Saves from Penalty",
+     "statsLabel": "Saves from Penalty",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Saves Made from Outside Box",
+     "statsLabel": "Saves Made from Outside Box",
+     "statsLabelAbbreviation": null,
+     "statsValue": 12,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Saves Made from Inside Box",
+     "statsLabel": "Saves Made from Inside Box",
+     "statsLabelAbbreviation": null,
+     "statsValue": 7,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Forward Passes",
+     "statsLabel": "Forward Passes",
+     "statsLabelAbbreviation": null,
+     "statsValue": 199,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Saves Made",
+     "statsLabel": "Saves Made",
+     "statsLabelAbbreviation": null,
+     "statsValue": 20,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Passing Accuracy",
+     "statsLabel": "Passing Accuracy",
+     "statsLabelAbbreviation": null,
+     "statsValue": 78,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Successful Passes Own Half",
+     "statsLabel": "Successful Passes Own Half",
+     "statsLabelAbbreviation": null,
+     "statsValue": 214,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Second Goal Assists",
+     "statsLabel": "Second Goal Assists",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Duels won",
+     "statsLabel": "Duels won",
+     "statsLabelAbbreviation": null,
+     "statsValue": 5,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Handballs conceded",
+     "statsLabel": "Handballs conceded",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Foul Attempted Tackle",
+     "statsLabel": "Foul Attempted Tackle",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Corners Taken (incl short corners)",
+     "statsLabel": "Corners Taken (incl short corners)",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Attempts from Set Pieces",
+     "statsLabel": "Attempts from Set Pieces",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Duels lost",
+     "statsLabel": "Duels lost",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Clean sheets",
+     "statsLabel": "Clean sheets",
+     "statsLabelAbbreviation": null,
+     "statsValue": 3,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Key Passes (Attempt Assists)",
+     "statsLabel": "Key Passes (Attempt Assists)",
+     "statsLabelAbbreviation": null,
+     "statsValue": 2,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Total Tackles",
+     "statsLabel": "Total Tackles",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "accurateLateCrossFromLeft",
      "statsLabel": "accurateLateCrossFromLeft",
      "statsLabelAbbreviation": null,
@@ -8328,18 +8920,26 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "defHalfHorizPass",
-     "statsLabel": "defHalfHorizPass",
-     "statsLabelAbbreviation": null,
-     "statsValue": 63,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "defHalfGroundDuelsWonPerc",
      "statsLabel": "defHalfGroundDuelsWonPerc",
      "statsLabelAbbreviation": null,
      "statsValue": 100,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "bigChanceSquander",
+     "statsLabel": "bigChanceSquander",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "defHalfGroundDuelsWon",
+     "statsLabel": "defHalfGroundDuelsWon",
+     "statsLabelAbbreviation": null,
+     "statsValue": 1,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8360,24 +8960,16 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "defHalfGroundDuelsWon",
-     "statsLabel": "defHalfGroundDuelsWon",
+     "statsId": "defHalfHorizPass",
+     "statsLabel": "defHalfHorizPass",
      "statsLabelAbbreviation": null,
-     "statsValue": 1,
+     "statsValue": 63,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
     {
      "statsId": "accurateOpenPlayCrossFromLeft",
      "statsLabel": "accurateOpenPlayCrossFromLeft",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "freeKickShots",
-     "statsLabel": "freeKickShots",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -8400,14 +8992,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "shotsPosts",
-     "statsLabel": "shotsPosts",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "defHalfBallsPlayed",
      "statsLabel": "defHalfBallsPlayed",
      "statsLabelAbbreviation": null,
@@ -8424,6 +9008,14 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "footClearance",
+     "statsLabel": "footClearance",
+     "statsLabelAbbreviation": null,
+     "statsValue": 4,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "shotsFailed",
      "statsLabel": "shotsFailed",
      "statsLabelAbbreviation": null,
@@ -8436,14 +9028,6 @@
      "statsLabel": "defHalfGroundDuels",
      "statsLabelAbbreviation": null,
      "statsValue": 1,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "defHalfBallActions",
-     "statsLabel": "defHalfBallActions",
-     "statsLabelAbbreviation": null,
-     "statsValue": 259,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8482,6 +9066,14 @@
     {
      "statsId": "lateCross",
      "statsLabel": "lateCross",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "freeKickShots",
+     "statsLabel": "freeKickShots",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -8560,16 +9152,24 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "offHalfPass",
-     "statsLabel": "offHalfPass",
+     "statsId": "defHalfBallActions",
+     "statsLabel": "defHalfBallActions",
      "statsLabelAbbreviation": null,
-     "statsValue": 0,
+     "statsValue": 259,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
     {
      "statsId": "offHalfBackwardPass",
      "statsLabel": "offHalfBackwardPass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "offHalfPass",
+     "statsLabel": "offHalfPass",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -8595,7 +9195,7 @@
      "statsId": "totalPassAvg",
      "statsLabel": "totalPassAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 38.64,
+     "statsValue": 36.52,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8648,6 +9248,14 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "shotsPosts",
+     "statsLabel": "shotsPosts",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "bigChanceConvert",
      "statsLabel": "bigChanceConvert",
      "statsLabelAbbreviation": null,
@@ -8691,7 +9299,7 @@
      "statsId": "totalGoalConcededAvg",
      "statsLabel": "totalGoalConcededAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 0.47,
+     "statsValue": 0.54,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8795,7 +9403,7 @@
      "statsId": "keyPassAvg",
      "statsLabel": "keyPassAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 0.31,
+     "statsValue": 0.27,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -8907,15 +9515,7 @@
      "statsId": "turnoverPerc",
      "statsLabel": "turnoverPerc",
      "statsLabelAbbreviation": null,
-     "statsValue": 8.06,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "bigChanceSquander",
-     "statsLabel": "bigChanceSquander",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
+     "statsValue": 8.42,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -9032,6 +9632,14 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "totalShotsMissed",
+     "statsLabel": "totalShotsMissed",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "shotsInsideBox",
      "statsLabel": "shotsInsideBox",
      "statsLabelAbbreviation": null,
@@ -9048,18 +9656,10 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "totalShotsMissed",
-     "statsLabel": "totalShotsMissed",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "totalBallsPlayed",
      "statsLabel": "totalBallsPlayed",
      "statsLabelAbbreviation": null,
-     "statsValue": 248,
+     "statsValue": 273,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -9144,14 +9744,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "footClearance",
-     "statsLabel": "footClearance",
-     "statsLabelAbbreviation": null,
-     "statsValue": 4,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "totalCrossAvg",
      "statsLabel": "totalCrossAvg",
      "statsLabelAbbreviation": null,
@@ -9200,16 +9792,16 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "penaltyFoul",
-     "statsLabel": "penaltyFoul",
+     "statsId": "offThirdBallActions",
+     "statsLabel": "offThirdBallActions",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "offThirdBallActions",
-     "statsLabel": "offThirdBallActions",
+     "statsId": "penaltyFoul",
+     "statsLabel": "penaltyFoul",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -9219,7 +9811,7 @@
      "statsId": "shotsOnGoalConceded",
      "statsLabel": "shotsOnGoalConceded",
      "statsLabelAbbreviation": null,
-     "statsValue": 20,
+     "statsValue": 23,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -9280,18 +9872,18 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "defHalfPass",
-     "statsLabel": "defHalfPass",
-     "statsLabelAbbreviation": null,
-     "statsValue": 248,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "defHalfForwardPass",
      "statsLabel": "defHalfForwardPass",
      "statsLabelAbbreviation": null,
      "statsValue": 185,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "defHalfPass",
+     "statsLabel": "defHalfPass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 273,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -9307,7 +9899,7 @@
      "statsId": "accuratePassAvg",
      "statsLabel": "accuratePassAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 29.92,
+     "statsValue": 28.63,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -9571,599 +10163,7 @@
      "statsId": "totalRecoveryAvg",
      "statsLabel": "totalRecoveryAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 1.71,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Right Foot Goals",
-     "statsLabel": "Right Foot Goals",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Left Foot Goals",
-     "statsLabel": "Left Foot Goals",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Duels",
-     "statsLabel": "Duels",
-     "statsLabelAbbreviation": null,
-     "statsValue": 5,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Goals from Inside Box",
-     "statsLabel": "Goals from Inside Box",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Successful Crosses and Corners",
-     "statsLabel": "Successful Crosses and Corners",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Goals Conceded",
-     "statsLabel": "Goals Conceded",
-     "statsLabelAbbreviation": null,
-     "statsValue": 3,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Unsuccessful Dribbles",
-     "statsLabel": "Unsuccessful Dribbles",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Successful Short Passes",
-     "statsLabel": "Successful Short Passes",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Through Balls",
-     "statsLabel": "Through Balls",
-     "statsLabelAbbreviation": null,
-     "statsValue": 5,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Catches",
-     "statsLabel": "Catches",
-     "statsLabelAbbreviation": null,
-     "statsValue": 14,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Aerial Duels lost",
-     "statsLabel": "Aerial Duels lost",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Penalties Taken",
-     "statsLabel": "Penalties Taken",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Games Played",
-     "statsLabel": "Games Played",
-     "statsLabelAbbreviation": null,
-     "statsValue": 6,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Offsides",
-     "statsLabel": "Offsides",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Goals from Outside Box",
-     "statsLabel": "Goals from Outside Box",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Penalty Goals",
-     "statsLabel": "Penalty Goals",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Successful Passes Opposition Half",
-     "statsLabel": "Successful Passes Opposition Half",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Tackles Won",
-     "statsLabel": "Tackles Won",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Penalties Conceded",
-     "statsLabel": "Penalties Conceded",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Yellow Cards",
-     "statsLabel": "Yellow Cards",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Total Successful Passes ( Excl Crosses & Corners )",
-     "statsLabel": "Total Successful Passes ( Excl Crosses & Corners )",
-     "statsLabelAbbreviation": null,
-     "statsValue": 192,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Blocked Shots",
-     "statsLabel": "Blocked Shots",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Red Card - 2nd Yellow",
-     "statsLabel": "Red Card - 2nd Yellow",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Aerial Duels",
-     "statsLabel": "Aerial Duels",
-     "statsLabelAbbreviation": null,
-     "statsValue": 4,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Total Red Cards",
-     "statsLabel": "Total Red Cards",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Starts",
-     "statsLabel": "Starts",
-     "statsLabelAbbreviation": null,
-     "statsValue": 6,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Total Shots",
-     "statsLabel": "Total Shots",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Total Fouls Won",
-     "statsLabel": "Total Fouls Won",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Set Piece Goals",
-     "statsLabel": "Set Piece Goals",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Straight Red Cards",
-     "statsLabel": "Straight Red Cards",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Own Goal Scored",
-     "statsLabel": "Own Goal Scored",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Substitute On",
-     "statsLabel": "Substitute On",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Successful Long Passes",
-     "statsLabel": "Successful Long Passes",
-     "statsLabelAbbreviation": null,
-     "statsValue": 64,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Total Touches in Opposition Box",
-     "statsLabel": "Total Touches in Opposition Box",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Touches",
-     "statsLabel": "Touches",
-     "statsLabelAbbreviation": null,
-     "statsValue": 259,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Goals",
-     "statsLabel": "Goals",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Total Losses Of Possession",
-     "statsLabel": "Total Losses Of Possession",
-     "statsLabelAbbreviation": null,
-     "statsValue": 20,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Ground Duels",
-     "statsLabel": "Ground Duels",
-     "statsLabelAbbreviation": null,
-     "statsValue": 1,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Interceptions",
-     "statsLabel": "Interceptions",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Ground Duels won",
-     "statsLabel": "Ground Duels won",
-     "statsLabelAbbreviation": null,
-     "statsValue": 1,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Successful Crosses open play",
-     "statsLabel": "Successful Crosses open play",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Aerial Duels won",
-     "statsLabel": "Aerial Duels won",
-     "statsLabelAbbreviation": null,
-     "statsValue": 4,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Total Passes",
-     "statsLabel": "Total Passes",
-     "statsLabelAbbreviation": null,
-     "statsValue": 248,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Time Played",
-     "statsLabel": "Time Played",
-     "statsLabelAbbreviation": null,
-     "statsValue": 578,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Hit Woodwork",
-     "statsLabel": "Hit Woodwork",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Backward Passes",
-     "statsLabel": "Backward Passes",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Recoveries",
-     "statsLabel": "Recoveries",
-     "statsLabelAbbreviation": null,
-     "statsValue": 11,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Substitute Off",
-     "statsLabel": "Substitute Off",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Headed Goals",
-     "statsLabel": "Headed Goals",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Shots Off Target (inc woodwork)",
-     "statsLabel": "Shots Off Target (inc woodwork)",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Goal Assists",
-     "statsLabel": "Goal Assists",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Ground Duels lost",
-     "statsLabel": "Ground Duels lost",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Shots On Target ( inc goals )",
-     "statsLabel": "Shots On Target ( inc goals )",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Total Fouls Conceded",
-     "statsLabel": "Total Fouls Conceded",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Unsuccessful Crosses & Corners",
-     "statsLabel": "Unsuccessful Crosses & Corners",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Total Clearances",
-     "statsLabel": "Total Clearances",
-     "statsLabelAbbreviation": null,
-     "statsValue": 6,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Saves from Penalty",
-     "statsLabel": "Saves from Penalty",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Saves Made from Inside Box",
-     "statsLabel": "Saves Made from Inside Box",
-     "statsLabelAbbreviation": null,
-     "statsValue": 5,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Saves Made from Outside Box",
-     "statsLabel": "Saves Made from Outside Box",
-     "statsLabelAbbreviation": null,
-     "statsValue": 12,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Forward Passes",
-     "statsLabel": "Forward Passes",
-     "statsLabelAbbreviation": null,
-     "statsValue": 185,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Saves Made",
-     "statsLabel": "Saves Made",
-     "statsLabelAbbreviation": null,
-     "statsValue": 18,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Passing Accuracy",
-     "statsLabel": "Passing Accuracy",
-     "statsLabelAbbreviation": null,
-     "statsValue": 77,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Successful Dribbles",
-     "statsLabel": "Successful Dribbles",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Successful Passes Own Half",
-     "statsLabel": "Successful Passes Own Half",
-     "statsLabelAbbreviation": null,
-     "statsValue": 192,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Second Goal Assists",
-     "statsLabel": "Second Goal Assists",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Duels won",
-     "statsLabel": "Duels won",
-     "statsLabelAbbreviation": null,
-     "statsValue": 5,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Handballs conceded",
-     "statsLabel": "Handballs conceded",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Foul Attempted Tackle",
-     "statsLabel": "Foul Attempted Tackle",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Corners Taken (incl short corners)",
-     "statsLabel": "Corners Taken (incl short corners)",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Attempts from Set Pieces",
-     "statsLabel": "Attempts from Set Pieces",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Duels lost",
-     "statsLabel": "Duels lost",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Clean sheets",
-     "statsLabel": "Clean sheets",
-     "statsLabelAbbreviation": null,
-     "statsValue": 3,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Key Passes (Attempt Assists)",
-     "statsLabel": "Key Passes (Attempt Assists)",
-     "statsLabelAbbreviation": null,
-     "statsValue": 2,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Total Tackles",
-     "statsLabel": "Total Tackles",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
+     "statsValue": 2.27,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     }
@@ -12715,7 +12715,7 @@
      "statsId": "games-played",
      "statsLabel": "Games Played",
      "statsLabelAbbreviation": "GP",
-     "statsValue": 4,
+     "statsValue": 5,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -12723,7 +12723,7 @@
      "statsId": "minutes-played",
      "statsLabel": "Minutes Played",
      "statsLabelAbbreviation": "Mins",
-     "statsValue": 121,
+     "statsValue": 167,
      "statsUnit": "minutes",
      "statsUnitAbbreviation": "'"
     },
@@ -12787,7 +12787,7 @@
      "statsId": "fouls-committed",
      "statsLabel": "Fouls Committed",
      "statsLabelAbbreviation": "FC",
-     "statsValue": 4,
+     "statsValue": 5,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -12795,7 +12795,7 @@
      "statsId": "fouls-suffered",
      "statsLabel": "Fouls suffered",
      "statsLabelAbbreviation": "FS",
-     "statsValue": 0,
+     "statsValue": 1,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -12803,7 +12803,7 @@
      "statsId": "total-offside",
      "statsLabel": "Total offside",
      "statsLabelAbbreviation": "OFF",
-     "statsValue": 0,
+     "statsValue": 1,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -12947,7 +12947,7 @@
      "statsId": "crosses-complete-percentage",
      "statsLabel": "Cross Complete Percentage",
      "statsLabelAbbreviation": "",
-     "statsValue": 25,
+     "statsValue": 14.29,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -12955,7 +12955,7 @@
      "statsId": "total-distance-covered",
      "statsLabel": "Total Distance Covered",
      "statsLabelAbbreviation": "",
-     "statsValue": 16.16043,
+     "statsValue": 22.11327,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -12963,7 +12963,7 @@
      "statsId": "avg-distance-covered",
      "statsLabel": "Average Distance Covered",
      "statsLabelAbbreviation": "",
-     "statsValue": 4.04011,
+     "statsValue": 4.42265,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -12971,7 +12971,7 @@
      "statsId": "total-distance-covered-walking",
      "statsLabel": "Total Distance Covered Walking",
      "statsLabelAbbreviation": "",
-     "statsValue": 4.23656,
+     "statsValue": 5.93054,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -12979,7 +12979,7 @@
      "statsId": "average-distance-covered-walking",
      "statsLabel": "Average Distance Covered Walking",
      "statsLabelAbbreviation": "",
-     "statsValue": 1.05914,
+     "statsValue": 1.18611,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -12987,7 +12987,7 @@
      "statsId": "total-distance-covered-jogging",
      "statsLabel": "Total Distance Covered Jogging",
      "statsLabelAbbreviation": "",
-     "statsValue": 7.47203,
+     "statsValue": 10.07261,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -12995,7 +12995,7 @@
      "statsId": "average-distance-covered-jogging",
      "statsLabel": "Average Distance Covered Jogging",
      "statsLabelAbbreviation": "",
-     "statsValue": 1.86801,
+     "statsValue": 2.01452,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13003,7 +13003,7 @@
      "statsId": "total-distance-covered-low-intensity-running",
      "statsLabel": "Total Distance Covered Low Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 2.81054,
+     "statsValue": 3.90408,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13011,7 +13011,7 @@
      "statsId": "average-distance-covered-low-intensity-running",
      "statsLabel": "Average Distance Covered Low Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.70264,
+     "statsValue": 0.78082,
      "statsUnit": "kilometres",
      "statsUnitAbbreviation": "km"
     },
@@ -13019,7 +13019,7 @@
      "statsId": "total-distance-covered-sprinting",
      "statsLabel": "Total Distance Covered Sprinting",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.49301,
+     "statsValue": 0.57844,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13027,7 +13027,7 @@
      "statsId": "average-distance-covered-sprinting",
      "statsLabel": "Average Distance Covered Sprinting",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.12325,
+     "statsValue": 0.11569,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13035,7 +13035,7 @@
      "statsId": "total-distance-covered-high-intensity-running",
      "statsLabel": "Total Distance Covered High Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 1.11256,
+     "statsValue": 1.5825,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13043,7 +13043,7 @@
      "statsId": "average-distance-covered-high-intensity-running",
      "statsLabel": "Average Distance Covered High Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.27814,
+     "statsValue": 0.3165,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13059,7 +13059,7 @@
      "statsId": "average-speed",
      "statsLabel": "Average Speed",
      "statsLabelAbbreviation": "",
-     "statsValue": 8.01,
+     "statsValue": 7.94,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13067,7 +13067,7 @@
      "statsId": "top-speed",
      "statsLabel": "Top Speed",
      "statsLabelAbbreviation": "",
-     "statsValue": 29.85,
+     "statsValue": 29.83,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13075,7 +13075,7 @@
      "statsId": "accurate-pass",
      "statsLabel": "Accurate pass",
      "statsLabelAbbreviation": "P",
-     "statsValue": 42,
+     "statsValue": 59,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13091,7 +13091,7 @@
      "statsId": "total-pass",
      "statsLabel": "Total Pass",
      "statsLabelAbbreviation": "PA",
-     "statsValue": 4,
+     "statsValue": 7,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13107,7 +13107,7 @@
      "statsId": "assists-average-over-90-minutes",
      "statsLabel": "Assists average over 90 minutes",
      "statsLabelAbbreviation": "A/90min",
-     "statsValue": 0.74,
+     "statsValue": 0.54,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13139,7 +13139,7 @@
      "statsId": "cross-attempts",
      "statsLabel": "Cross Attempts",
      "statsLabelAbbreviation": "",
-     "statsValue": 4,
+     "statsValue": 7,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13211,7 +13211,7 @@
      "statsId": "successful-dribble",
      "statsLabel": "Successful dribble",
      "statsLabelAbbreviation": "DRBs",
-     "statsValue": 5,
+     "statsValue": 6,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13219,7 +13219,7 @@
      "statsId": "dribble-percentage",
      "statsLabel": "Dribble percentage",
      "statsLabelAbbreviation": "DRB%",
-     "statsValue": 71,
+     "statsValue": 86,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13352,40 +13352,8 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "defHalfDuels",
-     "statsLabel": "defHalfDuels",
-     "statsLabelAbbreviation": null,
-     "statsValue": 4,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "throwIn",
-     "statsLabel": "throwIn",
-     "statsLabelAbbreviation": null,
-     "statsValue": 3,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "accurateSetPieceCross",
      "statsLabel": "accurateSetPieceCross",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "offHalfAerialDuelsLost",
-     "statsLabel": "offHalfAerialDuelsLost",
-     "statsLabelAbbreviation": null,
-     "statsValue": 1,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "accurateFreeKickCross",
-     "statsLabel": "accurateFreeKickCross",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -13424,10 +13392,10 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "groundDuelsWonPerc",
-     "statsLabel": "groundDuelsWonPerc",
+     "statsId": "accurateOpenPlayCrossFromLeft",
+     "statsLabel": "accurateOpenPlayCrossFromLeft",
      "statsLabelAbbreviation": null,
-     "statsValue": 40,
+     "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13448,18 +13416,18 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "failTackle",
-     "statsLabel": "failTackle",
-     "statsLabelAbbreviation": null,
-     "statsValue": 6,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "freeKickDanger",
      "statsLabel": "freeKickDanger",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "throwIn",
+     "statsLabel": "throwIn",
+     "statsLabelAbbreviation": null,
+     "statsValue": 3,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13490,6 +13458,22 @@
     {
      "statsId": "footClearance",
      "statsLabel": "footClearance",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "offHalfAerialDuelsLost",
+     "statsLabel": "offHalfAerialDuelsLost",
+     "statsLabelAbbreviation": null,
+     "statsValue": 1,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "accurateFreeKickCross",
+     "statsLabel": "accurateFreeKickCross",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -13555,7 +13539,7 @@
      "statsId": "chanceCreated",
      "statsLabel": "chanceCreated",
      "statsLabelAbbreviation": null,
-     "statsValue": 3,
+     "statsValue": 4,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13568,10 +13552,26 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "cornerShots",
+     "statsLabel": "cornerShots",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "offHalfAerialDuelsWon",
      "statsLabel": "offHalfAerialDuelsWon",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "groundDuelsWonPerc",
+     "statsLabel": "groundDuelsWonPerc",
+     "statsLabelAbbreviation": null,
+     "statsValue": 40,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13594,6 +13594,14 @@
     {
      "statsId": "defHalfAerialDuelsWon",
      "statsLabel": "defHalfAerialDuelsWon",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "cutBackPass",
+     "statsLabel": "cutBackPass",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -13626,14 +13634,6 @@
     {
      "statsId": "throwInCross",
      "statsLabel": "throwInCross",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "cornerShots",
-     "statsLabel": "cornerShots",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -13688,16 +13688,16 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "bigChanceConvert",
-     "statsLabel": "bigChanceConvert",
+     "statsId": "failTackle",
+     "statsLabel": "failTackle",
      "statsLabelAbbreviation": null,
-     "statsValue": 0,
+     "statsValue": 6,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "cutBackPass",
-     "statsLabel": "cutBackPass",
+     "statsId": "bigChanceConvert",
+     "statsLabel": "bigChanceConvert",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -13712,10 +13712,34 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "defHalfDuels",
+     "statsLabel": "defHalfDuels",
+     "statsLabelAbbreviation": null,
+     "statsValue": 4,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "succThrowIn",
+     "statsLabel": "succThrowIn",
+     "statsLabelAbbreviation": null,
+     "statsValue": 3,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "offThirdBackwardPass",
+     "statsLabel": "offThirdBackwardPass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 11,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "offHalfPass",
      "statsLabel": "offHalfPass",
      "statsLabelAbbreviation": null,
-     "statsValue": 31,
+     "statsValue": 45,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -13832,14 +13856,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "accurateOpenPlayCrossFromLeft",
-     "statsLabel": "accurateOpenPlayCrossFromLeft",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "offHalfHorizPass",
      "statsLabel": "offHalfHorizPass",
      "statsLabelAbbreviation": null,
@@ -13900,14 +13916,6 @@
      "statsLabel": "setPieceCross",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "succThrowIn",
-     "statsLabel": "succThrowIn",
-     "statsLabelAbbreviation": null,
-     "statsValue": 3,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14075,7 +14083,7 @@
      "statsId": "totalBallsPlayed",
      "statsLabel": "totalBallsPlayed",
      "statsLabelAbbreviation": null,
-     "statsValue": 60,
+     "statsValue": 82,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14163,7 +14171,7 @@
      "statsId": "defHalfPass",
      "statsLabel": "defHalfPass",
      "statsLabelAbbreviation": null,
-     "statsValue": 14,
+     "statsValue": 18,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14320,14 +14328,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "offThirdBackwardPass",
-     "statsLabel": "offThirdBackwardPass",
-     "statsLabelAbbreviation": null,
-     "statsValue": 11,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "cornerGoal",
      "statsLabel": "cornerGoal",
      "statsLabelAbbreviation": null,
@@ -14339,7 +14339,7 @@
      "statsId": "offThirdPass",
      "statsLabel": "offThirdPass",
      "statsLabelAbbreviation": null,
-     "statsValue": 24,
+     "statsValue": 36,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14347,7 +14347,7 @@
      "statsId": "accurateOffThirdPass",
      "statsLabel": "accurateOffThirdPass",
      "statsLabelAbbreviation": null,
-     "statsValue": 22,
+     "statsValue": 33,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14435,7 +14435,7 @@
      "statsId": "totalRecoveryAvg",
      "statsLabel": "totalRecoveryAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 7.49,
+     "statsValue": 6.5,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14451,7 +14451,7 @@
      "statsId": "succDribblingPerc",
      "statsLabel": "succDribblingPerc",
      "statsLabelAbbreviation": null,
-     "statsValue": 71.43,
+     "statsValue": 85.71,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14459,15 +14459,7 @@
      "statsId": "oppBoxBallsPlayedPerc",
      "statsLabel": "oppBoxBallsPlayedPerc",
      "statsLabelAbbreviation": null,
-     "statsValue": 10,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "turnoverPerc",
-     "statsLabel": "turnoverPerc",
-     "statsLabelAbbreviation": null,
-     "statsValue": 8.33,
+     "statsValue": 9.76,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14476,6 +14468,14 @@
      "statsLabel": "accurateForwardPassPerc",
      "statsLabelAbbreviation": null,
      "statsValue": 84.62,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "turnoverPerc",
+     "statsLabel": "turnoverPerc",
+     "statsLabelAbbreviation": null,
+     "statsValue": 8.54,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14531,7 +14531,7 @@
      "statsId": "accuratePassAvg",
      "statsLabel": "accuratePassAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 31.47,
+     "statsValue": 31.94,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14539,7 +14539,15 @@
      "statsId": "totalCrossAvg",
      "statsLabel": "totalCrossAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 3,
+     "statsValue": 3.79,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "accurateCrossAvg",
+     "statsLabel": "accurateCrossAvg",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0.54,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14552,18 +14560,10 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "accurateCrossAvg",
-     "statsLabel": "accurateCrossAvg",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0.75,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "totalShotsAvg",
      "statsLabel": "totalShotsAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 3,
+     "statsValue": 2.17,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14571,7 +14571,7 @@
      "statsId": "shotsOnGoalAvg",
      "statsLabel": "shotsOnGoalAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 3,
+     "statsValue": 2.17,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14579,7 +14579,7 @@
      "statsId": "totalAssistAvg",
      "statsLabel": "totalAssistAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 0.75,
+     "statsValue": 0.54,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14587,7 +14587,7 @@
      "statsId": "totalDribblingAvg",
      "statsLabel": "totalDribblingAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 5.25,
+     "statsValue": 3.79,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14595,7 +14595,7 @@
      "statsId": "foulCommitedAvg",
      "statsLabel": "foulCommitedAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 3,
+     "statsValue": 2.71,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14603,7 +14603,7 @@
      "statsId": "foulSufferedAvg",
      "statsLabel": "foulSufferedAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 0,
+     "statsValue": 0.54,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14611,7 +14611,7 @@
      "statsId": "foulOffsideAvg",
      "statsLabel": "foulOffsideAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 0,
+     "statsValue": 0.54,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14627,15 +14627,7 @@
      "statsId": "keyPassAvg",
      "statsLabel": "keyPassAvg",
      "statsLabelAbbreviation": null,
-     "statsValue": 2.25,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "totalPassAvg",
-     "statsLabel": "totalPassAvg",
-     "statsLabelAbbreviation": null,
-     "statsValue": 33.72,
+     "statsValue": 2.17,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14644,6 +14636,14 @@
      "statsLabel": "shotsOffGoalAvg",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "totalPassAvg",
+     "statsLabel": "totalPassAvg",
+     "statsLabelAbbreviation": null,
+     "statsValue": 34.1,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14675,7 +14675,7 @@
      "statsId": "Total Losses Of Possession",
      "statsLabel": "Total Losses Of Possession",
      "statsLabelAbbreviation": null,
-     "statsValue": 5,
+     "statsValue": 7,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14683,7 +14683,7 @@
      "statsId": "Recoveries",
      "statsLabel": "Recoveries",
      "statsLabelAbbreviation": null,
-     "statsValue": 10,
+     "statsValue": 12,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14696,14 +14696,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Successful Long Passes",
-     "statsLabel": "Successful Long Passes",
-     "statsLabelAbbreviation": null,
-     "statsValue": 1,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "Tackles Won",
      "statsLabel": "Tackles Won",
      "statsLabelAbbreviation": null,
@@ -14712,10 +14704,18 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "Successful Long Passes",
+     "statsLabel": "Successful Long Passes",
+     "statsLabelAbbreviation": null,
+     "statsValue": 1,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "Starts",
      "statsLabel": "Starts",
      "statsLabelAbbreviation": null,
-     "statsValue": 0,
+     "statsValue": 1,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14739,7 +14739,7 @@
      "statsId": "Total Fouls Conceded",
      "statsLabel": "Total Fouls Conceded",
      "statsLabelAbbreviation": null,
-     "statsValue": 4,
+     "statsValue": 5,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14771,7 +14771,7 @@
      "statsId": "Total Fouls Won",
      "statsLabel": "Total Fouls Won",
      "statsLabelAbbreviation": null,
-     "statsValue": 0,
+     "statsValue": 1,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14795,7 +14795,7 @@
      "statsId": "Offsides",
      "statsLabel": "Offsides",
      "statsLabelAbbreviation": null,
-     "statsValue": 0,
+     "statsValue": 1,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14867,7 +14867,7 @@
      "statsId": "Total Touches in Opposition Box",
      "statsLabel": "Total Touches in Opposition Box",
      "statsLabelAbbreviation": null,
-     "statsValue": 6,
+     "statsValue": 8,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14891,7 +14891,7 @@
      "statsId": "Unsuccessful Crosses & Corners",
      "statsLabel": "Unsuccessful Crosses & Corners",
      "statsLabelAbbreviation": null,
-     "statsValue": 3,
+     "statsValue": 35,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -14936,14 +14936,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Shots On Target ( inc goals )",
-     "statsLabel": "Shots On Target ( inc goals )",
-     "statsLabelAbbreviation": null,
-     "statsValue": 4,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "Goal Assists",
      "statsLabel": "Goal Assists",
      "statsLabelAbbreviation": null,
@@ -14968,6 +14960,14 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "Shots On Target ( inc goals )",
+     "statsLabel": "Shots On Target ( inc goals )",
+     "statsLabelAbbreviation": null,
+     "statsValue": 4,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "Ground Duels",
      "statsLabel": "Ground Duels",
      "statsLabelAbbreviation": null,
@@ -14984,6 +14984,14 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "Substitute Off",
+     "statsLabel": "Substitute Off",
+     "statsLabelAbbreviation": null,
+     "statsValue": 1,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "Substitute On",
      "statsLabel": "Substitute On",
      "statsLabelAbbreviation": null,
@@ -14992,18 +15000,10 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Substitute Off",
-     "statsLabel": "Substitute Off",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "Games Played",
      "statsLabel": "Games Played",
      "statsLabelAbbreviation": null,
-     "statsValue": 4,
+     "statsValue": 5,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -15011,7 +15011,7 @@
      "statsId": "Time Played",
      "statsLabel": "Time Played",
      "statsLabelAbbreviation": null,
-     "statsValue": 121,
+     "statsValue": 167,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -15027,7 +15027,7 @@
      "statsId": "Successful Passes Opposition Half",
      "statsLabel": "Successful Passes Opposition Half",
      "statsLabelAbbreviation": null,
-     "statsValue": 29,
+     "statsValue": 42,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -15043,7 +15043,7 @@
      "statsId": "Successful Passes Own Half",
      "statsLabel": "Successful Passes Own Half",
      "statsLabelAbbreviation": null,
-     "statsValue": 13,
+     "statsValue": 17,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -15080,18 +15080,10 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Forward Passes",
-     "statsLabel": "Forward Passes",
-     "statsLabelAbbreviation": null,
-     "statsValue": 13,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "Total Passes",
      "statsLabel": "Total Passes",
      "statsLabelAbbreviation": null,
-     "statsValue": 45,
+     "statsValue": 63,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -15099,7 +15091,7 @@
      "statsId": "Total Successful Passes ( Excl Crosses & Corners )",
      "statsLabel": "Total Successful Passes ( Excl Crosses & Corners )",
      "statsLabelAbbreviation": null,
-     "statsValue": 42,
+     "statsValue": 59,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -15107,7 +15099,15 @@
      "statsId": "Backward Passes",
      "statsLabel": "Backward Passes",
      "statsLabelAbbreviation": null,
-     "statsValue": 19,
+     "statsValue": 31,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Forward Passes",
+     "statsLabel": "Forward Passes",
+     "statsLabelAbbreviation": null,
+     "statsValue": 15,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -15116,14 +15116,6 @@
      "statsLabel": "Set Piece Goals",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Successful Dribbles",
-     "statsLabel": "Successful Dribbles",
-     "statsLabelAbbreviation": null,
-     "statsValue": 5,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -15168,6 +15160,14 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "Successful Dribbles",
+     "statsLabel": "Successful Dribbles",
+     "statsLabelAbbreviation": null,
+     "statsValue": 6,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "Through Balls",
      "statsLabel": "Through Balls",
      "statsLabelAbbreviation": null,
@@ -15176,16 +15176,16 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Key Passes (Attempt Assists)",
-     "statsLabel": "Key Passes (Attempt Assists)",
+     "statsId": "Duels lost",
+     "statsLabel": "Duels lost",
      "statsLabelAbbreviation": null,
-     "statsValue": 3,
+     "statsValue": 4,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Duels lost",
-     "statsLabel": "Duels lost",
+     "statsId": "Key Passes (Attempt Assists)",
+     "statsLabel": "Key Passes (Attempt Assists)",
      "statsLabelAbbreviation": null,
      "statsValue": 4,
      "statsUnit": null,
@@ -21056,14 +21056,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "accurateOffHalfBackwardPass",
-     "statsLabel": "accurateOffHalfBackwardPass",
-     "statsLabelAbbreviation": null,
-     "statsValue": 34,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "defHalfAerialDuels",
      "statsLabel": "defHalfAerialDuels",
      "statsLabelAbbreviation": null,
@@ -21576,14 +21568,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "accurateOffThirdPassPerc",
-     "statsLabel": "accurateOffThirdPassPerc",
-     "statsLabelAbbreviation": null,
-     "statsValue": 93.81,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "accurateForwardPassPerc",
      "statsLabel": "accurateForwardPassPerc",
      "statsLabelAbbreviation": null,
@@ -21664,10 +21648,34 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "accurateOffHalfBackwardPass",
+     "statsLabel": "accurateOffHalfBackwardPass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 34,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "lateCrossFromLeft",
+     "statsLabel": "lateCrossFromLeft",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "accurateFreeKickCross",
      "statsLabel": "accurateFreeKickCross",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "accurateOffThirdPassPerc",
+     "statsLabel": "accurateOffThirdPassPerc",
+     "statsLabelAbbreviation": null,
+     "statsValue": 93.81,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -21906,14 +21914,6 @@
     {
      "statsId": "accurateEarlyCrossFromRight",
      "statsLabel": "accurateEarlyCrossFromRight",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "lateCrossFromLeft",
-     "statsLabel": "lateCrossFromLeft",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -28472,10 +28472,50 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "offHalfPass",
+     "statsLabel": "offHalfPass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "accurateOffHalfForwardPass",
+     "statsLabel": "accurateOffHalfForwardPass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "defHalfBallActions",
+     "statsLabel": "defHalfBallActions",
+     "statsLabelAbbreviation": null,
+     "statsValue": 98,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "offHalfGroundDuelsWon",
      "statsLabel": "offHalfGroundDuelsWon",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "cornerKickAvg",
+     "statsLabel": "cornerKickAvg",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "accuratePassAvg",
+     "statsLabel": "accuratePassAvg",
+     "statsLabelAbbreviation": null,
+     "statsValue": 26.44,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -28496,10 +28536,10 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "defHalfBallActions",
-     "statsLabel": "defHalfBallActions",
+     "statsId": "offHalfAerialDuelsWon",
+     "statsLabel": "offHalfAerialDuelsWon",
      "statsLabelAbbreviation": null,
-     "statsValue": 98,
+     "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -28520,10 +28560,34 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "setPieceShots",
+     "statsLabel": "setPieceShots",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "freeKick",
+     "statsLabel": "freeKick",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "totalSetPiece",
      "statsLabel": "totalSetPiece",
      "statsLabelAbbreviation": null,
      "statsValue": 10,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "accurateSwitchPass",
+     "statsLabel": "accurateSwitchPass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -28896,14 +28960,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "setPieceShots",
-     "statsLabel": "setPieceShots",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "defHalfBallsPlayed",
      "statsLabel": "defHalfBallsPlayed",
      "statsLabelAbbreviation": null,
@@ -28932,14 +28988,6 @@
      "statsLabel": "defHalfHorizPass",
      "statsLabelAbbreviation": null,
      "statsValue": 34,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "freeKick",
-     "statsLabel": "freeKick",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -29128,14 +29176,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "offHalfAerialDuelsWon",
-     "statsLabel": "offHalfAerialDuelsWon",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "offHalfAerialDuelsLost",
      "statsLabel": "offHalfAerialDuelsLost",
      "statsLabelAbbreviation": null,
@@ -29146,30 +29186,6 @@
     {
      "statsId": "accurateBackwardPass",
      "statsLabel": "accurateBackwardPass",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "offHalfPass",
-     "statsLabel": "offHalfPass",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "accurateOffHalfForwardPass",
-     "statsLabel": "accurateOffHalfForwardPass",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "cornerGoal",
-     "statsLabel": "cornerGoal",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -29188,6 +29204,14 @@
      "statsLabel": "officialPlayTime",
      "statsLabelAbbreviation": null,
      "statsValue": 286,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "cornerGoal",
+     "statsLabel": "cornerGoal",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -29314,14 +29338,6 @@
     {
      "statsId": "succThrowIn",
      "statsLabel": "succThrowIn",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "accurateSwitchPass",
-     "statsLabel": "accurateSwitchPass",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -29536,14 +29552,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "accuratePassAvg",
-     "statsLabel": "accuratePassAvg",
-     "statsLabelAbbreviation": null,
-     "statsValue": 26.44,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "accurateForwardPassPerc",
      "statsLabel": "accurateForwardPassPerc",
      "statsLabelAbbreviation": null,
@@ -29688,14 +29696,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "cornerKickAvg",
-     "statsLabel": "cornerKickAvg",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "shotsOffGoalAvg",
      "statsLabel": "shotsOffGoalAvg",
      "statsLabelAbbreviation": null,
@@ -29722,30 +29722,6 @@
     {
      "statsId": "Offsides",
      "statsLabel": "Offsides",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Goals from Inside Box",
-     "statsLabel": "Goals from Inside Box",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Goals from Outside Box",
-     "statsLabel": "Goals from Outside Box",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Penalty Goals",
-     "statsLabel": "Penalty Goals",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -30048,18 +30024,18 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Touches",
-     "statsLabel": "Touches",
-     "statsLabelAbbreviation": null,
-     "statsValue": 98,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "Backward Passes",
      "statsLabel": "Backward Passes",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Goals Conceded",
+     "statsLabel": "Goals Conceded",
+     "statsLabelAbbreviation": null,
+     "statsValue": 4,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -30080,6 +30056,22 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "Goals from Inside Box",
+     "statsLabel": "Goals from Inside Box",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Goals from Outside Box",
+     "statsLabel": "Goals from Outside Box",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "Blocked Shots",
      "statsLabel": "Blocked Shots",
      "statsLabelAbbreviation": null,
@@ -30088,10 +30080,18 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Goals Conceded",
-     "statsLabel": "Goals Conceded",
+     "statsId": "Penalty Goals",
+     "statsLabel": "Penalty Goals",
      "statsLabelAbbreviation": null,
-     "statsValue": 4,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Touches",
+     "statsLabel": "Touches",
+     "statsLabelAbbreviation": null,
+     "statsValue": 98,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -36024,14 +36024,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "offHalfBallsPlayed",
-     "statsLabel": "offHalfBallsPlayed",
-     "statsLabelAbbreviation": null,
-     "statsValue": 183,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "succThrowIn",
      "statsLabel": "succThrowIn",
      "statsLabelAbbreviation": null,
@@ -36048,18 +36040,18 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "setPiecePass",
-     "statsLabel": "setPiecePass",
-     "statsLabelAbbreviation": null,
-     "statsValue": 4,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "defHalfDuelsLost",
      "statsLabel": "defHalfDuelsLost",
      "statsLabelAbbreviation": null,
      "statsValue": 2,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "offHalfBallsPlayed",
+     "statsLabel": "offHalfBallsPlayed",
+     "statsLabelAbbreviation": null,
+     "statsValue": 183,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -36080,18 +36072,18 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "offHalfDuelsLost",
-     "statsLabel": "offHalfDuelsLost",
-     "statsLabelAbbreviation": null,
-     "statsValue": 4,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "accurateBackwardPass",
      "statsLabel": "accurateBackwardPass",
      "statsLabelAbbreviation": null,
      "statsValue": 46,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "offHalfDuelsLost",
+     "statsLabel": "offHalfDuelsLost",
+     "statsLabelAbbreviation": null,
+     "statsValue": 4,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -36120,10 +36112,10 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "defHalfHorizPass",
-     "statsLabel": "defHalfHorizPass",
+     "statsId": "accurateOpenPlayCrossFromLeftPerc",
+     "statsLabel": "accurateOpenPlayCrossFromLeftPerc",
      "statsLabelAbbreviation": null,
-     "statsValue": 21,
+     "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -36132,6 +36124,30 @@
      "statsLabel": "cutBackPass",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "offHalfAerialDuelsWon",
+     "statsLabel": "offHalfAerialDuelsWon",
+     "statsLabelAbbreviation": null,
+     "statsValue": 2,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "accuratePassAvg",
+     "statsLabel": "accuratePassAvg",
+     "statsLabelAbbreviation": null,
+     "statsValue": 48.29,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "defHalfHorizPass",
+     "statsLabel": "defHalfHorizPass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 21,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -36184,6 +36200,14 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "setPiecePass",
+     "statsLabel": "setPiecePass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 4,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "officialPlayTime",
      "statsLabel": "officialPlayTime",
      "statsLabelAbbreviation": null,
@@ -36220,6 +36244,14 @@
      "statsLabel": "penaltyFoul",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "totalAssistAvg",
+     "statsLabel": "totalAssistAvg",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0.24,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -36880,14 +36912,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "accurateOpenPlayCrossFromLeftPerc",
-     "statsLabel": "accurateOpenPlayCrossFromLeftPerc",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "smartPass",
      "statsLabel": "smartPass",
      "statsLabelAbbreviation": null,
@@ -36984,26 +37008,10 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "offHalfAerialDuelsWon",
-     "statsLabel": "offHalfAerialDuelsWon",
-     "statsLabelAbbreviation": null,
-     "statsValue": 2,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "accurateOffHalfForwardPass",
      "statsLabel": "accurateOffHalfForwardPass",
      "statsLabelAbbreviation": null,
      "statsValue": 52,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "accuratePassAvg",
-     "statsLabel": "accuratePassAvg",
-     "statsLabelAbbreviation": null,
-     "statsValue": 48.29,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -37336,14 +37344,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "totalAssistAvg",
-     "statsLabel": "totalAssistAvg",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0.24,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "foulOffsideAvg",
      "statsLabel": "foulOffsideAvg",
      "statsLabelAbbreviation": null,
@@ -37376,10 +37376,10 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "Duels lost",
-     "statsLabel": "Duels lost",
+     "statsId": "Set Piece Goals",
+     "statsLabel": "Set Piece Goals",
      "statsLabelAbbreviation": null,
-     "statsValue": 6,
+     "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -37388,6 +37388,14 @@
      "statsLabel": "Total Losses Of Possession",
      "statsLabelAbbreviation": null,
      "statsValue": 21,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Aerial Duels won",
+     "statsLabel": "Aerial Duels won",
+     "statsLabelAbbreviation": null,
+     "statsValue": 3,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -37412,6 +37420,14 @@
      "statsLabel": "Ground Duels won",
      "statsLabelAbbreviation": null,
      "statsValue": 2,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "Duels lost",
+     "statsLabel": "Duels lost",
+     "statsLabelAbbreviation": null,
+     "statsValue": 6,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -37468,14 +37484,6 @@
      "statsLabel": "Passing Accuracy",
      "statsLabelAbbreviation": null,
      "statsValue": 86,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Set Piece Goals",
-     "statsLabel": "Set Piece Goals",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -37612,14 +37620,6 @@
      "statsLabel": "Left Foot Goals",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "Aerial Duels won",
-     "statsLabel": "Aerial Duels won",
-     "statsLabelAbbreviation": null,
-     "statsValue": 3,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -44352,6 +44352,14 @@
      "statsUnitAbbreviation": null
     },
     {
+     "statsId": "totalShotsRight",
+     "statsLabel": "totalShotsRight",
+     "statsLabelAbbreviation": null,
+     "statsValue": 0,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
      "statsId": "defHalfGroundDuelsWon",
      "statsLabel": "defHalfGroundDuelsWon",
      "statsLabelAbbreviation": null,
@@ -44432,14 +44440,6 @@
      "statsUnitAbbreviation": null
     },
     {
-     "statsId": "totalBoxEntryPass",
-     "statsLabel": "totalBoxEntryPass",
-     "statsLabelAbbreviation": null,
-     "statsValue": 1,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
      "statsId": "defHalfDuels",
      "statsLabel": "defHalfDuels",
      "statsLabelAbbreviation": null,
@@ -44452,6 +44452,14 @@
      "statsLabel": "freeKickPass",
      "statsLabelAbbreviation": null,
      "statsValue": 18,
+     "statsUnit": null,
+     "statsUnitAbbreviation": null
+    },
+    {
+     "statsId": "totalBoxEntryPass",
+     "statsLabel": "totalBoxEntryPass",
+     "statsLabelAbbreviation": null,
+     "statsValue": 1,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -44930,14 +44938,6 @@
     {
      "statsId": "lateCross",
      "statsLabel": "lateCross",
-     "statsLabelAbbreviation": null,
-     "statsValue": 0,
-     "statsUnit": null,
-     "statsUnitAbbreviation": null
-    },
-    {
-     "statsId": "totalShotsRight",
-     "statsLabel": "totalShotsRight",
      "statsLabelAbbreviation": null,
      "statsValue": 0,
      "statsUnit": null,
@@ -50859,7 +50859,7 @@
      "statsId": "total-distance-covered",
      "statsLabel": "Total Distance Covered",
      "statsLabelAbbreviation": "",
-     "statsValue": 3.84348,
+     "statsValue": 3.83361,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -50867,7 +50867,7 @@
      "statsId": "avg-distance-covered",
      "statsLabel": "Average Distance Covered",
      "statsLabelAbbreviation": "",
-     "statsValue": 1.92174,
+     "statsValue": 3.83361,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -50907,7 +50907,7 @@
      "statsId": "total-distance-covered-low-intensity-running",
      "statsLabel": "Total Distance Covered Low Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.43747,
+     "statsValue": 0.43347,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -50915,7 +50915,7 @@
      "statsId": "average-distance-covered-low-intensity-running",
      "statsLabel": "Average Distance Covered Low Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.21874,
+     "statsValue": 0.43347,
      "statsUnit": "kilometres",
      "statsUnitAbbreviation": "km"
     },
@@ -50939,7 +50939,7 @@
      "statsId": "total-distance-covered-high-intensity-running",
      "statsLabel": "Total Distance Covered High Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.14251,
+     "statsValue": 0.13664,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -50947,7 +50947,7 @@
      "statsId": "average-distance-covered-high-intensity-running",
      "statsLabel": "Average Distance Covered High Intensity Running",
      "statsLabelAbbreviation": "",
-     "statsValue": 0.07125,
+     "statsValue": 0.13664,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -50955,7 +50955,7 @@
      "statsId": "sprints",
      "statsLabel": "Sprints",
      "statsLabelAbbreviation": "",
-     "statsValue": 0,
+     "statsValue": 2,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -50963,7 +50963,7 @@
      "statsId": "average-speed",
      "statsLabel": "Average Speed",
      "statsLabelAbbreviation": "",
-     "statsValue": 13.48,
+     "statsValue": 6.07,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -50971,7 +50971,7 @@
      "statsId": "top-speed",
      "statsLabel": "Top Speed",
      "statsLabelAbbreviation": "",
-     "statsValue": 27.47,
+     "statsValue": 30.43,
      "statsUnit": null,
      "statsUnitAbbreviation": null
     },
@@ -75999,9 +75999,9 @@
   }
  ],
  "pagination": {
-  "totalPages": 17,
+  "totalPages": 18,
   "currentPage": 15,
   "isLastPage": false
  },
- "apiCallRequestTime": "2026-12-04T21:54:23.7616114+00:00"
+ "apiCallRequestTime": "2026-12-05T21:49:13.2343238+00:00"
 }

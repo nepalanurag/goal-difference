@@ -2,7 +2,7 @@
  "league": "bundesliga",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-04T21:54:32.492063+00:00",
+ "fetched_at": "2026-12-05T21:49:25.880638+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Augsburg": {
@@ -18,23 +18,6 @@
      "reason": "Yellow cards",
      "news": "Yellow cards",
      "expected_return": "2026-12-21",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
-     "player": "Manuel Baum",
-     "bucket": "out",
-     "kind": "suspended",
-     "position": "?",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Red card (direct)",
-     "news": "Red card (direct)",
-     "expected_return": "2026-12-05",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -60,42 +43,6 @@
       "SportsGambler"
      ],
      "minutes": 738
-    },
-    {
-     "player": "Han-Noah Massengo",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 9,
-     "goals": 1,
-     "assists": 1,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 738
-    },
-    {
-     "player": "Jeffrey Gouweleeuw",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 8,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 308
     },
     {
      "player": "Noahkai Banks",
@@ -134,9 +81,9 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 2,
-   "drag_att": 0.0185,
-   "drag_def": 0.0417
+   "doubtful_absences": 1,
+   "drag_att": 0.0,
+   "drag_def": 0.0324
   },
   "Bayern Munich": {
    "out": [
@@ -233,24 +180,6 @@
      "minutes": 820
     },
     {
-     "player": "Jonas Urbig",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "GK",
-     "matches": 7,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Head",
-     "news": "Head",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 516
-    },
-    {
      "player": "Konrad Laimer",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -323,6 +252,24 @@
      "minutes": 154
     },
     {
+     "player": "Jonas Urbig",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "GK",
+     "matches": 7,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Head",
+     "news": "Head",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 516
+    },
+    {
      "player": "Tarek Buchmann",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -341,9 +288,9 @@
     }
    ],
    "key_absences": 2,
-   "doubtful_absences": 3,
-   "drag_att": 0.1224,
-   "drag_def": 0.1468
+   "doubtful_absences": 2,
+   "drag_att": 0.1163,
+   "drag_def": 0.1374
   },
   "Dortmund": {
    "out": [
@@ -624,23 +571,6 @@
      "minutes": 482
     },
     {
-     "player": "Jusuf Gazibegovic",
-     "bucket": "out",
-     "kind": "suspended",
-     "position": "DEF",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Red card (direct)",
-     "news": "Red card (direct)",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "Timo Huebers",
      "bucket": "out",
      "kind": "injured",
@@ -720,23 +650,6 @@
   },
   "Freiburg": {
    "out": [
-    {
-     "player": "Bruno Ogbus",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
     {
      "player": "Florent Muslija",
      "bucket": "out",
@@ -820,60 +733,6 @@
    ],
    "doubtful": [
     {
-     "player": "Albert Sambi Lokonga",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 7,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Calf",
-     "news": "Calf",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 516
-    },
-    {
-     "player": "Nicolas Capaldo",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 7,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 574
-    },
-    {
-     "player": "Zakaria El Ouahdi",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 9,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Ankle",
-     "news": "Ankle",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 622
-    },
-    {
      "player": "Bilal Nadir",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -890,42 +749,6 @@
       "SportsGambler"
      ],
      "minutes": 270
-    },
-    {
-     "player": "Jordan Torunarigha",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 5,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Hip",
-     "news": "Hip",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 410
-    },
-    {
-     "player": "Kofi Amoako",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 5,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 120
     },
     {
      "player": "Miro Muheim",
@@ -965,9 +788,9 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 3,
-   "drag_att": 0.08,
-   "drag_def": 0.0511
+   "doubtful_absences": 0,
+   "drag_att": 0.0429,
+   "drag_def": 0.0151
   },
   "Hoffenheim": {
    "out": [
@@ -1179,24 +1002,6 @@
      ]
     },
     {
-     "player": "Lucas Vazquez",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 5,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 236
-    },
-    {
      "player": "Martin Terrier",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1236,7 +1041,7 @@
    "key_absences": 1,
    "doubtful_absences": 0,
    "drag_att": 0.0059,
-   "drag_def": 0.0486
+   "drag_def": 0.0421
   },
   "M'gladbach": {
    "out": [
@@ -1319,25 +1124,7 @@
    "drag_def": 0.0304
   },
   "Mainz": {
-   "out": [
-    {
-     "player": "Silas Katompa Mvumpa",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Foot",
-     "news": "Foot",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
+   "out": [],
    "doubtful": [
     {
      "player": "Kacper Potulski",
@@ -1358,24 +1145,6 @@
      "minutes": 844
     },
     {
-     "player": "Phillipp Mwene",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 9,
-     "goals": 1,
-     "assists": 1,
-     "reason": "Ankle",
-     "news": "Ankle",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 738
-    },
-    {
      "player": "Dominik Kohr",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1392,30 +1161,12 @@
       "SportsGambler"
      ],
      "minutes": 82
-    },
-    {
-     "player": "Otto Ruoppi",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 3,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Knee",
-     "news": "Knee",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 72
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 2,
-   "drag_att": 0.0039,
-   "drag_def": 0.0464
+   "doubtful_absences": 1,
+   "drag_att": 0.0,
+   "drag_def": 0.0248
   },
   "Paderborn": {
    "out": [],
@@ -1651,23 +1402,6 @@
      ]
     },
     {
-     "player": "Mika Wallentowitz",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "Ron Schallenberg",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1755,24 +1489,6 @@
   },
   "Union Berlin": {
    "out": [
-    {
-     "player": "Zeno Van Den Bosch",
-     "bucket": "out",
-     "kind": "suspended",
-     "position": "DEF",
-     "matches": 9,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Yellow cards",
-     "news": "Yellow cards",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 680
-    },
     {
      "player": "Andrik Markgraf",
      "bucket": "out",
@@ -1881,24 +1597,6 @@
      "minutes": 246
     },
     {
-     "player": "Livan Burcu",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 8,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Low back",
-     "news": "Low back",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 482
-    },
-    {
      "player": "Robert Skov",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1917,10 +1615,10 @@
      "minutes": 24
     }
    ],
-   "key_absences": 1,
+   "key_absences": 0,
    "doubtful_absences": 2,
-   "drag_att": 0.051,
-   "drag_def": 0.0919
+   "drag_att": 0.0347,
+   "drag_def": 0.0465
   },
   "Werder Bremen": {
    "out": [
@@ -1996,23 +1694,6 @@
      "minutes": 188
     },
     {
-     "player": "Marco Gruell",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 9,
-     "goals": 2,
-     "assists": 6,
-     "reason": "Calf",
-     "news": "Calf",
-     "expected_return": "2026-12-05",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "Markus Kolke",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -2084,7 +1765,7 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.042,
+   "drag_att": 0.0096,
    "drag_def": 0.0
   }
  }
