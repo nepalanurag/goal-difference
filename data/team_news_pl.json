@@ -2,7 +2,7 @@
  "league": "pl",
  "source": "FPL API + SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-05T21:49:25.555020+00:00",
+ "fetched_at": "2026-12-06T21:43:16.209183+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Arsenal": {
@@ -100,28 +100,10 @@
      "matches": 4
     }
    ],
-   "doubtful": [
-    {
-     "player": "Evann Guessand",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 4,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Not eligible to",
-     "news": "Not eligible to",
-     "expected_return": "2026-12-06",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
+   "doubtful": [],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0044,
+   "drag_att": 0.0,
    "drag_def": 0.0077
   },
   "Bournemouth": {
@@ -1008,25 +990,7 @@
      ]
     }
    ],
-   "doubtful": [
-    {
-     "player": "Mark Travers",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "GK",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Knock",
-     "news": "Knock",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
+   "doubtful": [],
    "key_absences": 1,
    "doubtful_absences": 0,
    "drag_att": 0.0,
@@ -1556,8 +1520,11 @@
      "goals": 1,
      "assists": 4,
      "sources": [
-      "FPL"
-     ]
+      "FPL",
+      "SportsGambler"
+     ],
+     "expected_return": "2026-12-19",
+     "matches": 12
     },
     {
      "player": "Cody Gakpo",
@@ -1726,7 +1693,7 @@
       "FPL",
       "SportsGambler"
      ],
-     "matches": 5
+     "matches": 6
     }
    ],
    "doubtful": [],
@@ -1855,8 +1822,10 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL"
-     ]
+      "FPL",
+      "SportsGambler"
+     ],
+     "matches": 11
     },
     {
      "player": "Jack Fletcher",
@@ -1920,23 +1889,6 @@
       "SportsGambler"
      ],
      "expected_return": "2026-12-12"
-    },
-    {
-     "player": "Joelinton",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "MID",
-     "matches": 4,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2026-12-06",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
     }
    ],
    "doubtful": [
@@ -1973,11 +1925,8 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-12-06",
-     "matches": 6
+      "FPL"
+     ]
     },
     {
      "player": "Sean Steur",
@@ -1994,16 +1943,13 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-12-06",
-     "matches": 9
+      "FPL"
+     ]
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0195,
+   "drag_att": 0.0099,
    "drag_def": 0.0
   },
   "Nott'm Forest": {
@@ -2101,27 +2047,6 @@
   "Sunderland": {
    "out": [
     {
-     "player": "Brian Brobbey",
-     "status": "d",
-     "kind": "injured",
-     "bucket": "out",
-     "chance_this_round": 50,
-     "chance_next_round": 50,
-     "news": "Muscular injury - 50% chance of playing",
-     "reason": "Muscular injury - 50% chance of playing",
-     "regular_starter": true,
-     "position": "FWD",
-     "minutes": 619,
-     "goals": 3,
-     "assists": 1,
-     "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-12-06",
-     "matches": 8
-    },
-    {
      "player": "Enzo Le Fée",
      "status": "i",
      "kind": "injured",
@@ -2206,27 +2131,6 @@
      "matches": 5
     },
     {
-     "player": "Habib Diarra",
-     "status": "d",
-     "kind": "injured",
-     "bucket": "out",
-     "chance_this_round": 50,
-     "chance_next_round": 50,
-     "news": "Muscular injury - 50% chance of playing",
-     "reason": "Muscular injury - 50% chance of playing",
-     "regular_starter": false,
-     "position": "MID",
-     "minutes": 70,
-     "goals": 0,
-     "assists": 1,
-     "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-12-06",
-     "matches": 4
-    },
-    {
      "player": "Romaine Mundle",
      "status": "i",
      "kind": "injured",
@@ -2250,6 +2154,24 @@
    ],
    "doubtful": [
     {
+     "player": "Brian Brobbey",
+     "status": "d",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": 50,
+     "chance_next_round": 50,
+     "news": "Muscular injury - 50% chance of playing",
+     "reason": "Muscular injury - 50% chance of playing",
+     "regular_starter": true,
+     "position": "FWD",
+     "minutes": 619,
+     "goals": 3,
+     "assists": 1,
+     "sources": [
+      "FPL"
+     ]
+    },
+    {
      "player": "Nordi Mukiele",
      "status": "d",
      "kind": "doubtful",
@@ -2264,11 +2186,26 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-12-06",
-     "matches": 11
+      "FPL"
+     ]
+    },
+    {
+     "player": "Habib Diarra",
+     "status": "d",
+     "kind": "doubtful",
+     "bucket": "doubtful",
+     "chance_this_round": 50,
+     "chance_next_round": 50,
+     "news": "Muscular injury - 50% chance of playing",
+     "reason": "Muscular injury - 50% chance of playing",
+     "regular_starter": false,
+     "position": "MID",
+     "minutes": 70,
+     "goals": 0,
+     "assists": 1,
+     "sources": [
+      "FPL"
+     ]
     },
     {
      "player": "Omar Alderete",
@@ -2285,34 +2222,14 @@
      "goals": 0,
      "assists": 0,
      "sources": [
-      "FPL",
-      "SportsGambler"
-     ],
-     "expected_return": "2026-12-06",
-     "matches": 4
-    },
-    {
-     "player": "Simon Adingra",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Physical discom",
-     "news": "Physical discom",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
+      "FPL"
      ]
     }
    ],
-   "key_absences": 4,
-   "doubtful_absences": 1,
-   "drag_att": 0.1909,
-   "drag_def": 0.0725
+   "key_absences": 3,
+   "doubtful_absences": 2,
+   "drag_att": 0.1456,
+   "drag_def": 0.0697
   },
   "Tottenham": {
    "out": [
@@ -2449,29 +2366,10 @@
      "expected_return": "2027-02-20"
     }
    ],
-   "doubtful": [
-    {
-     "player": "James Maddison",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 8,
-     "goals": 3,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2026-12-06",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 326
-    }
-   ],
+   "doubtful": [],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0632,
+   "drag_att": 0.0464,
    "drag_def": 0.0
   }
  }

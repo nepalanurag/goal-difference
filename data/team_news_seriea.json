@@ -2,7 +2,7 @@
  "league": "seriea",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-05T21:49:26.059425+00:00",
+ "fetched_at": "2026-12-06T21:43:16.318369+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Atalanta": {
@@ -61,30 +61,12 @@
       "SportsGambler"
      ],
      "minutes": 236
-    },
-    {
-     "player": "Odilon Kossounou",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 4,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2026-12-06",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 328
     }
    ],
    "key_absences": 1,
    "doubtful_absences": 0,
    "drag_att": 0.0066,
-   "drag_def": 0.0729
+   "drag_def": 0.0633
   },
   "Bologna": {
    "out": [
@@ -325,29 +307,11 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.018,
+   "drag_att": 0.0168,
    "drag_def": 0.0
   },
   "Fiorentina": {
    "out": [
-    {
-     "player": "Viery",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 11,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2026-12-13",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 728
-    },
     {
      "player": "Fabiano Parisi",
      "bucket": "out",
@@ -422,6 +386,24 @@
      "minutes": 1066
     },
     {
+     "player": "Viery",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 11,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2026-12-13",
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 728
+    },
+    {
      "player": "Moise Kean",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -456,10 +438,10 @@
      ]
     }
    ],
-   "key_absences": 1,
-   "doubtful_absences": 1,
+   "key_absences": 0,
+   "doubtful_absences": 2,
    "drag_att": 0.0081,
-   "drag_def": 0.1083
+   "drag_def": 0.0895
   },
   "Frosinone": {
    "out": [],
@@ -485,7 +467,7 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.0303,
+   "drag_att": 0.0274,
    "drag_def": 0.0
   },
   "Genoa": {
@@ -495,7 +477,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "FWD",
-     "matches": 12,
+     "matches": 13,
      "goals": 0,
      "assists": 0,
      "reason": "Yellow cards",
@@ -628,8 +610,8 @@
    "doubtful": [],
    "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0325,
-   "drag_def": 0.0497
+   "drag_att": 0.0298,
+   "drag_def": 0.0469
   },
   "Juventus": {
    "out": [
@@ -777,7 +759,7 @@
      "assists": 2,
      "reason": "Yellow cards",
      "news": "Yellow cards",
-     "expected_return": "2026-12-06",
+     "expected_return": null,
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
@@ -922,11 +904,11 @@
    ],
    "doubtful": [
     {
-     "player": "Amar Fatah",
+     "player": "Medon Berisha",
      "bucket": "doubtful",
      "kind": "doubtful",
-     "position": "FWD",
-     "matches": 12,
+     "position": "MID",
+     "matches": 3,
      "goals": 1,
      "assists": 0,
      "reason": "Other",
@@ -936,7 +918,8 @@
      "regular_starter": false,
      "sources": [
       "SportsGambler"
-     ]
+     ],
+     "minutes": 188
     },
     {
      "player": "Mohamed Kaba",
@@ -959,8 +942,8 @@
    ],
    "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0407,
-   "drag_def": 0.0581
+   "drag_att": 0.0268,
+   "drag_def": 0.0538
   },
   "Milan": {
    "out": [
@@ -1038,60 +1021,6 @@
    ],
    "doubtful": [
     {
-     "player": "Luka Modric",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 12,
-     "goals": 0,
-     "assists": 2,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2026-12-06",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 810
-    },
-    {
-     "player": "Strahinja Pavlovic",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 11,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Illness",
-     "news": "Illness",
-     "expected_return": "2026-12-06",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 844
-    },
-    {
-     "player": "Davide Bartesaghi",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 7,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2026-12-06",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 400
-    },
-    {
      "player": "Pietro Terracciano",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1107,24 +1036,6 @@
      "sources": [
       "SportsGambler"
      ]
-    },
-    {
-     "player": "Ruben Loftus-Cheek",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 7,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2026-12-06",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 342
     },
     {
      "player": "Warren Bondo",
@@ -1145,9 +1056,9 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 2,
-   "drag_att": 0.059,
-   "drag_def": 0.0404
+   "doubtful_absences": 0,
+   "drag_att": 0.0362,
+   "drag_def": 0.007
   },
   "Monza": {
    "out": [],
@@ -1305,8 +1216,8 @@
    ],
    "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0717,
-   "drag_def": 0.0199
+   "drag_att": 0.0682,
+   "drag_def": 0.0186
   },
   "Parma": {
    "out": [
@@ -1608,24 +1519,6 @@
      "minutes": 926
     },
     {
-     "player": "Ardian Ismajli",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 11,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Hand",
-     "news": "Hand",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 728
-    },
-    {
      "player": "Ivan Ilic",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1646,7 +1539,7 @@
    "key_absences": 0,
    "doubtful_absences": 1,
    "drag_att": 0.0323,
-   "drag_def": 0.0193
+   "drag_def": 0.0
   },
   "Udinese": {
    "out": [
@@ -1776,30 +1669,12 @@
       "SportsGambler"
      ],
      "minutes": 762
-    },
-    {
-     "player": "Enzo Ebosse",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 8,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Ankle",
-     "news": "Ankle",
-     "expected_return": "2026-12-06",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 540
     }
    ],
    "key_absences": 2,
    "doubtful_absences": 1,
    "drag_att": 0.1521,
-   "drag_def": 0.0478
+   "drag_def": 0.0334
   },
   "Venezia": {
    "out": [
@@ -1839,23 +1714,6 @@
       "SportsGambler"
      ],
      "minutes": 164
-    },
-    {
-     "player": "Daniel Fila",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": "2026-12-06",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
     },
     {
      "player": "Mattia Compagnon",

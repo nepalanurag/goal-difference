@@ -2,7 +2,7 @@
  "league": "bundesliga",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-05T21:49:25.880638+00:00",
+ "fetched_at": "2026-12-06T21:43:16.283337+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Augsburg": {
@@ -83,7 +83,7 @@
    "key_absences": 0,
    "doubtful_absences": 1,
    "drag_att": 0.0,
-   "drag_def": 0.0324
+   "drag_def": 0.0302
   },
   "Bayern Munich": {
    "out": [
@@ -434,18 +434,18 @@
      "bucket": "doubtful",
      "kind": "doubtful",
      "position": "DEF",
-     "matches": 11,
+     "matches": 12,
      "goals": 0,
      "assists": 2,
-     "reason": "Knee",
-     "news": "Knee",
+     "reason": "Other",
+     "news": "Other",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 902
+     "minutes": 984
     },
     {
      "player": "Jessic Ngankam",
@@ -484,30 +484,11 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 2,
-   "drag_att": 0.023,
-   "drag_def": 0.0265
+   "drag_att": 0.0213,
+   "drag_def": 0.0266
   },
   "Elversberg": {
-   "out": [
-    {
-     "player": "Nicholas Mickelson",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 5,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Knee",
-     "news": "Knee",
-     "expected_return": null,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 120
-    }
-   ],
+   "out": [],
    "doubtful": [
     {
      "player": "Luis Seifert",
@@ -530,7 +511,7 @@
    "key_absences": 0,
    "doubtful_absences": 0,
    "drag_att": 0.0,
-   "drag_def": 0.0067
+   "drag_def": 0.0
   },
   "FC Koln": {
    "out": [
@@ -645,8 +626,8 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0361,
-   "drag_def": 0.0299
+   "drag_att": 0.0342,
+   "drag_def": 0.0273
   },
   "Freiburg": {
    "out": [
@@ -707,7 +688,7 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.0307,
+   "drag_att": 0.0288,
    "drag_def": 0.0
   },
   "Hamburg": {
@@ -789,8 +770,8 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0429,
-   "drag_def": 0.0151
+   "drag_att": 0.0383,
+   "drag_def": 0.0137
   },
   "Hoffenheim": {
    "out": [
@@ -925,8 +906,8 @@
    ],
    "key_absences": 2,
    "doubtful_absences": 1,
-   "drag_att": 0.0137,
-   "drag_def": 0.1044
+   "drag_att": 0.0127,
+   "drag_def": 0.0972
   },
   "Leverkusen": {
    "out": [
@@ -1040,8 +1021,8 @@
    ],
    "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0059,
-   "drag_def": 0.0421
+   "drag_att": 0.0055,
+   "drag_def": 0.0391
   },
   "M'gladbach": {
    "out": [
@@ -1120,8 +1101,8 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 2,
-   "drag_att": 0.016,
-   "drag_def": 0.0304
+   "drag_att": 0.0148,
+   "drag_def": 0.0281
   },
   "Mainz": {
    "out": [],
@@ -1166,7 +1147,7 @@
    "key_absences": 0,
    "doubtful_absences": 1,
    "drag_att": 0.0,
-   "drag_def": 0.0248
+   "drag_def": 0.023
   },
   "Paderborn": {
    "out": [],
@@ -1287,6 +1268,24 @@
      ]
     },
     {
+     "player": "Maxime Esteve",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 7,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 458
+    },
+    {
      "player": "Viggo Gebel",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1307,29 +1306,11 @@
    "key_absences": 0,
    "doubtful_absences": 0,
    "drag_att": 0.0,
-   "drag_def": 0.0
+   "drag_def": 0.0136
   },
   "Schalke 04": {
    "out": [],
    "doubtful": [
-    {
-     "player": "Timo Becker",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 8,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Foot",
-     "news": "Foot",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 598
-    },
     {
      "player": "Bryan Lasme",
      "bucket": "doubtful",
@@ -1421,9 +1402,9 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 1,
+   "doubtful_absences": 0,
    "drag_att": 0.0122,
-   "drag_def": 0.0322
+   "drag_def": 0.0138
   },
   "Stuttgart": {
    "out": [
@@ -1463,28 +1444,10 @@
      ]
     }
    ],
-   "doubtful": [
-    {
-     "player": "Noah Darvich",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 5,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
+   "doubtful": [],
    "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0107,
+   "drag_att": 0.0,
    "drag_def": 0.0545
   },
   "Union Berlin": {
@@ -1511,7 +1474,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "DEF",
-     "matches": 6,
+     "matches": 7,
      "goals": 0,
      "assists": 0,
      "reason": "Yellow cards",
@@ -1543,24 +1506,6 @@
    ],
    "doubtful": [
     {
-     "player": "Felix Uduokhai",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 6,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 492
-    },
-    {
      "player": "Rani Khedira",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1577,6 +1522,24 @@
       "SportsGambler"
      ],
      "minutes": 820
+    },
+    {
+     "player": "Felix Uduokhai",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 6,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 492
     },
     {
      "player": "Josip Juranovic",
@@ -1616,9 +1579,9 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 2,
-   "drag_att": 0.0347,
-   "drag_def": 0.0465
+   "doubtful_absences": 1,
+   "drag_att": 0.0315,
+   "drag_def": 0.0476
   },
   "Werder Bremen": {
    "out": [
@@ -1744,28 +1707,11 @@
       "SportsGambler"
      ],
      "minutes": 72
-    },
-    {
-     "player": "Skelly Alvero",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Calf",
-     "news": "Calf",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0096,
+   "drag_att": 0.009,
    "drag_def": 0.0
   }
  }
