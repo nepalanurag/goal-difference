@@ -194,3 +194,26 @@ def test_evaluate_lineup_calibration(tmp_path, monkeypatch):
     assert res["n"] == 10
     assert 0.0 < res["mean_pred"] < 1.0
     assert 0.0 < res["brier"] < 0.5
+
+
+def test_compute_scorer_probs_prefers_ensemble_xg_when_present(tmp_path, monkeypatch):
+    import json
+    import pandas as pd
+    from etl import config as cfg
+    from etl.scorer_probs import compute_scorer_probs
+
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    (tmp_path / "squad_players_bundesliga.json").write_text(json.dumps({
+        "players": [
+            {"name": "Fit Striker", "team": "Bayern Munich", "position": "FWD",
+             "goals": 8, "minutes_est": 720, "appearances": 9, "starts": 8},
+        ]
+    }))
+    pred = pd.DataFrame([{
+        "fixture_id": "b1", "date": "2026-11-28",
+        "home": "Bayern Munich", "away": "Dortmund",
+        "xg_home": 1.20, "xg_away": 1.40,
+        "xg_home_ens": 2.35, "xg_away_ens": 0.95,
+    }])
+    df = compute_scorer_probs({"bundesliga": pred})
+    assert float(df.iloc[0]["team_xg"]) == pytest.approx(2.35)

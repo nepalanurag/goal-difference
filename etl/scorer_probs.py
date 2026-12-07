@@ -439,14 +439,19 @@ def compute_scorer_probs(preds: dict[str, pd.DataFrame]) -> pd.DataFrame:
             continue
         avail_mods = _availability_modifiers(league)
         week = _this_week(pred)
-        lams = pd.concat([week["xg_home"], week["xg_away"]]).astype(float)
+        xh_col = "xg_home_ens" if "xg_home_ens" in week.columns else "xg_home"
+        xa_col = "xg_away_ens" if "xg_away_ens" in week.columns else "xg_away"
+        lams = pd.concat([week[xh_col].fillna(week["xg_home"]),
+                          week[xa_col].fillna(week["xg_away"])]).astype(float)
         league_avg = float(lams.mean()) if len(lams) else 1.0
         by_team: dict[str, list[dict]] = {}
         for p in pool:
             if p["team"]:
                 by_team.setdefault(p["team"], []).append(p)
         for _, r in week.iterrows():
-            for team, team_xg in ((r.home, r.xg_home), (r.away, r.xg_away)):
+            r_xh = r[xh_col] if pd.notna(r.get(xh_col)) else r.xg_home
+            r_xa = r[xa_col] if pd.notna(r.get(xa_col)) else r.xg_away
+            for team, team_xg in ((r.home, r_xh), (r.away, r_xa)):
                 cands = []
                 for p in by_team.get(team, []):
                     nk = _norm(p["name"] or "")

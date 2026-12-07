@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -207,22 +208,25 @@ FPL_TEAMS_URL = "https://fantasy.premierleague.com/api/bootstrap-static/"
 FPL_FIXTURES_URL = "https://fantasy.premierleague.com/api/fixtures/"
 
 
-def _fpl_get(url: str, cache_name: str) -> object:
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        raw = resp.read()
-    cache_raw(cache_name, raw)
-    return json.loads(raw)
+def _fpl_get(url: str, cache_name: str, attempts: int = 3) -> object:
+    last_exc: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                raw = resp.read()
+            cache_raw(cache_name, raw)
+            return json.loads(raw)
+        except Exception as exc:
+            last_exc = exc
+            if attempt + 1 < attempts:
+                time.sleep(1.5 * (attempt + 1))
+    raise last_exc  # type: ignore[misc]
 
 
-def fetch_fpl() -> pd.DataFrame:
-    """Live Premier League season from the FPL API (no key, unofficial)."""
+def _parse_fpl_payload(boot: dict, fixtures: list[dict]) -> pd.DataFrame:
+    """Convert raw FPL bootstrap + fixtures JSON payloads into OUTPUT_COLS."""
     league, season = "pl", settings.live_season
-    try:
-        boot = _fpl_get(FPL_TEAMS_URL, "fpl_bootstrap_static.json")
-        fixtures = _fpl_get(FPL_FIXTURES_URL, "fpl_fixtures.json")
-    except Exception as exc:
-        raise RuntimeError(f"FPL fetch failed: {exc}") from exc
     team_name = {t["id"]: canonicalize(t["name"], "pl", "fpl") for t in boot["teams"]}
     rows = []
     now_utc = datetime.now(timezone.utc)
@@ -242,6 +246,8 @@ def fetch_fpl() -> pd.DataFrame:
                     and (now_utc - ko_dt).total_seconds() > 3 * 3600):
                 finished = True
         kickoff = fx.get("kickoff_time", "")[:10]
+        if not kickoff or fx.get("team_h") not in team_name or fx.get("team_a") not in team_name:
+            continue
         home = team_name[fx["team_h"]]
         away = team_name[fx["team_a"]]
         fid = slugify(f"pl-{season}-{kickoff}-{home}-v-{away}")
@@ -262,6 +268,43 @@ def fetch_fpl() -> pd.DataFrame:
     log.info("fpl_fixtures", n=len(rows),
              finished=sum(1 for r in rows if r["status"] == "finished"))
     return _as_fixtures_df(rows)
+
+
+def fetch_fpl() -> pd.DataFrame:
+    """Live Premier League season from the FPL API (no key, unofficial)."""
+    try:
+        boot = _fpl_get(FPL_TEAMS_URL, "fpl_bootstrap_static.json")
+        fixtures = _fpl_get(FPL_FIXTURES_URL, "fpl_fixtures.json")
+    except Exception as exc:
+        raise RuntimeError(f"FPL fetch failed: {exc}") from exc
+    return _parse_fpl_payload(boot, fixtures)
+
+
+def _merge_missing_fixtures(primary_df: pd.DataFrame, secondary_df: pd.DataFrame) -> pd.DataFrame:
+    """Supplement ``primary_df`` with missing pairings or finished upgrades from ``secondary_df``."""
+    if secondary_df.empty:
+        return primary_df
+    if primary_df.empty:
+        return secondary_df.copy()
+    out = primary_df.copy()
+    pair_to_idx: dict[tuple[str, str], int] = {
+        (r["home"], r["away"]): int(idx) for idx, r in out.iterrows()
+    }
+    extra_rows = []
+    for _, sr in secondary_df.iterrows():
+        pair = (sr["home"], sr["away"])
+        if pair not in pair_to_idx:
+            extra_rows.append(sr.to_dict())
+            pair_to_idx[pair] = -1
+        else:
+            pidx = pair_to_idx[pair]
+            if pidx >= 0 and out.at[pidx, "status"] != "finished" and sr["status"] == "finished":
+                for col in ("fixture_id", "date", "home_goals", "away_goals", "status", *STAT_COLS):
+                    if col in out.columns and col in sr.index and pd.notna(sr[col]):
+                        out.at[pidx, col] = sr[col]
+    if extra_rows:
+        out = pd.concat([out, _as_fixtures_df(extra_rows)], ignore_index=True)
+    return out
 
 
 # ---------------------------------------------------------------- ESPN source
@@ -293,15 +336,15 @@ def _merge_csv_stats(live_df: pd.DataFrame, csv_df: pd.DataFrame) -> pd.DataFram
     return out
 
 
-def fetch_espn_results(league: str, season: str) -> pd.DataFrame:
+def fetch_espn_results(league: str, season: str, include_future: bool = False) -> pd.DataFrame:
     """Live-season fixtures+results for a league via ESPN scoreboard.
 
-    Fetches every date from season start to today. Returns OUTPUT_COLS
-    DataFrame with provenance="espn". Raises on total failure.
+    Fetches every date from season start to today (or season end when
+    ``include_future=True``). Returns OUTPUT_COLS DataFrame with provenance="espn".
     """
     from .uefa import fetch_espn_league
-    today = date.today().isoformat()
-    rows = fetch_espn_league(league, ESPN_SEASON_START, today)
+    end = f"{int(season) + 1}-06-30" if include_future else date.today().isoformat()
+    rows = fetch_espn_league(league, ESPN_SEASON_START, end)
     if not rows:
         raise RuntimeError(f"ESPN returned no fixtures for {league}")
     out = []
@@ -340,7 +383,27 @@ def extract_league_season(league: str, season: str, prefer_csv: bool) -> pd.Data
             try:
                 live_df = fetch_fpl()
             except Exception as exc:
-                log.warning("fpl_failed_falling_back_to_csv", error=str(exc)[:200])
+                log.warning("fpl_failed_trying_espn", error=str(exc)[:200])
+                try:
+                    live_df = fetch_espn_results("pl", season, include_future=True)
+                except Exception as exc_espn:
+                    log.warning("espn_pl_failed_trying_cache", error=str(exc_espn)[:200])
+                    boot_p, fix_p = cached("fpl_bootstrap_static.json"), cached("fpl_fixtures.json")
+                    if boot_p and fix_p:
+                        try:
+                            live_df = _parse_fpl_payload(
+                                json.loads(boot_p.read_text()),
+                                json.loads(fix_p.read_text()),
+                            )
+                        except Exception:
+                            live_df = None
+                    if live_df is None:
+                        prev_path = settings.data_dir / "fixtures_pl.csv"
+                        if prev_path.exists():
+                            prev_all = pd.read_csv(prev_path, dtype={"season": str})
+                            prev_live = prev_all[prev_all["season"] == season].copy()
+                            if not prev_live.empty:
+                                live_df = prev_live
         elif league in ESPN_LEAGUES:
             try:
                 live_df = fetch_espn_results(league, season)
@@ -351,6 +414,7 @@ def extract_league_season(league: str, season: str, prefer_csv: bool) -> pd.Data
             try:
                 csv_df = fetch_csv(league, season)
                 live_df = _merge_csv_stats(live_df, csv_df)
+                live_df = _merge_missing_fixtures(live_df, csv_df)
             except Exception as exc:
                 log.warning("live_csv_backfill_skipped", league=league,
                             season=season, error=str(exc)[:200])
@@ -524,10 +588,11 @@ def append_reconstructed_schedules(leagues: list[str]) -> None:
     today = date.today().isoformat()
     end = f"{int(season) + 1}-06-30"
     for league in leagues:
-        if league == "pl":
-            continue  # PL has real scheduled fixtures from FPL
         path = settings.data_dir / f"fixtures_{league}.csv"
         df = pd.read_csv(path, dtype={"season": str})
+        expected_total = settings.leagues[league]["n_teams"] * (settings.leagues[league]["n_teams"] - 1)
+        if league == "pl" and len(df[df["season"] == season]) >= expected_total:
+            continue  # PL already has its complete schedule from FPL/ESPN
         mask = ~((df["season"] == season) &
                  (df["provenance"].isin(["schedule_reconstructed", "espn"])) &
                  (df["status"] == "scheduled"))

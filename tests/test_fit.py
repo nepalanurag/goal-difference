@@ -302,7 +302,7 @@ def test_dc_l2_shrinkage_and_promoted_prior():
     m.params = p_reg
     unseen_df = pd.DataFrame([{"home": "PROMOTED", "away": "A"}])
     lh_unseen, _ = m.lambdas(unseen_df)
-    expected_lh = np.exp(p_reg["home_adv"] + p_reg["prior_attack"] - p_reg["defense"]["A"])
+    expected_lh = np.exp(p_reg.get("base", 0.0) + p_reg["home_adv"] + p_reg["prior_attack"] - p_reg["defense"]["A"])
     assert np.isclose(lh_unseen[0], expected_lh, atol=1e-9)
 
 
@@ -528,6 +528,81 @@ def test_ordinal_xgb_poisson_and_two_way_log_pool():
     cal = fit_log_pool(p_ord, p_xp, y[200:])
     p_blend = apply_log_pool(p_ord, p_xp, cal)
     assert p_blend.shape == (60, 3) and np.allclose(p_blend.sum(axis=1), 1.0)
+
+
+def test_dixon_coles_away_goals_preserve_base_intercept():
+    rng = np.random.default_rng(7)
+    teams = ["A", "B", "C", "D", "E", "F"]
+    rows = []
+    start = pd.Timestamp("2025-01-01")
+    for k in range(180):
+        h, a = rng.choice(teams, size=2, replace=False)
+        rows.append({
+            "home": h, "away": a,
+            "home_goals": int(rng.poisson(1.75)),
+            "away_goals": int(rng.poisson(1.45)),
+            "date": start + pd.Timedelta(days=k),
+        })
+    df = pd.DataFrame(rows)
+    dc = DixonColesModel()
+    assert dc.fit(df, xi=0.001)
+    assert "base" in dc.params and dc.params["base"] > 0.15
+    lh, la = dc.lambdas(df)
+    assert abs(float(np.mean(la)) - float(df["away_goals"].mean())) < 0.06
+    assert abs(float(np.mean(lh)) - float(df["home_goals"].mean())) < 0.06
+
+
+def test_ensemble_expected_goals_consistent_with_p_ens():
+    from etl.fit import dc_scoreline_grid, ensemble_expected_goals, reshape_grid_to_marginals
+
+    xh, xa, rho = 1.0, 1.4, -0.05
+    p_ens = np.array([[0.32, 0.30, 0.38]])  # home actually favored vs DC away favorite
+    enh, ena = ensemble_expected_goals(np.array([xh]), np.array([xa]), rho, p_ens)
+    grid = reshape_grid_to_marginals(dc_scoreline_grid(xh, xa, rho), p_ens[0])
+    r = np.arange(grid.shape[0], dtype=float)
+    assert np.isclose(enh[0], float((grid.sum(axis=1) * r).sum()), atol=1e-6)
+    assert np.isclose(ena[0], float((grid.sum(axis=0) * r).sum()), atol=1e-6)
+    assert enh[0] > ena[0]  # home favored -> home ensemble xG > away ensemble xG
+
+
+def test_shot_expectation_model_predicts_matchup_shots_and_sot():
+    from etl.fit import ShotExpectationModel
+
+    rng = np.random.default_rng(13)
+    n = 160
+    h_att = rng.uniform(8.0, 18.0, n)
+    a_def = rng.uniform(9.0, 16.0, n)
+    a_att = rng.uniform(8.0, 18.0, n)
+    h_def = rng.uniform(9.0, 16.0, n)
+    df = pd.DataFrame({
+        "h_shots_ewma": h_att, "h_shots_eb": h_att,
+        "a_shots_ewma": a_att, "a_shots_eb": a_att,
+        "h_sot_ewma": h_att * 0.35, "h_sot_eb": h_att * 0.35,
+        "a_sot_ewma": a_att * 0.35, "a_sot_eb": a_att * 0.35,
+        "h_shots_conc_eb": h_def, "a_shots_conc_eb": a_def,
+        "h_shot_diff_ewma": h_att - h_def, "a_shot_diff_ewma": a_att - a_def,
+        "h_xg_proxy_ewma": h_att * 0.10, "a_xg_proxy_ewma": a_att * 0.10,
+        "h_corners_ewma": h_att * 0.4, "a_corners_ewma": a_att * 0.4,
+        "h_corners_conc_eb": h_def * 0.4, "a_corners_conc_eb": a_def * 0.4,
+        "h_opp_att_sot": (h_att - 12.0) * 0.25, "a_opp_att_sot": (a_att - 12.0) * 0.25,
+        "h_opp_def_sot": (12.0 - h_def) * 0.25, "a_opp_def_sot": (12.0 - a_def) * 0.25,
+        "h_opp_att_xg": (h_att - 12.0) * 0.08, "a_opp_att_xg": (a_att - 12.0) * 0.08,
+        "h_opp_def_xg": (12.0 - h_def) * 0.08, "a_opp_def_xg": (12.0 - a_def) * 0.08,
+        "elo_diff": (h_att - a_att) * 20.0, "pi_diff": (h_att - a_att) * 0.1,
+        "hs": np.clip(0.65 * h_att + 0.35 * a_def + 1.5 + rng.normal(0, 1.0, n), 1, 35),
+        "as_": np.clip(0.65 * a_att + 0.35 * h_def - 1.5 + rng.normal(0, 1.0, n), 1, 35),
+    })
+    df["hst"] = np.clip(df["hs"] * 0.36 + rng.normal(0, 0.5, n), 0, df["hs"])
+    df["ast"] = np.clip(df["as_"] * 0.36 + rng.normal(0, 0.5, n), 0, df["as_"])
+
+    m = ShotExpectationModel().fit(df)
+    m2 = ShotExpectationModel.from_dict(m.to_dict())
+    test = df.iloc[:2].copy()
+    test.loc[0, ["h_shots_ewma", "h_shots_eb", "a_shots_conc_eb"]] = [19.0, 19.0, 17.0]
+    test.loc[1, ["h_shots_ewma", "h_shots_eb", "a_shots_conc_eb"]] = [8.0, 8.0, 9.0]
+    sh, sa, sth, sta = m2.predict(test)
+    assert sh[0] > sh[1] and sth[0] > sth[1]
+    assert np.all((0.0 <= sth) & (sth <= sh)) and np.all((0.0 <= sta) & (sta <= sa))
 
 
 

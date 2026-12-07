@@ -570,3 +570,30 @@ def test_build_track_record_renders_new_models_and_cohort_ledger(tmp_path, monke
     assert "v2026-12-02" in html and "v2026-10-06" in html
     assert "vs Mkt LL" in html
     assert "Ordinal Logit" in build_site.build_methodology(datas, "2026-12-02")
+
+
+def test_build_league_and_fixture_render_ensemble_xg_and_expected_shots(tmp_path, monkeypatch):
+    from etl import build_site
+
+    _seed_site_league(tmp_path, league="pl")
+    pred = pd.DataFrame([{
+        "fixture_id": "f_up", "date": "2026-10-25", "home": "Arsenal", "away": "Chelsea",
+        "p_home_poisson": 0.45, "p_draw_poisson": 0.25, "p_away_poisson": 0.30,
+        "p_home_ml": 0.58, "p_draw_ml": 0.24, "p_away_ml": 0.18,
+        "p_home_ens": 0.54, "p_draw_ens": 0.25, "p_away_ens": 0.21,
+        "xg_home": 1.35, "xg_away": 1.05,
+        "xg_home_ens": 1.62, "xg_away_ens": 0.94,
+        "xs_home": 16.4, "xs_away": 10.2,
+        "xsot_home": 5.8, "xsot_away": 3.4,
+    }])
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    ld = LeagueData("pl")
+    lg_html = build_site.build_league("pl", ld, pred, "2026-10-20")
+    assert "xG 1.62 - 0.94" in lg_html
+    assert "Shots 16.4 - 10.2 (5.8 - 3.4 SoT)" in lg_html
+
+    fx_html = build_site.build_fixture("pl", ld, pred.iloc[0], {}, "2026-10-20")
+    assert "1.62 - 0.94" in fx_html
+    assert "1.35 - 1.05" in fx_html
+    assert "Expected shots" in fx_html
+    assert "16.4" in fx_html and "5.8" in fx_html

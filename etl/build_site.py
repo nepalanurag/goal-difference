@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 from .config import settings
-from .features import TeamHistory
+from .features import CausalXGCalibrator, TeamHistory
 from .logging_setup import get_logger
 from .scorer_probs import BUNDESLIGA_CLUB_MAP, normalize_laliga_team
 from .team_names import CANONICAL, TOP5_TEAMS, canonicalize, team_league_map
@@ -1109,26 +1109,36 @@ class LeagueData:
         """Up-to-date TeamHistory features across all finished fixtures."""
         if not hasattr(self, "_team_states"):
             histories: dict[str, TeamHistory] = {}
+            xg_cal = CausalXGCalibrator()
             num = lambda v: None if pd.isna(v) else float(v)
             accepts_season = "season" in inspect.signature(TeamHistory.add).parameters
             for _, r in self.finished.sort_values("date").iterrows():
                 datestr = str(r["date"])[:10]
                 hg, ag = int(r["home_goals"]), int(r["away_goals"])
+                hs_v, as_v = num(r.get("hs")), num(r.get("as_"))
+                hst_v, ast_v = num(r.get("hst")), num(r.get("ast"))
+                hc_v, ac_v = num(r.get("hc")), num(r.get("ac"))
+                h_xgp = xg_cal.predict(hs_v, hst_v, hc_v, is_home=True)
+                a_xgp = xg_cal.predict(as_v, ast_v, ac_v, is_home=False)
                 h_stats = {
-                    "shots": num(r.get("hs")), "shots_conc": num(r.get("as_")),
-                    "sot": num(r.get("hst")), "corners": num(r.get("hc")),
-                    "corners_conc": num(r.get("ac")), "real_xg": num(r.get("hxg")),
+                    "shots": hs_v, "shots_conc": as_v,
+                    "sot": hst_v, "corners": hc_v,
+                    "corners_conc": ac_v, "real_xg": num(r.get("hxg")),
                     "fouls": num(r.get("hf")),
                     "cards": (num(r.get("hy")) or 0.0) + (num(r.get("hr")) or 0.0) * 2.0
                     if pd.notna(r.get("hy")) or pd.notna(r.get("hr")) else None,
+                    **({"xg_proxy": h_xgp} if h_xgp is not None else {}),
+                    **({"xga_proxy": a_xgp} if a_xgp is not None else {}),
                 }
                 a_stats = {
-                    "shots": num(r.get("as_")), "shots_conc": num(r.get("hs")),
-                    "sot": num(r.get("ast")), "corners": num(r.get("ac")),
-                    "corners_conc": num(r.get("hc")), "real_xg": num(r.get("axg")),
+                    "shots": as_v, "shots_conc": hs_v,
+                    "sot": ast_v, "corners": ac_v,
+                    "corners_conc": hc_v, "real_xg": num(r.get("axg")),
                     "fouls": num(r.get("af")),
                     "cards": (num(r.get("ay")) or 0.0) + (num(r.get("ar")) or 0.0) * 2.0
                     if pd.notna(r.get("ay")) or pd.notna(r.get("ar")) else None,
+                    **({"xg_proxy": a_xgp} if a_xgp is not None else {}),
+                    **({"xga_proxy": h_xgp} if h_xgp is not None else {}),
                 }
                 extra = (
                     {"season": str(r["season"])}
@@ -1139,6 +1149,8 @@ class LeagueData:
                     datestr, "H", hg, ag, h_stats, r["away"], **extra)
                 histories.setdefault(r["away"], TeamHistory()).add(
                     datestr, "A", ag, hg, a_stats, r["home"], **extra)
+                xg_cal.update(hs_v, hst_v, hc_v, is_home=True, goals=hg)
+                xg_cal.update(as_v, ast_v, ac_v, is_home=False, goals=ag)
             self._team_states = {t: h.features() for t, h in histories.items()}
         return dict(self._team_states.get(team, {}))
 
@@ -1739,13 +1751,26 @@ def build_league(league: str, ld: LeagueData, pred: pd.DataFrame,
                     pd.to_datetime(first) + pd.Timedelta(days=4)]
         cards = []
         for _, r in week.iterrows():
+            rd = r.to_dict()
+            c_xg_h = _first_finite(rd, "xg_home_ens", "xg_home", default=0.0)
+            c_xg_a = _first_finite(rd, "xg_away_ens", "xg_away", default=0.0)
+            c_xs_h = _first_finite(rd, "xs_home")
+            c_xs_a = _first_finite(rd, "xs_away")
+            c_st_h = _first_finite(rd, "xsot_home")
+            c_st_a = _first_finite(rd, "xsot_away")
+            shots_txt = (
+                f" &middot; Shots {c_xs_h:.1f} - {c_xs_a:.1f}"
+                + (f" ({c_st_h:.1f} - {c_st_a:.1f} SoT)"
+                   if c_st_h is not None and c_st_a is not None else "")
+                if c_xs_h is not None and c_xs_a is not None else ""
+            )
             cards.append(f"""<div class="card">
 <div class="cond"><span class="faint mono small">{r.date}</span></div>
 <div style="font-size:1.15em;margin-bottom:8px"><a class="fixlink"
 href="{SITE_BASE}/leagues/{league}/fixtures/{r.fixture_id}.html">{esc(r.home)} v {esc(r.away)}</a></div>
 {prob_bar(r.p_home_ens, r.p_draw_ens, r.p_away_ens)}
 {prob_legend(r.home, r.away)}
-<div class="small muted" style="margin-top:6px">xG {r.xg_home:.2f} - {r.xg_away:.2f}</div>
+<div class="small muted" style="margin-top:6px">xG {c_xg_h:.2f} - {c_xg_a:.2f}{shots_txt}</div>
 {watch_html(r.fixture_id, scorers=scorers)}
 </div>""")
         fix_html = f"<h2>This matchday</h2><div class='grid g2'>{''.join(cards)}</div>"
@@ -1975,6 +2000,20 @@ def build_fixture(league: str, ld: LeagueData, row: pd.Series,
 </div>
 <div class="h2h-matches">{matches_list}</div>"""
 
+    row_d = row.to_dict() if hasattr(row, "to_dict") else dict(row)
+    xg_ens_h = _first_finite(row_d, "xg_home_ens", "xg_home", default=0.0)
+    xg_ens_a = _first_finite(row_d, "xg_away_ens", "xg_away", default=0.0)
+    xs_h = _first_finite(row_d, "xs_home")
+    xs_a = _first_finite(row_d, "xs_away")
+    xsot_h = _first_finite(row_d, "xsot_home")
+    xsot_a = _first_finite(row_d, "xsot_away")
+    shots_pred_bit = (
+        f" &middot; Expected shots: <span class=\"mono\">{xs_h:.1f} - {xs_a:.1f}</span>"
+        + (f" (<span class=\"mono\">{xsot_h:.1f} - {xsot_a:.1f}</span> on target)"
+           if xsot_h is not None and xsot_a is not None else "")
+        if xs_h is not None and xs_a is not None else ""
+    )
+
     ml_label = _ml_display_name((ld.params or {}).get("chosen_ml"))
     probs = f"""<div class="card" id="probviews"><h3>Model probabilities</h3>
 <table><tr><th></th><th class="num">Home</th><th class="num">Draw</th><th class="num">Away</th></tr>
@@ -1987,14 +2026,14 @@ def build_fixture(league: str, ld: LeagueData, row: pd.Series,
 </table>
 <div class="probview" data-view="poisson" hidden>
 {prob_bar(row.p_home_poisson, row.p_draw_poisson, row.p_away_poisson)}
-<p class="small muted" style="margin-top:4px">Poisson (Dixon-Coles) only.</p></div>
+<p class="small muted" style="margin-top:4px">Poisson (Dixon-Coles) only &middot; Expected goals: <span class="mono">{row.xg_home:.2f} - {row.xg_away:.2f}</span>.</p></div>
 <div class="probview" data-view="ml" hidden>
 {prob_bar(row.p_home_ml, row.p_draw_ml, row.p_away_ml)}
 <p class="small muted" style="margin-top:4px">{esc(ml_label)} (odds-free fundamentals) only.</p></div>
 <div class="probview" data-view="ensemble">
 {prob_bar(row.p_home_ens, row.p_draw_ens, row.p_away_ens)}
 {prob_legend(home, away)}
-<p class="small muted">Expected goals: <span class="mono">{row.xg_home:.2f} - {row.xg_away:.2f}</span>.
+<p class="small muted">Expected goals: <span class="mono">{xg_ens_h:.2f} - {xg_ens_a:.2f}</span>{shots_pred_bit}.
 Each row sums to 100%.</p></div></div>"""
 
     # What to expect: key numbers card.
@@ -2044,6 +2083,16 @@ Each row sums to 100%.</p></div></div>"""
         if h_xgp is not None and a_xgp is not None else ""
     )
 
+    exp_shots_row = (
+        f"<tr><td class=\"muted\">Expected shots</td><td>{esc(home)} "
+        f"<span class=\"mono\">{xs_h:.1f}</span>"
+        + (f" (<span class=\"mono\">{xsot_h:.1f}</span> on target)" if xsot_h is not None else "")
+        + f" vs {esc(away)} <span class=\"mono\">{xs_a:.1f}</span>"
+        + (f" (<span class=\"mono\">{xsot_a:.1f}</span> on target)" if xsot_a is not None else "")
+        + " <span class=\"faint\">(matchup Ridge)</span></td></tr>\n"
+        if xs_h is not None and xs_a is not None else ""
+    )
+
     expect = f"""<div class="card"><h3>What to expect</h3><table class="small">
 <tr><td class="muted">Headline</td><td><b>{esc(home if row.p_home_ens >= row.p_away_ens else away)}</b>
 <span class="muted">favored at</span> <b>{pct(max(row.p_home_ens, row.p_away_ens))}</b>
@@ -2051,7 +2100,7 @@ Each row sums to 100%.</p></div></div>"""
 <tr><td class="muted">Attack vs defense</td><td>{esc(home)} score
 <span class="mono">{h_att:.2f}</span>/game ({_rate_lbl(h_att_k)}); {esc(away)} concede
 <span class="mono">{a_def:.2f}</span>/game ({_rate_lbl(a_def_k)}){att_extra}</td></tr>
-<tr><td class="muted">Shot dominance</td><td>{esc(home)} <span class="mono">{_fmt(h_sd, '+.1f')}</span>
+{exp_shots_row}<tr><td class="muted">Shot dominance</td><td>{esc(home)} <span class="mono">{_fmt(h_sd, '+.1f')}</span>
 vs {esc(away)} <span class="mono">{_fmt(a_sd, '+.1f')}</span> per game
 <span class="faint">(shot-based{sd_extra})</span></td></tr>
 <tr><td class="muted">Head-to-head edge</td><td>{esc(home)}

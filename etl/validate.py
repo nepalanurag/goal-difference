@@ -146,6 +146,21 @@ ROW_COUNT_BAND = 0.20
 GOAL_MEAN_LO, GOAL_MEAN_HI = 0.5, 3.0
 
 
+def _check_live_scheduled_present(df: pd.DataFrame, league: str):
+    """Incomplete live seasons must include remaining scheduled fixtures."""
+    live = df[df["season"] == settings.live_season]
+    if live.empty:
+        return True, "skipped: no live-season rows", pd.Index([])
+    n_teams = int(settings.leagues[league]["n_teams"])
+    expected = n_teams * (n_teams - 1)
+    fin = int((live["status"] == "finished").sum())
+    sched = int((live["status"] == "scheduled").sum())
+    if 0 < fin < expected and sched == 0:
+        return False, (f"live season incomplete ({fin}/{expected} finished) "
+                       "with 0 scheduled fixtures"), pd.Index([])
+    return True, f"live {fin} finished, {sched} scheduled, ok", pd.Index([])
+
+
 def _check_freshness(df: pd.DataFrame, league: str):
     """The live season must cover the present within the freshness window.
 
@@ -259,6 +274,7 @@ def validate_league(
             ("goals_iff_finished", _check_goals_iff_finished),
             ("teams_in_set", _check_teams_in_set, league),
             ("dates_non_decreasing", _check_dates_non_decreasing),
+            ("live_scheduled", _check_live_scheduled_present, league),
             ("freshness", _check_freshness, league),
             ("row_count_band", _check_row_count_band, league, reference_path),
             ("goal_distribution", _check_goal_distribution),
@@ -268,7 +284,7 @@ def validate_league(
             offender_idx = offender_idx.union(bad_idx)
     else:
         for name in ("finished_count", "duplicate_ids", "goals_iff_finished",
-                     "teams_in_set", "dates_non_decreasing",
+                     "teams_in_set", "dates_non_decreasing", "live_scheduled",
                      "freshness", "row_count_band", "goal_distribution"):
             checks[name] = {"ok": False, "detail": "skipped: schema failed"}
 

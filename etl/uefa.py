@@ -40,6 +40,7 @@ CONGESTION_CUP_SLUGS = {
 
 # Domestic league slugs for real fixture data (replaces schedule reconstruction).
 LEAGUE_SLUGS = {
+    "pl": "eng.1",
     "laliga": "esp.1",
     "bundesliga": "ger.1",
     "seriea": "ita.1",

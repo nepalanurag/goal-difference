@@ -301,3 +301,12 @@ def test_corners_and_xg_out_of_bounds_fail(tmp_path, col, bad_val):
     (ok, checks, _), _, _, _ = _run(df, tmp_path)
     assert ok is False
     assert checks["schema"]["ok"] is False
+
+
+def test_live_season_fails_when_incomplete_and_zero_scheduled(tmp_path):
+    # Incomplete live season (130 < 380 finished) with 0 scheduled fixtures
+    # would yield 100% title odds; validation must reject it loudly.
+    df = _live_frame(n_finished=4, last_played_offset=1, scheduled=False)
+    (ok, checks, _), _, _, _ = _run(df, tmp_path)
+    assert ok is False
+    assert checks["live_scheduled"]["ok"] is False

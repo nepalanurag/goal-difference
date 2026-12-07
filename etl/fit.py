@@ -45,7 +45,7 @@ from scipy.optimize import minimize
 from scipy.special import gammaln, logsumexp, softmax
 from scipy.stats import poisson
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import LogisticRegression, PoissonRegressor
+from sklearn.linear_model import LogisticRegression, PoissonRegressor, RidgeCV
 from sklearn.metrics import accuracy_score, log_loss
 from sklearn.model_selection import TimeSeriesSplit
 from sklearn.pipeline import Pipeline
@@ -259,7 +259,8 @@ def fit_dixon_coles(homes: list[str], aways: list[str],
         "teams": teams,
         "attack": att_dict,
         "defense": dfn_dict,
-        "home_adv": float(res.x[0] + ma - md),
+        "base": float(ma - md),
+        "home_adv": float(res.x[0]),
         "covid_ha": float(res.x[2]) if use_covid else 0.0,
         "rho": float(res.x[1]),
         "xi": float(xi),
@@ -345,6 +346,20 @@ def reshape_grid_to_marginals(grid: np.ndarray,
             out[h, a] *= target[k] / cur[k] if cur[k] > 1e-12 else 0.0
     s = out.sum()
     return out / s if s > 0 else out
+
+
+def ensemble_expected_goals(
+    xg_h: np.ndarray, xg_a: np.ndarray, rho: float, p_ens: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Compute scoreline-implied expected goals aligned to calibrated Ensemble 1X2."""
+    r = np.arange(DC_GRID_SIZE, dtype=float)
+    out_h = np.empty(len(xg_h), dtype=float)
+    out_a = np.empty(len(xg_a), dtype=float)
+    for i, (lh, la, pe) in enumerate(zip(xg_h, xg_a, p_ens)):
+        grid = reshape_grid_to_marginals(dc_scoreline_grid(float(lh), float(la), rho), pe)
+        out_h[i] = float((grid.sum(axis=1) * r).sum())
+        out_a[i] = float((grid.sum(axis=0) * r).sum())
+    return out_h, out_a
 
 
 def _dc_probs_batch(lh: np.ndarray, la: np.ndarray, rho: float,
@@ -466,14 +481,16 @@ class DixonColesModel:
         assert p is not None, "DixonColesModel not fitted"
         att = p["attack"]
         dfn = p["defense"]
+        base = float(p.get("base", 0.0))
         prior_att = float(p.get("prior_attack", 0.0))
         prior_dfn = float(p.get("prior_defense", 0.0))
         homes = df["home"].tolist()
         aways = df["away"].tolist()
-        lh = np.exp(p["home_adv"]
+        lh = np.exp(base + p["home_adv"]
                     + np.array([att.get(t, prior_att) for t in homes])
                     - np.array([dfn.get(t, prior_dfn) for t in aways]))
-        la = np.exp(np.array([att.get(t, prior_att) for t in aways])
+        la = np.exp(base
+                    + np.array([att.get(t, prior_att) for t in aways])
                     - np.array([dfn.get(t, prior_dfn) for t in homes]))
         return np.clip(lh, EPS, None), np.clip(la, EPS, None)
 
@@ -719,6 +736,109 @@ class XGBPoissonModel:
         m = cls(rho=float(d.get("rho", -0.05)))
         m.reg_h = d["reg_h"]
         m.reg_a = d["reg_a"]
+        return m
+
+
+class ShotExpectationModel:
+    """Matchup-adjusted RidgeCV model for expected total shots and shots on target."""
+
+    SHOT_ALPHAS = (50.0, 200.0, 500.0, 1000.0)
+
+    def __init__(self) -> None:
+        self.shots_pipe: Pipeline | None = None
+        self.sot_pipe: Pipeline | None = None
+
+    @staticmethod
+    def _col(df: pd.DataFrame, name: str, sign: float = 1.0) -> np.ndarray:
+        if name not in df.columns:
+            return np.full(len(df), np.nan, dtype=float)
+        return pd.to_numeric(df[name], errors="coerce").to_numpy(dtype=float) * sign
+
+    @classmethod
+    def _build_team_matrix(cls, df: pd.DataFrame) -> np.ndarray:
+        """Stack home and away attacking perspectives with opponent defense & venue."""
+        n = len(df)
+        h_mat = np.column_stack([
+            cls._col(df, "h_shots_ewma"), cls._col(df, "h_shots_eb"),
+            cls._col(df, "h_sot_ewma"), cls._col(df, "h_sot_eb"),
+            cls._col(df, "h_shot_diff_ewma"), cls._col(df, "h_xg_proxy_ewma"),
+            cls._col(df, "h_corners_ewma"),
+            cls._col(df, "a_shots_conc_eb"), cls._col(df, "a_corners_conc_eb"),
+            cls._col(df, "a_shot_diff_ewma"),
+            cls._col(df, "a_opp_def_sot"), cls._col(df, "h_opp_att_sot"),
+            cls._col(df, "a_opp_def_xg"), cls._col(df, "h_opp_att_xg"),
+            cls._col(df, "elo_diff", 1.0), cls._col(df, "pi_diff", 1.0),
+            np.ones(n, dtype=float),
+        ])
+        a_mat = np.column_stack([
+            cls._col(df, "a_shots_ewma"), cls._col(df, "a_shots_eb"),
+            cls._col(df, "a_sot_ewma"), cls._col(df, "a_sot_eb"),
+            cls._col(df, "a_shot_diff_ewma"), cls._col(df, "a_xg_proxy_ewma"),
+            cls._col(df, "a_corners_ewma"),
+            cls._col(df, "h_shots_conc_eb"), cls._col(df, "h_corners_conc_eb"),
+            cls._col(df, "h_shot_diff_ewma"),
+            cls._col(df, "h_opp_def_sot"), cls._col(df, "a_opp_att_sot"),
+            cls._col(df, "h_opp_def_xg"), cls._col(df, "a_opp_att_xg"),
+            cls._col(df, "elo_diff", -1.0), cls._col(df, "pi_diff", -1.0),
+            np.zeros(n, dtype=float),
+        ])
+        return np.ascontiguousarray(np.vstack([h_mat, a_mat]))
+
+    def fit(self, df: pd.DataFrame) -> "ShotExpectationModel":
+        req = {"hs", "as_", "hst", "ast"}
+        if not req.issubset(df.columns):
+            raise ValueError("ShotExpectationModel.fit requires hs, as_, hst, ast")
+        sub_s = df.dropna(subset=["hs", "as_"])
+        if len(sub_s) >= 20:
+            Xs = self._build_team_matrix(sub_s)
+            ys = np.concatenate([
+                pd.to_numeric(sub_s["hs"], errors="coerce").to_numpy(dtype=float),
+                pd.to_numeric(sub_s["as_"], errors="coerce").to_numpy(dtype=float),
+            ])
+            self.shots_pipe = Pipeline([
+                ("imp", SimpleImputer(strategy="median")),
+                ("sc", StandardScaler()),
+                ("reg", RidgeCV(alphas=self.SHOT_ALPHAS)),
+            ]).fit(Xs, ys)
+        sub_t = df.dropna(subset=["hst", "ast"])
+        if len(sub_t) >= 20:
+            Xt = self._build_team_matrix(sub_t)
+            yt = np.concatenate([
+                pd.to_numeric(sub_t["hst"], errors="coerce").to_numpy(dtype=float),
+                pd.to_numeric(sub_t["ast"], errors="coerce").to_numpy(dtype=float),
+            ])
+            self.sot_pipe = Pipeline([
+                ("imp", SimpleImputer(strategy="median")),
+                ("sc", StandardScaler()),
+                ("reg", RidgeCV(alphas=self.SHOT_ALPHAS)),
+            ]).fit(Xt, yt)
+        return self
+
+    def predict(self, df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        n = len(df)
+        if n == 0 or self.shots_pipe is None or self.sot_pipe is None:
+            z = np.zeros(n, dtype=float)
+            return z, z, z, z
+        X = self._build_team_matrix(df)
+        s_all = np.clip(self.shots_pipe.predict(X), 0.5, 40.0)
+        t_all = np.clip(self.sot_pipe.predict(X), 0.0, 25.0)
+        sh, sa = s_all[:n], s_all[n:]
+        sth = np.minimum(t_all[:n], sh)
+        sta = np.minimum(t_all[n:], sa)
+        return sh, sa, sth, sta
+
+    def to_dict(self) -> dict:
+        return {
+            "_kind": "shot_expectation",
+            "shots_pipe": self.shots_pipe,
+            "sot_pipe": self.sot_pipe,
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "ShotExpectationModel":
+        m = cls()
+        m.shots_pipe = d.get("shots_pipe")
+        m.sot_pipe = d.get("sot_pipe")
         return m
 
 
@@ -1213,6 +1333,15 @@ def _fit_league_body(league: str, df: pd.DataFrame, feature_cols: list[str],
     joblib.dump(ml_to_save, models_dir / f"{league}_{chosen_ml}.joblib")
     joblib.dump(final_feature_cols, models_dir / f"{league}_features.joblib")
 
+    fix_path = settings.data_dir / f"fixtures_{league}.csv"
+    if fix_path.exists():
+        fx_stats = pd.read_csv(fix_path, usecols=lambda c: c in {"fixture_id", "hs", "as_", "hst", "ast"})
+        if {"fixture_id", "hs", "as_", "hst", "ast"}.issubset(fx_stats.columns):
+            df_shots = df.merge(fx_stats, on="fixture_id", how="inner")
+            if len(df_shots.dropna(subset=["hs", "as_", "hst", "ast"])) >= 60:
+                sm = ShotExpectationModel().fit(df_shots)
+                joblib.dump(sm.to_dict(), models_dir / f"{league}_shots.joblib")
+
     ensemble_weights = (
         {
             "method": "log_pool",
@@ -1310,6 +1439,15 @@ def load_models(league: str):
     return poisson_model, ml_model, feature_cols, params
 
 
+def load_shots_model(league: str) -> ShotExpectationModel | None:
+    """Load matchup shot/SoT expectation model when present on disk."""
+    path = settings.data_dir / "models" / f"{league}_shots.joblib"
+    if not path.exists():
+        return None
+    raw = joblib.load(path)
+    return ShotExpectationModel.from_dict(raw) if isinstance(raw, dict) else raw
+
+
 def predict_upcoming(league: str, pred_df: pd.DataFrame | None = None) -> pd.DataFrame:
     """1X2 probabilities (+ expected goals) for every scheduled fixture."""
     from .features import build_features  # deferred: needs fitted artifacts only
@@ -1361,6 +1499,7 @@ def predict_upcoming(league: str, pred_df: pd.DataFrame | None = None) -> pd.Dat
     cal = params.get("log_pool")
     p_ens = _normalize_probs(blend_ensemble(p_poisson, p_ml, calibrator=cal))
     p_ens_no_inj = _normalize_probs(blend_ensemble(p_poisson_no_inj, p_ml, calibrator=cal))
+    xg_h_ens, xg_a_ens = ensemble_expected_goals(xg_h_adj, xg_a_adj, rho, p_ens)
 
     out = pred_df[["fixture_id", "date", "home", "away"]].copy()
     out["p_away_poisson"], out["p_draw_poisson"], out["p_home_poisson"] = p_poisson.T
@@ -1368,6 +1507,16 @@ def predict_upcoming(league: str, pred_df: pd.DataFrame | None = None) -> pd.Dat
     out["p_away_ens"], out["p_draw_ens"], out["p_home_ens"] = p_ens.T
     out["p_away_ens_no_inj"], out["p_draw_ens_no_inj"], out["p_home_ens_no_inj"] = p_ens_no_inj.T
     out["xg_home"], out["xg_away"] = xg_h_adj, xg_a_adj
+    out["xg_home_ens"], out["xg_away_ens"] = xg_h_ens, xg_a_ens
+    shots_model = load_shots_model(league)
+    if shots_model is not None:
+        sh, sa, sth, sta = shots_model.predict(pred_df)
+        sh = np.clip(sh * (1.0 - 0.5 * h_drag_att) * (1.0 + 0.5 * a_drag_def), 0.5, 40.0)
+        sa = np.clip(sa * (1.0 - 0.5 * a_drag_att) * (1.0 + 0.5 * h_drag_def), 0.5, 40.0)
+        sth = np.clip(sth * (1.0 - 0.5 * h_drag_att) * (1.0 + 0.5 * a_drag_def), 0.0, sh)
+        sta = np.clip(sta * (1.0 - 0.5 * a_drag_att) * (1.0 + 0.5 * h_drag_def), 0.0, sa)
+        out["xs_home"], out["xs_away"] = sh, sa
+        out["xsot_home"], out["xsot_away"] = sth, sta
     out["model_version"] = params["model_version"]
     return out
 

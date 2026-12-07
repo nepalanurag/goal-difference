@@ -184,6 +184,79 @@ def test_uefa_filters_to_ucl_uel_and_top5_clubs(monkeypatch):
     assert rows[0]["home"] == "Arsenal" and rows[0]["competition"] == "UCL"
 
 
+def test_pl_extract_preserves_schedule_and_uses_espn_when_fpl_fails(tmp_path, monkeypatch):
+    from etl import config as cfg, extract, uefa
+
+    assert uefa.LEAGUE_SLUGS.get("pl") == "eng.1"
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    monkeypatch.setattr(cfg.settings, "raw_dir", tmp_path / "raw")
+    monkeypatch.setattr(extract, "fetch_fpl", lambda: (_ for _ in ()).throw(RuntimeError("429")))
+
+    espn_df = pd.DataFrame([
+        {
+            "fixture_id": "pl-2026-2026-12-05-chelsea-v-liverpool", "date": "2026-12-05",
+            "season": cfg.settings.live_season, "league": "pl", "home": "Chelsea", "away": "Liverpool",
+            "home_goals": 3.0, "away_goals": 0.0, "status": "finished", "provenance": "espn",
+            "api_fixture_id": None, **{c: None for c in extract.STAT_COLS},
+        },
+        {
+            "fixture_id": "pl-2026-2026-12-12-arsenal-v-chelsea", "date": "2026-12-12",
+            "season": cfg.settings.live_season, "league": "pl", "home": "Arsenal", "away": "Chelsea",
+            "home_goals": None, "away_goals": None, "status": "scheduled", "provenance": "espn",
+            "api_fixture_id": None, **{c: None for c in extract.STAT_COLS},
+        },
+    ])
+    monkeypatch.setattr(extract, "fetch_espn_results", lambda lg, seas, include_future=False: espn_df)
+    csv_df = pd.DataFrame([
+        {
+            "fixture_id": "pl-2026-2026-12-02-brentford-v-arsenal", "date": "2026-12-02",
+            "season": cfg.settings.live_season, "league": "pl", "home": "Brentford", "away": "Arsenal",
+            "home_goals": 1.0, "away_goals": 1.0, "status": "finished", "provenance": "csv_download",
+            "api_fixture_id": None, **{c: (10.0 if c in ("hs", "as_") else None) for c in extract.STAT_COLS},
+        },
+    ])
+    monkeypatch.setattr(extract, "fetch_csv", lambda lg, seas: csv_df)
+    out = extract.extract_league_season("pl", cfg.settings.live_season, prefer_csv=False)
+    assert (out["status"] == "scheduled").sum() == 1
+    assert (out["status"] == "finished").sum() == 2
+
+
+def test_pl_extract_falls_back_to_existing_schedule_if_fpl_and_espn_fail(tmp_path, monkeypatch):
+    from etl import config as cfg, extract
+
+    monkeypatch.setattr(cfg.settings, "data_dir", tmp_path)
+    monkeypatch.setattr(cfg.settings, "raw_dir", tmp_path / "raw")
+    monkeypatch.setattr(extract, "fetch_fpl", lambda: (_ for _ in ()).throw(RuntimeError("fpl down")))
+    monkeypatch.setattr(extract, "fetch_espn_results", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("espn down")))
+    existing = pd.DataFrame([
+        {
+            "fixture_id": "pl-2026-2026-12-05-chelsea-v-liverpool", "date": "2026-12-05",
+            "season": cfg.settings.live_season, "league": "pl", "home": "Chelsea", "away": "Liverpool",
+            "home_goals": 3.0, "away_goals": 0.0, "status": "finished", "provenance": "fpl_api",
+            "api_fixture_id": None, **{c: None for c in extract.STAT_COLS},
+        },
+        {
+            "fixture_id": "pl-2026-2026-12-12-arsenal-v-chelsea", "date": "2026-12-12",
+            "season": cfg.settings.live_season, "league": "pl", "home": "Arsenal", "away": "Chelsea",
+            "home_goals": None, "away_goals": None, "status": "scheduled", "provenance": "fpl_api",
+            "api_fixture_id": None, **{c: None for c in extract.STAT_COLS},
+        },
+    ])
+    existing.to_csv(tmp_path / "fixtures_pl.csv", index=False)
+    csv_df = pd.DataFrame([
+        {
+            "fixture_id": "pl-2026-2026-12-02-brentford-v-arsenal", "date": "2026-12-02",
+            "season": cfg.settings.live_season, "league": "pl", "home": "Brentford", "away": "Arsenal",
+            "home_goals": 1.0, "away_goals": 1.0, "status": "finished", "provenance": "csv_download",
+            "api_fixture_id": None, **{c: None for c in extract.STAT_COLS},
+        },
+    ])
+    monkeypatch.setattr(extract, "fetch_csv", lambda lg, seas: csv_df)
+    out = extract.extract_league_season("pl", cfg.settings.live_season, prefer_csv=False)
+    assert (out["status"] == "scheduled").sum() == 1
+    assert (out["status"] == "finished").sum() == 2
+
+
 def test_team_news_uses_minutes_est_in_drags_and_merge():
     squad_pool = [
         {
