@@ -21,9 +21,20 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     # Bound the runtime so one stuck step cannot block the next day's run.
-    timeout-minutes: 60
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Cache raw downloads
+        # data/raw is gitignored, so without this every run starts with
+        # no cache and must re-download every archive-season CSV from
+        # football-data.co.uk; one timeout then kills the refresh.
+        # Completed seasons never change, so the cache is safe to reuse.
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: goal-diff-raw-v1-${{ github.run_id }}
+          restore-keys: |
+            goal-diff-raw-v1-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
