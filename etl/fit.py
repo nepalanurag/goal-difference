@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 from datetime import date, datetime, timezone
 
@@ -57,6 +58,17 @@ from .features import feature_columns, feature_logic_version
 from .logging_setup import get_logger
 
 log = get_logger(__name__)
+
+
+def _ml_n_jobs() -> int:
+    """Threads per ML model. fit runs leagues in parallel processes, so
+    each model must stay single-threaded there or 4 workers x 4 threads
+    thrash a 4-core runner and walk-forward takes tens of minutes.
+    pam_select is sequential and keeps the default 4."""
+    try:
+        return max(1, int(os.environ.get("GOALDIFF_ML_N_JOBS", "4")))
+    except ValueError:
+        return 4
 
 LABELS = [0, 1, 2]  # away, draw, home
 EPS = 1e-6
@@ -697,7 +709,7 @@ class XGBPoissonModel:
         kw = dict(
             objective="count:poisson", n_estimators=120, max_depth=2,
             learning_rate=0.05, min_child_weight=20, subsample=0.8,
-            colsample_bytree=0.7, reg_lambda=5.0, random_state=42, n_jobs=4,
+            colsample_bytree=0.7, reg_lambda=5.0, random_state=42, n_jobs=_ml_n_jobs(),
         )
         self.reg_h = XGBRegressor(**kw)
         self.reg_a = XGBRegressor(**kw)
@@ -848,30 +860,30 @@ def make_ml(kind: str, C: float = 0.015):
     if kind == "xgb_tiny":
         from xgboost import XGBClassifier
         return XGBClassifier(n_estimators=100, max_depth=2, learning_rate=0.1,
-                             min_child_weight=20, random_state=42, n_jobs=4,
+                             min_child_weight=20, random_state=42, n_jobs=_ml_n_jobs(),
                              eval_metric="mlogloss")
     if kind == "xgb_reg":
         from xgboost import XGBClassifier
         return XGBClassifier(n_estimators=200, max_depth=3, learning_rate=0.05,
                              min_child_weight=10, subsample=0.7,
                              colsample_bytree=0.7, reg_lambda=5.0,
-                             random_state=42, n_jobs=4, eval_metric="mlogloss")
+                             random_state=42, n_jobs=_ml_n_jobs(), eval_metric="mlogloss")
     if kind == "xgb_base":
         from xgboost import XGBClassifier
         return XGBClassifier(n_estimators=300, max_depth=4, learning_rate=0.05,
                              subsample=0.8, colsample_bytree=0.8,
-                             reg_lambda=1.0, random_state=42, n_jobs=4,
+                             reg_lambda=1.0, random_state=42, n_jobs=_ml_n_jobs(),
                              eval_metric="mlogloss")
     if kind == "lgbm_a":
         from lightgbm import LGBMClassifier
         return LGBMClassifier(n_estimators=100, num_leaves=15,
                               learning_rate=0.05, min_child_samples=50,
-                              random_state=42, n_jobs=4, verbose=-1)
+                              random_state=42, n_jobs=_ml_n_jobs(), verbose=-1)
     if kind == "lgbm_b":
         from lightgbm import LGBMClassifier
         return LGBMClassifier(n_estimators=200, num_leaves=31,
                               learning_rate=0.03, min_child_samples=30,
-                              random_state=42, n_jobs=4, verbose=-1)
+                              random_state=42, n_jobs=_ml_n_jobs(), verbose=-1)
     if kind == "multinomial_ridge":
         return WeightedPipeline([
             ("imputer", SimpleImputer(strategy="median")),
@@ -1066,7 +1078,9 @@ def walkforward(league: str, df: pd.DataFrame,
     p_ml_full_folds: dict[str, list[np.ndarray]] = {k: [] for k in ML_CONFIGS}
     p_ml_pam_folds: dict[str, list[np.ndarray]] = {k: [] for k in ML_CONFIGS}
 
-    for tr, te in tscv.split(X):
+    for fold_i, (tr, te) in enumerate(tscv.split(X)):
+        log.info("walkforward_fold", league=league, fold=fold_i + 1,
+                 n_folds=settings.walkforward_splits)
         Xtr, Xte = X.iloc[tr], X.iloc[te]
         yte = y[te]
         w = recency_weights(df["date"].iloc[tr])
@@ -1534,6 +1548,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if len(args.leagues) > 1:
         import concurrent.futures
+        # One thread per league worker; see _ml_n_jobs.
+        os.environ.setdefault("GOALDIFF_ML_N_JOBS", "1")
         workers = min(len(args.leagues), 4)
         tasks = [(lg, args.skip_walkforward) for lg in args.leagues]
         with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as executor:
