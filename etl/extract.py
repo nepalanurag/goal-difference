@@ -37,7 +37,7 @@ from .team_names import canonicalize
 
 log = get_logger(__name__)
 
-CSV_BASE = "https://www.football-data.co.uk/mmz4281"
+CSV_BASE = "https://football-data.co.uk/mmz4281"
 CSV_SEASON_CODE = {
     str(y): f"{str(y)[-2:]}{str(y + 1)[-2:]}" for y in range(2015, 2027)
 }
@@ -138,8 +138,10 @@ def fetch_api_fixtures(league: str, season: str) -> pd.DataFrame:
 def fetch_csv(league: str, season: str) -> pd.DataFrame:
     """football-data.co.uk CSV for one league/season.
 
-    Always re-downloads; falls back to the cached copy on failure.
-    (The old code only downloaded once and served the stale cache forever.)
+    Completed seasons reuse the cached copy. The live season always
+    re-downloads (with retries), falling back to the cached copy on
+    failure; a completed season with no cache that cannot download is
+    skipped rather than failing the whole refresh.
     """
     csv_code = settings.leagues[league]["csv_code"]
     season_code = CSV_SEASON_CODE[season]
@@ -153,20 +155,40 @@ def fetch_csv(league: str, season: str) -> pd.DataFrame:
     if season in completed and path is not None:
         pass
     else:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                raw = resp.read()
-            # Strip UTF-8 BOM; the site redirects (handled by urlopen).
-            text = raw.decode("utf-8-sig")
-            cache_raw(cache_name, text)
-            path = settings.raw_dir / cache_name
-            provenance = "csv_download"
-        except Exception as exc:
-            if path is None:
-                raise RuntimeError(f"CSV download failed for {url}: {exc}") from exc
-            log.warning("csv_download_failed_using_cache", league=league,
-                        season=season, error=str(exc)[:200])
+        # football-data.co.uk intermittently times out from CI runners.
+        # Retry with backoff; a completed season that still fails is
+        # skipped (logged) instead of killing the whole refresh, since
+        # the model can refit on the remaining seasons. The live season
+        # still raises: without it there is nothing to predict.
+        last_exc: Exception | None = None
+        for attempt in range(3):
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    raw = resp.read()
+                # Strip UTF-8 BOM; the site redirects (handled by urlopen).
+                text = raw.decode("utf-8-sig")
+                cache_raw(cache_name, text)
+                path = settings.raw_dir / cache_name
+                provenance = "csv_download"
+                last_exc = None
+                break
+            except Exception as exc:
+                last_exc = exc
+                if attempt + 1 < 3:
+                    time.sleep(2.0 * (attempt + 1))
+        if last_exc is not None:
+            if path is not None:
+                log.warning("csv_download_failed_using_cache", league=league,
+                            season=season, error=str(last_exc)[:200])
+            elif season in completed:
+                log.error("csv_download_failed_skipping_completed_season",
+                          league=league, season=season,
+                          error=str(last_exc)[:200])
+                return _as_fixtures_df([])
+            else:
+                raise RuntimeError(
+                    f"CSV download failed for {url}: {last_exc}") from last_exc
     df = pd.read_csv(path, encoding="utf-8-sig")
     rows = []
     for _, r in df.iterrows():
