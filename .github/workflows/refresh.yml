@@ -21,7 +21,11 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     # Bound the runtime so one stuck step cannot block the next day's run.
-    timeout-minutes: 25
+    # 60, not less: the weekly pam_select + walk-forward refit is the long
+    # pole (daily runs skip both and finish in minutes). A shorter bound
+    # cancels the heavy run before it commits, so it retries daily and
+    # blocks every refresh.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Cache raw downloads
