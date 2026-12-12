@@ -4,8 +4,8 @@
  "B": 20,
  "pi": 0.6,
  "seed": 42,
- "n_rows": 4300,
- "computed_at": "2026-12-02T10:14:07.076886+00:00",
+ "n_rows": 4320,
+ "computed_at": "2026-12-12T07:41:11.606543+00:00",
  "groups": {
   "elo_pi": [
    "h_elo",
@@ -169,22 +169,21 @@
   ]
  },
  "selection_frequency": {
-  "elo_pi": 0.7,
-  "season_ewma": 0.3,
-  "opp_adjusted": 0.6,
+  "elo_pi": 0.65,
+  "season_ewma": 0.05,
+  "opp_adjusted": 0.5,
   "shots_corners_gap": 1.0,
-  "venue": 0.0,
-  "form": 0.05,
+  "venue": 0.05,
+  "form": 0.1,
   "discipline": 0.0,
-  "h2h": 0.2,
-  "rest_travel": 0.3,
+  "h2h": 0.45,
+  "rest_travel": 0.1,
   "european": 0.0,
-  "squad": 0.05,
+  "squad": 0.3,
   "stakes": 0.0
  },
  "selected_groups": [
   "elo_pi",
-  "opp_adjusted",
   "shots_corners_gap"
  ],
  "selected_features": [
@@ -194,18 +193,6 @@
   "pi_home",
   "pi_away",
   "pi_diff",
-  "h_opp_att_goals",
-  "h_opp_def_goals",
-  "a_opp_att_goals",
-  "a_opp_def_goals",
-  "h_opp_att_sot",
-  "h_opp_def_sot",
-  "a_opp_att_sot",
-  "a_opp_def_sot",
-  "h_opp_att_xg",
-  "h_opp_def_xg",
-  "a_opp_att_xg",
-  "a_opp_def_xg",
   "h_shots_eb",
   "h_shots_conc_eb",
   "h_sot_eb",
@@ -235,18 +222,16 @@
   "a_gap_att_corners",
   "a_gap_def_corners"
  ],
- "jaccard_stability": 0.4,
+ "jaccard_stability": 0.6666666666666666,
  "stability_halves": {
   "first": [
    "elo_pi",
-   "shots_corners_gap",
-   "venue",
-   "european"
+   "season_ewma",
+   "shots_corners_gap"
   ],
   "second": [
    "elo_pi",
-   "shots_corners_gap",
-   "rest_travel"
+   "shots_corners_gap"
   ]
  },
  "ml_model": "xgb_tiny",

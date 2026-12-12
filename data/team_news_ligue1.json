@@ -2,7 +2,7 @@
  "league": "ligue1",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-08T03:27:07.612115+00:00",
+ "fetched_at": "2026-12-12T07:37:21.489987+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Angers": {
@@ -125,24 +125,6 @@
    ],
    "doubtful": [
     {
-     "player": "Danny Namaso",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 10,
-     "goals": 3,
-     "assists": 2,
-     "reason": "Ankle",
-     "news": "Ankle",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 820
-    },
-    {
      "player": "Lamine Sy",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -179,9 +161,54 @@
     }
    ],
    "key_absences": 1,
-   "doubtful_absences": 2,
-   "drag_att": 0.0349,
+   "doubtful_absences": 1,
+   "drag_att": 0.0,
    "drag_def": 0.0645
+  },
+  "Brest": {
+   "out": [],
+   "doubtful": [
+    {
+     "player": "Bradley Locko",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 13,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1066
+    },
+    {
+     "player": "Mamady Diambou",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 9,
+     "goals": 0,
+     "assists": 1,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 274
+    }
+   ],
+   "key_absences": 0,
+   "doubtful_absences": 1,
+   "drag_att": 0.0065,
+   "drag_def": 0.0252
   },
   "Le Havre": {
    "out": [
@@ -202,24 +229,6 @@
       "SportsGambler"
      ],
      "minutes": 902
-    },
-    {
-     "player": "Junior Mwanga",
-     "bucket": "out",
-     "kind": "suspended",
-     "position": "MID",
-     "matches": 11,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Yellow cards",
-     "news": "Yellow cards",
-     "expected_return": "2026-12-12",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 786
     },
     {
      "player": "Mbwana Samatta",
@@ -296,9 +305,9 @@
      "minutes": 246
     }
    ],
-   "key_absences": 3,
+   "key_absences": 2,
    "doubtful_absences": 1,
-   "drag_att": 0.1598,
+   "drag_att": 0.1334,
    "drag_def": 0.0069
   },
   "Le Mans": {
@@ -375,7 +384,25 @@
    "drag_def": 0.0
   },
   "Lille": {
-   "out": [],
+   "out": [
+    {
+     "player": "Hamza Igamane",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "FWD",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Cruciate ligame",
+     "news": "Cruciate ligame",
+     "expected_return": "2026-12-13",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    }
+   ],
    "doubtful": [
     {
      "player": "Rafael Fernandes",
@@ -437,8 +464,43 @@
    "drag_def": 0.0241
   },
   "Lorient": {
-   "out": [],
+   "out": [
+    {
+     "player": "Bandiougou Fadiga",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "MID",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Hamstring",
+     "news": "Hamstring",
+     "expected_return": "2026-12-13",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    }
+   ],
    "doubtful": [
+    {
+     "player": "Mohamed Bamba",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Physical discom",
+     "news": "Physical discom",
+     "expected_return": "2026-12-13",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
     {
      "player": "Panos Katseris",
      "bucket": "doubtful",
@@ -504,6 +566,24 @@
      "minutes": 762
     },
     {
+     "player": "A. Gomes Rodriguez",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 3,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 130
+    },
+    {
      "player": "Clinton Mata",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -520,6 +600,24 @@
       "SportsGambler"
      ],
      "minutes": 164
+    },
+    {
+     "player": "Julien Duranville",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 6,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 376
     },
     {
      "player": "Mohamed Ouedraogo",
@@ -578,7 +676,7 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.0731,
+   "drag_att": 0.0846,
    "drag_def": 0.0
   },
   "Marseille": {
@@ -619,11 +717,28 @@
       "SportsGambler"
      ],
      "minutes": 72
+    },
+    {
+     "player": "P. Hoejbjerg",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 10,
+     "goals": 2,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.0,
+   "drag_att": 0.0156,
    "drag_def": 0.0195
   },
   "Monaco": {
@@ -682,23 +797,6 @@
       "SportsGambler"
      ],
      "minutes": 188
-    },
-    {
-     "player": "Philipp Koehn",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "GK",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
     }
    ],
    "key_absences": 0,
@@ -744,10 +842,47 @@
      ]
     }
    ],
-   "doubtful": [],
+   "doubtful": [
+    {
+     "player": "Hicham Boudaoui",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 9,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Calf",
+     "news": "Calf",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 622
+    },
+    {
+     "player": "Sofiane Diop",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 12,
+     "goals": 2,
+     "assists": 3,
+     "reason": "Ankle",
+     "news": "Ankle",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 694
+    }
+   ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0,
+   "drag_att": 0.0338,
    "drag_def": 0.0065
   },
   "Paris FC": {
@@ -915,15 +1050,52 @@
       "SportsGambler"
      ],
      "minutes": 646
+    },
+    {
+     "player": "Quentin Merlin",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 7,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Groin",
+     "news": "Groin",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 400
     }
    ],
    "key_absences": 1,
    "doubtful_absences": 0,
    "drag_att": 0.011,
-   "drag_def": 0.0504
+   "drag_def": 0.0618
   },
   "Strasbourg": {
-   "out": [],
+   "out": [
+    {
+     "player": "Soumaila Coulibaly",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 11,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Muscle",
+     "news": "Muscle",
+     "expected_return": "2027-01-05",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 728
+    }
+   ],
    "doubtful": [
     {
      "player": "Genesis Antwi",
@@ -1001,7 +1173,7 @@
    "key_absences": 0,
    "doubtful_absences": 2,
    "drag_att": 0.0203,
-   "drag_def": 0.0385
+   "drag_def": 0.0812
   },
   "Toulouse": {
    "out": [
@@ -1010,7 +1182,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "MID",
-     "matches": 7,
+     "matches": 8,
      "goals": 1,
      "assists": 1,
      "reason": "2nd yellow (Red)",
@@ -1024,24 +1196,6 @@
     }
    ],
    "doubtful": [
-    {
-     "player": "Ismail Diallo",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 10,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 646
-    },
     {
      "player": "Rasmus Nicolaisen",
      "bucket": "doubtful",
@@ -1062,13 +1216,31 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 2,
-   "drag_att": 0.0292,
-   "drag_def": 0.0359
+   "doubtful_absences": 1,
+   "drag_att": 0.0316,
+   "drag_def": 0.0191
   },
   "Troyes": {
    "out": [],
    "doubtful": [
+    {
+     "player": "Renaud Ripart",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 13,
+     "goals": 2,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 718
+    },
     {
      "player": "Ismael Boura",
      "bucket": "doubtful",
@@ -1077,8 +1249,8 @@
      "matches": 5,
      "goals": 1,
      "assists": 0,
-     "reason": "Other",
-     "news": "Other",
+     "reason": "Thigh",
+     "news": "Thigh",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
@@ -1107,8 +1279,8 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 0,
-   "drag_att": 0.0,
+   "doubtful_absences": 1,
+   "drag_att": 0.0216,
    "drag_def": 0.0184
   }
  }

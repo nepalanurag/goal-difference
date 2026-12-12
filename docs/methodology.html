@@ -11,7 +11,7 @@
 <div class="topbar"><div class="wrap">
 <div class="brand"><a href="/goal-difference/" class="brand-link">Goal <b>Difference</b></a></div>
 <nav class="nav"><a href="/goal-difference/">Home</a><div class="dropdown"><span class="dropbtn" tabindex="0">Leagues</span><div class="dropdown-content"><a href="/goal-difference/leagues/pl/">Premier League</a><a href="/goal-difference/leagues/laliga/">LaLiga</a><a href="/goal-difference/leagues/bundesliga/">Bundesliga</a><a href="/goal-difference/leagues/seriea/">Serie A</a><a href="/goal-difference/leagues/ligue1/">Ligue 1</a></div></div><a href="/goal-difference/europe.html">Europe</a><a href="/goal-difference/track-record.html">Track record</a><a href="/goal-difference/methodology.html">Methodology</a><a href="/goal-difference/model-insights.html">Model insights</a></nav></div></div>
-<div class="wrap"><div class="meta-strip"><span class="pill-badge">Model update 2026-12-08</span></div><div class="hero"><h1>Methodology</h1>
+<div class="wrap"><div class="meta-strip"><span class="pill-badge">Model update 2026-12-12</span></div><div class="hero"><h1>Methodology</h1>
 <p class="lede">Odds-free fundamentals, Dixon-Coles goal modeling, and
 out-of-fold log-pool calibration &mdash; scored against a Shin de-vigged
 closing-odds benchmark.</p></div>
@@ -35,7 +35,7 @@ Active config per league: Premier League: Ordinal Logit, LaLiga: Ordinal Logit, 
 <li><b>Calibrated log-pool ensemble.</b> Headline 1X2 probabilities come from
 a regularized multinomial logarithmic opinion pool
 (<code>softmax(w_dc * log(p_dc) + w_ml * log(p_ml) + b)</code>) fitted
-strictly on causal inner out-of-fold predictions per league (Premier League: w_dc=0.38, w_ml=0.67; LaLiga: w_dc=0.37, w_ml=0.63; Bundesliga: w_dc=0.45, w_ml=0.53; Serie A: w_dc=0.37, w_ml=0.68; Ligue 1: w_dc=0.39, w_ml=0.62).</li>
+strictly on causal inner out-of-fold predictions per league (Premier League: w_dc=0.36, w_ml=0.66; LaLiga: w_dc=0.37, w_ml=0.62; Bundesliga: w_dc=0.45, w_ml=0.53; Serie A: w_dc=0.36, w_ml=0.70; Ligue 1: w_dc=0.39, w_ml=0.61).</li>
 <li><b>Season simulations.</b> 10,000 Monte Carlo season run-outs sample exact
 scorelines from each fixture's Dixon-Coles grid reshaped to match the
 calibrated ensemble 1X2 marginals.</li>
@@ -53,13 +53,13 @@ ESPN rosters/lineups track squad form and goalkeeper save rate. Forecasts freeze
 before kickoff; ledgers keep every miss.</p></div>
 
 <h2>Dixon-Coles parameters</h2>
-<table><tr><th>League</th><th class='num'>Time decay (xi)</th><th class='num'>Home advantage</th><th class='num'>Rho</th><th class='num'>Matches fitted</th></tr><tr><td>Premier League</td><td class='num'>0.0018</td><td class='num'>0.204</td><td class='num'>-0.086</td><td class='num muted'>4,320</td></tr><tr><td>LaLiga</td><td class='num'>0.0005</td><td class='num'>0.286</td><td class='num'>-0.030</td><td class='num muted'>4,331</td></tr><tr><td>Bundesliga</td><td class='num'>0.0010</td><td class='num'>0.240</td><td class='num'>-0.094</td><td class='num muted'>3,474</td></tr><tr><td>Serie A</td><td class='num'>0.0010</td><td class='num'>0.145</td><td class='num'>-0.025</td><td class='num muted'>4,320</td></tr><tr><td>Ligue 1</td><td class='num'>0.0005</td><td class='num'>0.204</td><td class='num'>-0.050</td><td class='num muted'>3,974</td></tr></table>
+<table><tr><th>League</th><th class='num'>Time decay (xi)</th><th class='num'>Home advantage</th><th class='num'>Rho</th><th class='num'>Matches fitted</th></tr><tr><td>Premier League</td><td class='num'>0.0018</td><td class='num'>0.204</td><td class='num'>-0.086</td><td class='num muted'>4,320</td></tr><tr><td>LaLiga</td><td class='num'>0.0005</td><td class='num'>0.284</td><td class='num'>-0.032</td><td class='num muted'>4,333</td></tr><tr><td>Bundesliga</td><td class='num'>0.0010</td><td class='num'>0.238</td><td class='num'>-0.095</td><td class='num muted'>3,475</td></tr><tr><td>Serie A</td><td class='num'>0.0010</td><td class='num'>0.144</td><td class='num'>-0.025</td><td class='num muted'>4,321</td></tr><tr><td>Ligue 1</td><td class='num'>0.0005</td><td class='num'>0.204</td><td class='num'>-0.051</td><td class='num muted'>3,975</td></tr></table>
 <p class="small muted">Xi is the per-day time decay; home advantage and rho
 are on the goal scale. Fitted on all finished fixtures in the data window with
 L2 regularization.</p>
 
 <h2>Evaluation</h2>
-<table><tr><th>League</th><th class='num'>Ensemble log-loss</th><th class='num'>Brier</th><th class='num'>RPS</th><th class='num'>Accuracy</th><th class='num'>Market log-loss</th><th class='num'>Market RPS</th></tr><tr><td>Premier League</td><td class='num'>0.9716</td><td class='num'>0.5773</td><td class='num'>0.1998</td><td class='num'>54%</td><td class='num'>0.9539</td><td class='num'>0.1941</td></tr><tr><td>LaLiga</td><td class='num'>0.9876</td><td class='num'>0.5882</td><td class='num'>0.1985</td><td class='num'>52%</td><td class='num'>0.9673</td><td class='num'>0.1924</td></tr><tr><td>Bundesliga</td><td class='num'>0.9964</td><td class='num'>0.5946</td><td class='num'>0.2041</td><td class='num'>52%</td><td class='num'>0.9766</td><td class='num'>0.1977</td></tr><tr><td>Serie A</td><td class='num'>0.9705</td><td class='num'>0.5766</td><td class='num'>0.1942</td><td class='num'>54%</td><td class='num'>0.9478</td><td class='num'>0.1874</td></tr><tr><td>Ligue 1</td><td class='num'>0.9988</td><td class='num'>0.5962</td><td class='num'>0.2051</td><td class='num'>51%</td><td class='num'>0.9793</td><td class='num'>0.1996</td></tr></table>
+<table><tr><th>League</th><th class='num'>Ensemble log-loss</th><th class='num'>Brier</th><th class='num'>RPS</th><th class='num'>Accuracy</th><th class='num'>Market log-loss</th><th class='num'>Market RPS</th></tr><tr><td>Premier League</td><td class='num'>0.9723</td><td class='num'>0.5778</td><td class='num'>0.2000</td><td class='num'>54%</td><td class='num'>0.9547</td><td class='num'>0.1943</td></tr><tr><td>LaLiga</td><td class='num'>0.9885</td><td class='num'>0.5889</td><td class='num'>0.1988</td><td class='num'>52%</td><td class='num'>0.9670</td><td class='num'>0.1924</td></tr><tr><td>Bundesliga</td><td class='num'>0.9964</td><td class='num'>0.5945</td><td class='num'>0.2041</td><td class='num'>52%</td><td class='num'>0.9761</td><td class='num'>0.1976</td></tr><tr><td>Serie A</td><td class='num'>0.9678</td><td class='num'>0.5748</td><td class='num'>0.1934</td><td class='num'>55%</td><td class='num'>0.9481</td><td class='num'>0.1876</td></tr><tr><td>Ligue 1</td><td class='num'>1.0006</td><td class='num'>0.5974</td><td class='num'>0.2056</td><td class='num'>51%</td><td class='num'>0.9797</td><td class='num'>0.1997</td></tr></table>
 <p class="small muted">Walk-forward (time-series split) on all finished
 fixtures. Lower is better for log-loss, Brier and RPS. The market benchmark
 uses Shin (2014) de-vigged sharp closing odds (prioritizing Betfair Exchange
@@ -72,7 +72,7 @@ tables and calibration by confidence bucket.</p>
 <h2>Honest limitations</h2>
 <div class="limit"><ul style="margin:0">
 <li><b>The market is a hard benchmark.</b>
-In Premier League the de-vigged market odds beat the ensemble on walk-forward log-loss (0.9539 vs 0.9716). In LaLiga the de-vigged market odds beat the ensemble on walk-forward log-loss (0.9673 vs 0.9876). In Bundesliga the de-vigged market odds beat the ensemble on walk-forward log-loss (0.9766 vs 0.9964). In Serie A the de-vigged market odds beat the ensemble on walk-forward log-loss (0.9478 vs 0.9705). In Ligue 1 the de-vigged market odds beat the ensemble on walk-forward log-loss (0.9793 vs 0.9988).
+In Premier League the de-vigged market odds beat the ensemble on walk-forward log-loss (0.9547 vs 0.9723). In LaLiga the de-vigged market odds beat the ensemble on walk-forward log-loss (0.9670 vs 0.9885). In Bundesliga the de-vigged market odds beat the ensemble on walk-forward log-loss (0.9761 vs 0.9964). In Serie A the de-vigged market odds beat the ensemble on walk-forward log-loss (0.9481 vs 0.9678). In Ligue 1 the de-vigged market odds beat the ensemble on walk-forward log-loss (0.9797 vs 1.0006).
 Odds compilers see confirmed team sheets, weather and late market information;
 our fundamentals models stay odds-free.</li>
 <li><b>Feature selection stability varies.</b> PAM selection run on two
@@ -93,6 +93,6 @@ SportsGambler, and Transfermarkt across all 5 leagues (unofficial feeds with no
 SLA).</div>
 <div class="footer">Goal Difference &middot; weekly model-driven matchday
 analysis for Europe's top 5 leagues &middot; Dixon-Coles + odds-free ML
-models, refit weekly &middot; updated 2026-12-08 &middot;
+models, refit weekly &middot; updated 2026-12-12 &middot;
 <a href="/goal-difference/methodology.html">How the models work</a></div>
 </div><script src="/goal-difference/app.js" defer></script></body></html>

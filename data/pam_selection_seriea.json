@@ -4,8 +4,8 @@
  "B": 20,
  "pi": 0.6,
  "seed": 42,
- "n_rows": 4310,
- "computed_at": "2026-12-02T10:17:25.473575+00:00",
+ "n_rows": 4321,
+ "computed_at": "2026-12-12T07:49:15.030335+00:00",
  "groups": {
   "elo_pi": [
    "h_elo",
@@ -176,10 +176,10 @@
   "venue": 0.45,
   "form": 0.0,
   "discipline": 0.05,
-  "h2h": 0.75,
-  "rest_travel": 0.05,
+  "h2h": 0.05,
+  "rest_travel": 0.1,
   "european": 0.0,
-  "squad": 0.55,
+  "squad": 0.95,
   "stakes": 0.0
  },
  "selected_groups": [
@@ -187,7 +187,7 @@
   "season_ewma",
   "opp_adjusted",
   "shots_corners_gap",
-  "h2h"
+  "squad"
  ],
  "selected_features": [
   "h_elo",
@@ -262,15 +262,17 @@
   "h_gap_def_corners",
   "a_gap_att_corners",
   "a_gap_def_corners",
-  "h2h_edge",
-  "h2h_recent_edge",
-  "h2h_venue_edge",
-  "h2h_meetings"
+  "h_squad_top3_ga_l5",
+  "h_squad_avail",
+  "a_squad_top3_ga_l5",
+  "a_squad_avail"
  ],
- "jaccard_stability": 0.6,
+ "jaccard_stability": 0.6666666666666666,
  "stability_halves": {
   "first": [
    "elo_pi",
+   "season_ewma",
+   "opp_adjusted",
    "shots_corners_gap",
    "venue"
   ],
@@ -279,7 +281,7 @@
    "season_ewma",
    "opp_adjusted",
    "shots_corners_gap",
-   "venue"
+   "squad"
   ]
  },
  "ml_model": "xgb_tiny",
