@@ -2,7 +2,7 @@
  "league": "ligue1",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-13T05:34:45.503349+00:00",
+ "fetched_at": "2026-12-14T04:55:23.212076+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Angers": {
@@ -12,7 +12,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "MID",
-     "matches": 13,
+     "matches": 14,
      "goals": 0,
      "assists": 0,
      "reason": "Yellow cards",
@@ -23,10 +23,28 @@
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 1066
+     "minutes": 1148
     }
    ],
    "doubtful": [
+    {
+     "player": "Emmanuel Biumla",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 6,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 376
+    },
     {
      "player": "Melvin Zinga",
      "bucket": "doubtful",
@@ -48,7 +66,7 @@
    "key_absences": 1,
    "doubtful_absences": 0,
    "drag_att": 0.0322,
-   "drag_def": 0.0
+   "drag_def": 0.0088
   },
   "Auxerre": {
    "out": [
@@ -171,7 +189,7 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0065,
+   "drag_att": 0.0063,
    "drag_def": 0.0
   },
   "Le Havre": {
@@ -181,7 +199,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "MID",
-     "matches": 11,
+     "matches": 12,
      "goals": 0,
      "assists": 1,
      "reason": "Yellow cards",
@@ -192,7 +210,7 @@
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 902
+     "minutes": 984
     },
     {
      "player": "Mbwana Samatta",
@@ -253,8 +271,8 @@
    ],
    "key_absences": 2,
    "doubtful_absences": 0,
-   "drag_att": 0.1183,
-   "drag_def": 0.0069
+   "drag_att": 0.1091,
+   "drag_def": 0.0064
   },
   "Le Mans": {
    "out": [],
@@ -281,7 +299,7 @@
    "key_absences": 0,
    "doubtful_absences": 0,
    "drag_att": 0.0,
-   "drag_def": 0.0081
+   "drag_def": 0.0074
   },
   "Lens": {
    "out": [
@@ -326,7 +344,7 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0083,
+   "drag_att": 0.0077,
    "drag_def": 0.0
   },
   "Lille": {
@@ -373,33 +391,6 @@
    "doubtful_absences": 0,
    "drag_att": 0.0,
    "drag_def": 0.0241
-  },
-  "Lorient": {
-   "out": [],
-   "doubtful": [
-    {
-     "player": "Panos Katseris",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 5,
-     "goals": 0,
-     "assists": 3,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 294
-    }
-   ],
-   "key_absences": 0,
-   "doubtful_absences": 0,
-   "drag_att": 0.0,
-   "drag_def": 0.0073
   },
   "Lyon": {
    "out": [
@@ -593,28 +584,11 @@
       "SportsGambler"
      ],
      "minutes": 72
-    },
-    {
-     "player": "P. Hoejbjerg",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 10,
-     "goals": 2,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.0156,
+   "drag_att": 0.0,
    "drag_def": 0.0195
   },
   "Monaco": {
@@ -655,29 +629,11 @@
       "SportsGambler"
      ],
      "minutes": 680
-    },
-    {
-     "player": "Ansu Fati",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 3,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 188
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 2,
-   "drag_att": 0.0469,
+   "drag_att": 0.044,
    "drag_def": 0.0
   },
   "Nice": {
@@ -758,8 +714,8 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0338,
-   "drag_def": 0.0065
+   "drag_att": 0.0318,
+   "drag_def": 0.006
   },
   "Paris FC": {
    "out": [
@@ -768,7 +724,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "DEF",
-     "matches": 8,
+     "matches": 9,
      "goals": 0,
      "assists": 0,
      "reason": "Yellow cards",
@@ -779,13 +735,32 @@
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 366
+     "minutes": 390
     }
    ],
-   "doubtful": [],
+   "doubtful": [
+    {
+     "player": "Adama Camara",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 12,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 926
+    }
+   ],
    "key_absences": 0,
-   "doubtful_absences": 0,
-   "drag_att": 0.0,
+   "doubtful_absences": 1,
+   "drag_att": 0.0125,
    "drag_def": 0.0176
   },
   "Paris SG": {
@@ -802,7 +777,7 @@
      "news": "Cruciate ligame",
      "expected_return": "2027-07-17",
      "chance_this_round": 0,
-     "regular_starter": true,
+     "regular_starter": false,
      "sources": [
       "SportsGambler"
      ],
@@ -864,9 +839,9 @@
      ]
     }
    ],
-   "key_absences": 1,
+   "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.1004,
+   "drag_att": 0.0934,
    "drag_def": 0.0
   },
   "Rennes": {
@@ -940,7 +915,7 @@
      "bucket": "out",
      "kind": "injured",
      "position": "DEF",
-     "matches": 11,
+     "matches": 12,
      "goals": 0,
      "assists": 0,
      "reason": "Muscle",
@@ -951,7 +926,7 @@
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 728
+     "minutes": 810
     }
    ],
    "doubtful": [
@@ -1012,8 +987,8 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.0027,
-   "drag_def": 0.0812
+   "drag_att": 0.0025,
+   "drag_def": 0.0798
   },
   "Toulouse": {
    "out": [
@@ -1120,8 +1095,8 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.0216,
-   "drag_def": 0.0184
+   "drag_att": 0.0203,
+   "drag_def": 0.017
   }
  }
 }
