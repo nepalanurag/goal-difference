@@ -1,4 +1,4 @@
-# Weekly AI forecast memo (2026-12-15)
+# Weekly AI forecast memo (2026-12-16)
 
 > AI-generated. All numbers below come from the fitted models and
 > real fixture results; nothing here was invented by the AI.
@@ -7,20 +7,20 @@
 
 | league | model version | poisson | ML (chosen) | ensemble | baseline |
 | --- | --- | --- | --- | --- | --- |
-| pl | v2026-12-15 | 0.9882 | 0.9730 (ordinal_logit) | 0.9723 | 1.0679 |
-| laliga | v2026-12-15 | 1.0013 | 0.9883 (ordinal_logit) | 0.9885 | 1.0694 |
-| bundesliga | v2026-12-15 | 1.0058 | 1.0016 (ordinal_logit) | 0.9964 | 1.0733 |
-| seriea | v2026-12-15 | 0.9833 | 0.9665 (ordinal_logit) | 0.9678 | 1.0807 |
-| ligue1 | v2026-12-15 | 1.0135 | 1.0022 (ordinal_logit) | 1.0006 | 1.0743 |
+| pl | v2026-12-16 | 0.9882 | 0.9730 (ordinal_logit) | 0.9723 | 1.0679 |
+| laliga | v2026-12-16 | 1.0013 | 0.9883 (ordinal_logit) | 0.9885 | 1.0694 |
+| bundesliga | v2026-12-16 | 1.0058 | 1.0016 (ordinal_logit) | 0.9964 | 1.0733 |
+| seriea | v2026-12-16 | 0.9833 | 0.9665 (ordinal_logit) | 0.9678 | 1.0807 |
+| ligue1 | v2026-12-16 | 1.0135 | 1.0022 (ordinal_logit) | 1.0006 | 1.0743 |
 
 ## 2. Ledger scoring this run
 
 | league | newly scored | logloss poisson | logloss ML | logloss ensemble |
 | --- | --- | --- | --- | --- |
-| pl | 1 | 0.7225 | 1.4565 | 1.1590 |
-| laliga | 1 | 1.2501 | 1.2032 | 1.2173 |
+| pl | 0 | n/a | n/a | n/a |
+| laliga | 0 | n/a | n/a | n/a |
 | bundesliga | 0 | n/a | n/a | n/a |
-| seriea | 2 | 1.2374 | 1.5454 | 1.4646 |
+| seriea | 0 | n/a | n/a | n/a |
 | ligue1 | 0 | n/a | n/a | n/a |
 
 ## 3. Calibration (all scored fixtures)
