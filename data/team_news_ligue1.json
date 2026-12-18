@@ -2,7 +2,7 @@
  "league": "ligue1",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-16T22:08:35.126670+00:00",
+ "fetched_at": "2026-12-18T18:43:48.886835+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Angers": {
@@ -223,6 +223,24 @@
    ],
    "doubtful": [
     {
+     "player": "Kamory Doumbia",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 13,
+     "goals": 4,
+     "assists": 3,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1008
+    },
+    {
      "player": "Mama Balde",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -260,8 +278,8 @@
     }
    ],
    "key_absences": 1,
-   "doubtful_absences": 1,
-   "drag_att": 0.0963,
+   "doubtful_absences": 2,
+   "drag_att": 0.1281,
    "drag_def": 0.0
   },
   "Le Havre": {
