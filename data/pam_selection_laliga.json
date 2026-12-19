@@ -4,8 +4,8 @@
  "B": 20,
  "pi": 0.6,
  "seed": 42,
- "n_rows": 4333,
- "computed_at": "2026-12-12T07:44:01.220230+00:00",
+ "n_rows": 4344,
+ "computed_at": "2026-12-19T18:17:44.593503+00:00",
  "groups": {
   "elo_pi": [
    "h_elo",
@@ -170,23 +170,22 @@
  },
  "selection_frequency": {
   "elo_pi": 1.0,
-  "season_ewma": 0.95,
-  "opp_adjusted": 0.4,
+  "season_ewma": 1.0,
+  "opp_adjusted": 0.45,
   "shots_corners_gap": 1.0,
-  "venue": 0.25,
-  "form": 0.05,
-  "discipline": 0.05,
-  "h2h": 0.65,
-  "rest_travel": 0.1,
-  "european": 0.95,
+  "venue": 0.45,
+  "form": 0.0,
+  "discipline": 0.35,
+  "h2h": 0.3,
+  "rest_travel": 0.2,
+  "european": 1.0,
   "squad": 0.05,
-  "stakes": 0.2
+  "stakes": 0.15
  },
  "selected_groups": [
   "elo_pi",
   "season_ewma",
   "shots_corners_gap",
-  "h2h",
   "european"
  ],
  "selected_features": [
@@ -250,10 +249,6 @@
   "h_gap_def_corners",
   "a_gap_att_corners",
   "a_gap_def_corners",
-  "h2h_edge",
-  "h2h_recent_edge",
-  "h2h_venue_edge",
-  "h2h_meetings",
   "h_euro_days_since",
   "h_euro_midweek",
   "h_euro_recency",
@@ -275,13 +270,13 @@
    "elo_pi",
    "opp_adjusted",
    "shots_corners_gap",
+   "venue",
    "h2h"
   ],
   "second": [
    "elo_pi",
    "season_ewma",
    "shots_corners_gap",
-   "rest_travel",
    "european"
   ]
  },
