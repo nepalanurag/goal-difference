@@ -2,7 +2,7 @@
  "league": "seriea",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-19T18:12:29.190721+00:00",
+ "fetched_at": "2026-12-20T18:14:20.440385+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Atalanta": {
@@ -197,24 +197,6 @@
    ],
    "doubtful": [
     {
-     "player": "Juan Miranda",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 12,
-     "goals": 0,
-     "assists": 6,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2026-12-20",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 810
-    },
-    {
      "player": "Thomas Gillier",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -233,30 +215,12 @@
     }
    ],
    "key_absences": 2,
-   "doubtful_absences": 1,
+   "doubtful_absences": 0,
    "drag_att": 0.1199,
-   "drag_def": 0.0323
+   "drag_def": 0.0136
   },
   "Cagliari": {
    "out": [
-    {
-     "player": "Alessandro Deiola",
-     "bucket": "out",
-     "kind": "suspended",
-     "position": "MID",
-     "matches": 14,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Yellow cards",
-     "news": "Yellow cards",
-     "expected_return": "2026-12-20",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 974
-    },
     {
      "player": "Kingstone Mutandwa",
      "bucket": "out",
@@ -329,30 +293,11 @@
      "minutes": 96
     }
    ],
-   "doubtful": [
-    {
-     "player": "Yerry Mina",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 4,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2026-12-20",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 328
-    }
-   ],
-   "key_absences": 1,
+   "doubtful": [],
+   "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0353,
-   "drag_def": 0.0068
+   "drag_att": 0.011,
+   "drag_def": 0.0
   },
   "Como": {
    "out": [
@@ -395,7 +340,7 @@
    "doubtful": [],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0043,
+   "drag_att": 0.004,
    "drag_def": 0.0
   },
   "Fiorentina": {
@@ -473,24 +418,6 @@
    ],
    "doubtful": [
     {
-     "player": "Alieu Njie",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 14,
-     "goals": 3,
-     "assists": 2,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 834
-    },
-    {
      "player": "Moise Kean",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -506,28 +433,11 @@
      "sources": [
       "SportsGambler"
      ]
-    },
-    {
-     "player": "Riccardo Sottil",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Low back",
-     "news": "Low back",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 1,
-   "drag_att": 0.0754,
+   "doubtful_absences": 0,
+   "drag_att": 0.0493,
    "drag_def": 0.0406
   },
   "Frosinone": {
@@ -613,29 +523,11 @@
      "minutes": 568
     }
    ],
-   "doubtful": [
-    {
-     "player": "Leo Oestigard",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 12,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Illness",
-     "news": "Illness",
-     "expected_return": "2026-12-20",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
+   "doubtful": [],
    "key_absences": 0,
    "doubtful_absences": 0,
    "drag_att": 0.0437,
-   "drag_def": 0.0208
+   "drag_def": 0.0
   },
   "Inter": {
    "out": [
@@ -726,7 +618,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "DEF",
-     "matches": 15,
+     "matches": 16,
      "goals": 3,
      "assists": 1,
      "reason": "Yellow cards",
@@ -737,7 +629,7 @@
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 1230
+     "minutes": 1312
     },
     {
      "player": "Juan Cabal",
@@ -814,8 +706,8 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0116,
-   "drag_def": 0.0709
+   "drag_att": 0.0108,
+   "drag_def": 0.0701
   },
   "Lazio": {
    "out": [
@@ -1018,6 +910,24 @@
   "Milan": {
    "out": [
     {
+     "player": "Mario Gila",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 13,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": "2027-10-15",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1066
+    },
+    {
      "player": "Alexis Saelemaekers",
      "bucket": "out",
      "kind": "injured",
@@ -1120,7 +1030,7 @@
      "news": "Knee",
      "expected_return": null,
      "chance_this_round": 50,
-     "regular_starter": true,
+     "regular_starter": false,
      "sources": [
       "SportsGambler"
      ],
@@ -1161,32 +1071,14 @@
      ]
     }
    ],
-   "key_absences": 0,
-   "doubtful_absences": 2,
-   "drag_att": 0.0692,
-   "drag_def": 0.0203
+   "key_absences": 1,
+   "doubtful_absences": 1,
+   "drag_att": 0.0655,
+   "drag_def": 0.0651
   },
   "Monza": {
    "out": [],
    "doubtful": [
-    {
-     "player": "Lorenzo Lucchesi",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 13,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Knee",
-     "news": "Knee",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 950
-    },
     {
      "player": "Samuele Birindelli",
      "bucket": "doubtful",
@@ -1224,9 +1116,9 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 2,
+   "doubtful_absences": 1,
    "drag_att": 0.0,
-   "drag_def": 0.0498
+   "drag_def": 0.0264
   },
   "Napoli": {
    "out": [
@@ -1304,23 +1196,6 @@
      "minutes": 718
     },
     {
-     "player": "Cyril Ngonge",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 4,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2026-12-20",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "David Neres",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1393,7 +1268,7 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.0747,
+   "drag_att": 0.0702,
    "drag_def": 0.0482
   },
   "Parma": {
@@ -1416,11 +1291,29 @@
       "SportsGambler"
      ],
      "minutes": 24
+    },
+    {
+     "player": "Pontus Almqvist",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 11,
+     "goals": 1,
+     "assists": 1,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 380
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0,
+   "drag_att": 0.0155,
    "drag_def": 0.0
   },
   "Roma": {
@@ -1499,24 +1392,6 @@
    ],
    "doubtful": [
     {
-     "player": "Nahuel Molina",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 12,
-     "goals": 0,
-     "assists": 2,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 810
-    },
-    {
      "player": "Artem Dovbyk",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1534,28 +1409,28 @@
      ]
     },
     {
-     "player": "Devis Vasquez",
+     "player": "Nahuel Molina",
      "bucket": "doubtful",
      "kind": "doubtful",
-     "position": "GK",
-     "matches": 1,
+     "position": "DEF",
+     "matches": 12,
      "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
+     "assists": 2,
+     "reason": "Thigh",
+     "news": "Thigh",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 82
+     "minutes": 810
     }
    ],
    "key_absences": 2,
-   "doubtful_absences": 1,
-   "drag_att": 0.0072,
-   "drag_def": 0.1091
+   "doubtful_absences": 0,
+   "drag_att": 0.0068,
+   "drag_def": 0.1027
   },
   "Sassuolo": {
    "out": [
@@ -1564,9 +1439,9 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "MID",
-     "matches": 9,
+     "matches": 10,
      "goals": 0,
-     "assists": 0,
+     "assists": 1,
      "reason": "Yellow cards",
      "news": "Yellow cards",
      "expected_return": null,
@@ -1575,7 +1450,7 @@
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 738
+     "minutes": 820
     },
     {
      "player": "Ismael Kone",
@@ -1651,7 +1526,7 @@
    ],
    "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0692,
+   "drag_att": 0.0704,
    "drag_def": 0.0
   },
   "Torino": {
@@ -1694,24 +1569,6 @@
    ],
    "doubtful": [
     {
-     "player": "Alessio Cacciamani",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 12,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2026-12-20",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 926
-    },
-    {
      "player": "Ivan Ilic",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1730,8 +1587,8 @@
     }
    ],
    "key_absences": 1,
-   "doubtful_absences": 1,
-   "drag_att": 0.0268,
+   "doubtful_absences": 0,
+   "drag_att": 0.011,
    "drag_def": 0.0535
   },
   "Udinese": {
@@ -1753,24 +1610,6 @@
       "SportsGambler"
      ],
      "minutes": 1230
-    },
-    {
-     "player": "Jakub Piotrowski",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "MID",
-     "matches": 9,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2027-01-07",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 564
     },
     {
      "player": "Keinan Davis",
@@ -1807,24 +1646,6 @@
       "SportsGambler"
      ],
      "minutes": 96
-    },
-    {
-     "player": "Idrissa Gueye",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 4,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Ankle",
-     "news": "Ankle",
-     "expected_return": "2027-01-03",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 154
     },
     {
      "player": "Jordan Zemura",
@@ -1879,30 +1700,11 @@
      ]
     }
    ],
-   "doubtful": [
-    {
-     "player": "Nicolo Bertola",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 5,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2026-12-20",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 178
-    }
-   ],
-   "key_absences": 3,
+   "doubtful": [],
+   "key_absences": 2,
    "doubtful_absences": 0,
-   "drag_att": 0.1608,
-   "drag_def": 0.0364
+   "drag_att": 0.1241,
+   "drag_def": 0.0322
   },
   "Venezia": {
    "out": [

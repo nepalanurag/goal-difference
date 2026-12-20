@@ -1,6 +1,793 @@
 {
- "total": 625,
+ "total": 627,
  "player_stats": [
+  {
+   "id": 25358,
+   "name": "Johaneko Louis-Jean",
+   "nickname": "Johaneko",
+   "position": {
+    "id": 2,
+    "name": "Defensa",
+    "slug": "defensa",
+    "plural_name": "Defensas",
+    "female_name": "Defensa",
+    "female_plural_name": "Defensas"
+   },
+   "slug": "johaneko-louis-jean",
+   "country": {
+    "id": "FR"
+   },
+   "team": {
+    "id": 3,
+    "slug": "athletic-club",
+    "name": "Athletic Club",
+    "nickname": "Athletic Club",
+    "boundname": "Athletic Club",
+    "shortname": "ATH",
+    "color": "#f21e27",
+    "color_secondary": "#ffffff",
+    "foundation": "1898-12-31T00:00:00+0000",
+    "web": "https://www.athletic-club.eus",
+    "sprite_status": "created",
+    "shield": {
+     "id": 125,
+     "name": "Escudo ATH",
+     "caption": "Escudo ATH",
+     "url": "https://assets.laliga.com/assets/2019/06/07/xlarge/athletic.png",
+     "resizes": {
+      "xsmall": "https://assets.laliga.com/assets/2019/06/07/xsmall/athletic.png",
+      "small": "https://assets.laliga.com/assets/2019/06/07/small/athletic.png",
+      "medium": "https://assets.laliga.com/assets/2019/06/07/medium/athletic.png",
+      "large": "https://assets.laliga.com/assets/2019/06/07/large/athletic.png",
+      "xlarge": "https://assets.laliga.com/assets/2019/06/07/xlarge/athletic.png"
+     }
+    },
+    "competitions": [],
+    "opta_id": "t174",
+    "lde_id": 68
+   },
+   "stats": [
+    {
+     "name": "aerial_duels",
+     "stat": 6
+    },
+    {
+     "name": "aerial_duels_lost",
+     "stat": 2
+    },
+    {
+     "name": "aerial_duels_won",
+     "stat": 4
+    },
+    {
+     "name": "appearances",
+     "stat": 11
+    },
+    {
+     "name": "backward_passes",
+     "stat": 46
+    },
+    {
+     "name": "carries",
+     "stat": 70
+    },
+    {
+     "name": "corners_won",
+     "stat": 3
+    },
+    {
+     "name": "duels",
+     "stat": 44
+    },
+    {
+     "name": "duels_lost",
+     "stat": 19
+    },
+    {
+     "name": "duels_won",
+     "stat": 25
+    },
+    {
+     "name": "final_third_touches",
+     "stat": 97
+    },
+    {
+     "name": "forward_passes",
+     "stat": 49
+    },
+    {
+     "name": "foul_attempted_tackle",
+     "stat": 4
+    },
+    {
+     "name": "games_played",
+     "stat": 11
+    },
+    {
+     "name": "goals_conceded",
+     "stat": 4
+    },
+    {
+     "name": "goals_conceded_inside_box",
+     "stat": 4
+    },
+    {
+     "name": "ground_duels",
+     "stat": 38
+    },
+    {
+     "name": "ground_duels_lost",
+     "stat": 17
+    },
+    {
+     "name": "ground_duels_won",
+     "stat": 21
+    },
+    {
+     "name": "interceptions",
+     "stat": 9
+    },
+    {
+     "name": "leftside_passes",
+     "stat": 25
+    },
+    {
+     "name": "offsides",
+     "stat": 1
+    },
+    {
+     "name": "open_play_passes",
+     "stat": 164
+    },
+    {
+     "name": "overruns",
+     "stat": 3
+    },
+    {
+     "name": "progressive_carries",
+     "stat": 50
+    },
+    {
+     "name": "putthrough_blocked_distribution",
+     "stat": 13
+    },
+    {
+     "name": "putthrough_blocked_distribution_won",
+     "stat": 6
+    },
+    {
+     "name": "recoveries",
+     "stat": 16
+    },
+    {
+     "name": "rightside_passes",
+     "stat": 45
+    },
+    {
+     "name": "shots_off_target_inc_woodwork",
+     "stat": 5
+    },
+    {
+     "name": "starts",
+     "stat": 4
+    },
+    {
+     "name": "substitute_off",
+     "stat": 4
+    },
+    {
+     "name": "substitute_on",
+     "stat": 7
+    },
+    {
+     "name": "successful_dribbles",
+     "stat": 6
+    },
+    {
+     "name": "successful_launches",
+     "stat": 3
+    },
+    {
+     "name": "successful_layoffs",
+     "stat": 1
+    },
+    {
+     "name": "successful_long_passes",
+     "stat": 8
+    },
+    {
+     "name": "successful_open_play_passes",
+     "stat": 134
+    },
+    {
+     "name": "successful_passes_opposition_half",
+     "stat": 74
+    },
+    {
+     "name": "successful_passes_own_half",
+     "stat": 61
+    },
+    {
+     "name": "successful_short_passes",
+     "stat": 127
+    },
+    {
+     "name": "tackles_lost",
+     "stat": 6
+    },
+    {
+     "name": "tackles_won",
+     "stat": 5
+    },
+    {
+     "name": "throw_ins_to_opposition_player",
+     "stat": 4
+    },
+    {
+     "name": "throw_ins_to_own_player",
+     "stat": 20
+    },
+    {
+     "name": "time_played",
+     "stat": 349
+    },
+    {
+     "name": "times_tackled",
+     "stat": 6
+    },
+    {
+     "name": "total_clearances",
+     "stat": 9
+    },
+    {
+     "name": "total_fouls_conceded",
+     "stat": 8
+    },
+    {
+     "name": "total_fouls_won",
+     "stat": 4
+    },
+    {
+     "name": "total_losses_of_possession",
+     "stat": 68
+    },
+    {
+     "name": "total_passes",
+     "stat": 165
+    },
+    {
+     "name": "total_shots",
+     "stat": 5
+    },
+    {
+     "name": "total_successful_passes_excl_crosses_corners",
+     "stat": 135
+    },
+    {
+     "name": "total_tackles",
+     "stat": 11
+    },
+    {
+     "name": "total_touches_in_opposition_box",
+     "stat": 16
+    },
+    {
+     "name": "total_unsuccessful_passes_excl_crosses_corners",
+     "stat": 30
+    },
+    {
+     "name": "touches",
+     "stat": 284
+    },
+    {
+     "name": "unsuccessful_crosses_corners",
+     "stat": 12
+    },
+    {
+     "name": "unsuccessful_crosses_open_play",
+     "stat": 12
+    },
+    {
+     "name": "unsuccessful_dribbles",
+     "stat": 6
+    },
+    {
+     "name": "unsuccessful_launches",
+     "stat": 5
+    },
+    {
+     "name": "unsuccessful_long_passes",
+     "stat": 10
+    },
+    {
+     "name": "unsuccessful_passes_opposition_half",
+     "stat": 28
+    },
+    {
+     "name": "unsuccessful_passes_own_half",
+     "stat": 14
+    },
+    {
+     "name": "unsuccessful_short_passes",
+     "stat": 20
+    },
+    {
+     "name": "yellow_cards",
+     "stat": 1
+    },
+    {
+     "name": "winning_goal",
+     "stat": 0
+    },
+    {
+     "name": "team_games_played",
+     "stat": 16
+    }
+   ],
+   "photos": {
+    "001": {
+     "1024x1113": "https://assets.laliga.com/squad/2026/t174/p564923/1024x1113/p564923_t174_2026_1_001_000.png",
+     "128x139": "https://assets.laliga.com/squad/2026/t174/p564923/128x139/p564923_t174_2026_1_001_000.png",
+     "2048x2225": "https://assets.laliga.com/squad/2026/t174/p564923/2048x2225/p564923_t174_2026_1_001_000.png",
+     "256x278": "https://assets.laliga.com/squad/2026/t174/p564923/256x278/p564923_t174_2026_1_001_000.png",
+     "512x556": "https://assets.laliga.com/squad/2026/t174/p564923/512x556/p564923_t174_2026_1_001_000.png",
+     "64x70": "https://assets.laliga.com/squad/2026/t174/p564923/64x70/p564923_t174_2026_1_001_000.png"
+    },
+    "002": {
+     "1024x1024": "https://assets.laliga.com/squad/2026/t174/p564923/1024x1024/p564923_t174_2026_1_002_000.jpg",
+     "128x128": "https://assets.laliga.com/squad/2026/t174/p564923/128x128/p564923_t174_2026_1_002_000.jpg",
+     "2048x2048": "https://assets.laliga.com/squad/2026/t174/p564923/2048x2048/p564923_t174_2026_1_002_000.jpg",
+     "256x256": "https://assets.laliga.com/squad/2026/t174/p564923/256x256/p564923_t174_2026_1_002_000.jpg",
+     "512x512": "https://assets.laliga.com/squad/2026/t174/p564923/512x512/p564923_t174_2026_1_002_000.jpg",
+     "64x64": "https://assets.laliga.com/squad/2026/t174/p564923/64x64/p564923_t174_2026_1_002_000.jpg"
+    },
+    "003": {
+     "1024x1024": "https://assets.laliga.com/squad/2026/t174/p564923/1024x1024/p564923_t174_2026_1_003_000.png",
+     "128x128": "https://assets.laliga.com/squad/2026/t174/p564923/128x128/p564923_t174_2026_1_003_000.png",
+     "2048x2048": "https://assets.laliga.com/squad/2026/t174/p564923/2048x2048/p564923_t174_2026_1_003_000.png",
+     "256x256": "https://assets.laliga.com/squad/2026/t174/p564923/256x256/p564923_t174_2026_1_003_000.png",
+     "512x512": "https://assets.laliga.com/squad/2026/t174/p564923/512x512/p564923_t174_2026_1_003_000.png",
+     "64x64": "https://assets.laliga.com/squad/2026/t174/p564923/64x64/p564923_t174_2026_1_003_000.png"
+    }
+   },
+   "opta_id": "p564923",
+   "shirt_number": 31,
+   "extra_info": []
+  },
+  {
+   "id": 30522,
+   "name": "Johnny Cardoso",
+   "nickname": "Johnny",
+   "position": {
+    "id": 3,
+    "name": "Centrocampista",
+    "slug": "centrocampista",
+    "plural_name": "Centrocampistas",
+    "female_name": "Centrocampista",
+    "female_plural_name": "Centrocampistas"
+   },
+   "slug": "joao-cardoso",
+   "country": {
+    "id": "US"
+   },
+   "team": {
+    "id": 2,
+    "slug": "atletico-de-madrid",
+    "name": "Club Atlético de Madrid SAD",
+    "nickname": "Atlético de Madrid",
+    "boundname": "Atlético de Madrid",
+    "shortname": "ATM",
+    "color": "#f21e27",
+    "color_secondary": "#ffffff",
+    "shirt_style": "striped",
+    "foundation": "1903-04-26T00:00:00+0000",
+    "web": "http://www.atleticodemadrid.com/",
+    "sprite_status": "created",
+    "shield": {
+     "id": 812970,
+     "name": "atletico_v2_512x512.png",
+     "url": "https://assets.laliga.com/assets/2024/06/17/xlarge/cbc5c8cc8c3e8abd0e175c00ee53b723.png",
+     "resizes": {
+      "xsmall": "https://assets.laliga.com/assets/2024/06/17/xsmall/cbc5c8cc8c3e8abd0e175c00ee53b723.png",
+      "small": "https://assets.laliga.com/assets/2024/06/17/small/cbc5c8cc8c3e8abd0e175c00ee53b723.png",
+      "medium": "https://assets.laliga.com/assets/2024/06/17/medium/cbc5c8cc8c3e8abd0e175c00ee53b723.png",
+      "large": "https://assets.laliga.com/assets/2024/06/17/large/cbc5c8cc8c3e8abd0e175c00ee53b723.png",
+      "xlarge": "https://assets.laliga.com/assets/2024/06/17/xlarge/cbc5c8cc8c3e8abd0e175c00ee53b723.png",
+      "hl": "https://assets.laliga.com/assets/2024/06/17/hl/cbc5c8cc8c3e8abd0e175c00ee53b723.png"
+     }
+    },
+    "competitions": [],
+    "opta_id": "t175",
+    "lde_id": 70
+   },
+   "stats": [
+    {
+     "name": "aerial_duels",
+     "stat": 20
+    },
+    {
+     "name": "aerial_duels_lost",
+     "stat": 11
+    },
+    {
+     "name": "aerial_duels_won",
+     "stat": 9
+    },
+    {
+     "name": "appearances",
+     "stat": 13
+    },
+    {
+     "name": "assists_intentional",
+     "stat": 1
+    },
+    {
+     "name": "backward_passes",
+     "stat": 90
+    },
+    {
+     "name": "blocked_shots",
+     "stat": 1
+    },
+    {
+     "name": "blocks",
+     "stat": 3
+    },
+    {
+     "name": "carries",
+     "stat": 76
+    },
+    {
+     "name": "clean_sheets",
+     "stat": 1
+    },
+    {
+     "name": "corners_won",
+     "stat": 1
+    },
+    {
+     "name": "duels",
+     "stat": 93
+    },
+    {
+     "name": "duels_lost",
+     "stat": 56
+    },
+    {
+     "name": "duels_won",
+     "stat": 37
+    },
+    {
+     "name": "final_third_touches",
+     "stat": 114
+    },
+    {
+     "name": "forward_passes",
+     "stat": 126
+    },
+    {
+     "name": "foul_attempted_tackle",
+     "stat": 7
+    },
+    {
+     "name": "games_played",
+     "stat": 13
+    },
+    {
+     "name": "goal_assists",
+     "stat": 1
+    },
+    {
+     "name": "goals",
+     "stat": 1
+    },
+    {
+     "name": "goals_conceded",
+     "stat": 9
+    },
+    {
+     "name": "goals_conceded_inside_box",
+     "stat": 8
+    },
+    {
+     "name": "goals_conceded_outside_box",
+     "stat": 1
+    },
+    {
+     "name": "goals_from_inside_box",
+     "stat": 1
+    },
+    {
+     "name": "ground_duels",
+     "stat": 73
+    },
+    {
+     "name": "ground_duels_lost",
+     "stat": 45
+    },
+    {
+     "name": "ground_duels_won",
+     "stat": 28
+    },
+    {
+     "name": "handballs_conceded",
+     "stat": 2
+    },
+    {
+     "name": "interceptions",
+     "stat": 15
+    },
+    {
+     "name": "key_passes_attempt_assists",
+     "stat": 5
+    },
+    {
+     "name": "leftside_passes",
+     "stat": 117
+    },
+    {
+     "name": "offsides",
+     "stat": 1
+    },
+    {
+     "name": "open_play_passes",
+     "stat": 494
+    },
+    {
+     "name": "penalty_goals_conceded",
+     "stat": 1
+    },
+    {
+     "name": "progressive_carries",
+     "stat": 39
+    },
+    {
+     "name": "putthrough_blocked_distribution",
+     "stat": 21
+    },
+    {
+     "name": "putthrough_blocked_distribution_won",
+     "stat": 11
+    },
+    {
+     "name": "recoveries",
+     "stat": 35
+    },
+    {
+     "name": "right_foot_goals",
+     "stat": 1
+    },
+    {
+     "name": "rightside_passes",
+     "stat": 167
+    },
+    {
+     "name": "shots_created",
+     "stat": 6
+    },
+    {
+     "name": "shots_off_target_inc_woodwork",
+     "stat": 6
+    },
+    {
+     "name": "shots_on_target_inc_goals",
+     "stat": 2
+    },
+    {
+     "name": "starts",
+     "stat": 7
+    },
+    {
+     "name": "substitute_off",
+     "stat": 3
+    },
+    {
+     "name": "substitute_on",
+     "stat": 6
+    },
+    {
+     "name": "successful_dribbles",
+     "stat": 5
+    },
+    {
+     "name": "successful_launches",
+     "stat": 2
+    },
+    {
+     "name": "successful_layoffs",
+     "stat": 26
+    },
+    {
+     "name": "successful_long_passes",
+     "stat": 13
+    },
+    {
+     "name": "successful_open_play_passes",
+     "stat": 451
+    },
+    {
+     "name": "successful_passes_opposition_half",
+     "stat": 230
+    },
+    {
+     "name": "successful_passes_own_half",
+     "stat": 227
+    },
+    {
+     "name": "successful_short_passes",
+     "stat": 444
+    },
+    {
+     "name": "tackles_lost",
+     "stat": 5
+    },
+    {
+     "name": "tackles_won",
+     "stat": 9
+    },
+    {
+     "name": "through_balls",
+     "stat": 1
+    },
+    {
+     "name": "throw_ins_to_opposition_player",
+     "stat": 1
+    },
+    {
+     "name": "throw_ins_to_own_player",
+     "stat": 1
+    },
+    {
+     "name": "time_played",
+     "stat": 671
+    },
+    {
+     "name": "times_tackled",
+     "stat": 15
+    },
+    {
+     "name": "total_big_chances_created",
+     "stat": 1
+    },
+    {
+     "name": "total_big_chances_missed",
+     "stat": 1
+    },
+    {
+     "name": "total_big_chances_scored",
+     "stat": 1
+    },
+    {
+     "name": "total_clearances",
+     "stat": 9
+    },
+    {
+     "name": "total_fouls_conceded",
+     "stat": 17
+    },
+    {
+     "name": "total_fouls_won",
+     "stat": 9
+    },
+    {
+     "name": "total_losses_of_possession",
+     "stat": 70
+    },
+    {
+     "name": "total_passes",
+     "stat": 500
+    },
+    {
+     "name": "total_shots",
+     "stat": 8
+    },
+    {
+     "name": "total_successful_passes_excl_crosses_corners",
+     "stat": 457
+    },
+    {
+     "name": "total_tackles",
+     "stat": 14
+    },
+    {
+     "name": "total_touches_in_opposition_box",
+     "stat": 12
+    },
+    {
+     "name": "total_unsuccessful_passes_excl_crosses_corners",
+     "stat": 43
+    },
+    {
+     "name": "touches",
+     "stat": 622
+    },
+    {
+     "name": "unsuccessful_crosses_corners",
+     "stat": 1
+    },
+    {
+     "name": "unsuccessful_crosses_open_play",
+     "stat": 1
+    },
+    {
+     "name": "unsuccessful_dribbles",
+     "stat": 7
+    },
+    {
+     "name": "unsuccessful_launches",
+     "stat": 1
+    },
+    {
+     "name": "unsuccessful_long_passes",
+     "stat": 6
+    },
+    {
+     "name": "unsuccessful_passes_opposition_half",
+     "stat": 31
+    },
+    {
+     "name": "unsuccessful_passes_own_half",
+     "stat": 13
+    },
+    {
+     "name": "unsuccessful_short_passes",
+     "stat": 37
+    },
+    {
+     "name": "unsuccessful_layoffs",
+     "stat": 1
+    },
+    {
+     "name": "yellow_cards",
+     "stat": 4
+    },
+    {
+     "name": "home_goals",
+     "stat": 0
+    },
+    {
+     "name": "away_goals",
+     "stat": 1
+    },
+    {
+     "name": "winning_goal",
+     "stat": 0
+    },
+    {
+     "name": "team_games_played",
+     "stat": 18
+    }
+   ],
+   "photos": {
+    "001": {
+     "1024x1113": "https://assets.laliga.com/squad/2026/t175/p488662/1024x1113/p488662_t175_2026_1_001_000.png",
+     "128x139": "https://assets.laliga.com/squad/2026/t175/p488662/128x139/p488662_t175_2026_1_001_000.png",
+     "2048x2225": "https://assets.laliga.com/squad/2026/t175/p488662/2048x2225/p488662_t175_2026_1_001_000.png",
+     "256x278": "https://assets.laliga.com/squad/2026/t175/p488662/256x278/p488662_t175_2026_1_001_000.png",
+     "512x556": "https://assets.laliga.com/squad/2026/t175/p488662/512x556/p488662_t175_2026_1_001_000.png",
+     "64x70": "https://assets.laliga.com/squad/2026/t175/p488662/64x70/p488662_t175_2026_1_001_000.png"
+    },
+    "002": {
+     "1024x1024": "https://assets.laliga.com/squad/2026/t175/p488662/1024x1024/p488662_t175_2026_1_002_000.jpg",
+     "128x128": "https://assets.laliga.com/squad/2026/t175/p488662/128x128/p488662_t175_2026_1_002_000.jpg",
+     "2048x2048": "https://assets.laliga.com/squad/2026/t175/p488662/2048x2048/p488662_t175_2026_1_002_000.jpg",
+     "256x256": "https://assets.laliga.com/squad/2026/t175/p488662/256x256/p488662_t175_2026_1_002_000.jpg",
+     "512x512": "https://assets.laliga.com/squad/2026/t175/p488662/512x512/p488662_t175_2026_1_002_000.jpg",
+     "64x64": "https://assets.laliga.com/squad/2026/t175/p488662/64x64/p488662_t175_2026_1_002_000.jpg"
+    },
+    "003": {
+     "1024x1024": "https://assets.laliga.com/squad/2026/t175/p488662/1024x1024/p488662_t175_2026_1_003_000.png",
+     "128x128": "https://assets.laliga.com/squad/2026/t175/p488662/128x128/p488662_t175_2026_1_003_000.png",
+     "2048x2048": "https://assets.laliga.com/squad/2026/t175/p488662/2048x2048/p488662_t175_2026_1_003_000.png",
+     "256x256": "https://assets.laliga.com/squad/2026/t175/p488662/256x256/p488662_t175_2026_1_003_000.png",
+     "512x512": "https://assets.laliga.com/squad/2026/t175/p488662/512x512/p488662_t175_2026_1_003_000.png",
+     "64x64": "https://assets.laliga.com/squad/2026/t175/p488662/64x64/p488662_t175_2026_1_003_000.png"
+    }
+   },
+   "opta_id": "p488662",
+   "shirt_number": 5,
+   "extra_info": []
+  },
   {
    "id": 19029,
    "name": "Jon Ander Olasagasti",
@@ -515,11 +1302,11 @@
     },
     {
      "name": "appearances",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "backward_passes",
-     "stat": 114
+     "stat": 116
     },
     {
      "name": "blocked_shots",
@@ -531,7 +1318,7 @@
     },
     {
      "name": "carries",
-     "stat": 91
+     "stat": 97
     },
     {
      "name": "clean_sheets",
@@ -543,7 +1330,7 @@
     },
     {
      "name": "duels",
-     "stat": 157
+     "stat": 158
     },
     {
      "name": "duels_lost",
@@ -551,11 +1338,11 @@
     },
     {
      "name": "duels_won",
-     "stat": 89
+     "stat": 90
     },
     {
      "name": "final_third_touches",
-     "stat": 189
+     "stat": 192
     },
     {
      "name": "forward_passes",
@@ -567,7 +1354,7 @@
     },
     {
      "name": "games_played",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "goals_conceded",
@@ -583,7 +1370,7 @@
     },
     {
      "name": "ground_duels",
-     "stat": 123
+     "stat": 124
     },
     {
      "name": "ground_duels_lost",
@@ -591,7 +1378,7 @@
     },
     {
      "name": "ground_duels_won",
-     "stat": 66
+     "stat": 67
     },
     {
      "name": "handballs_conceded",
@@ -611,11 +1398,11 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 174
+     "stat": 175
     },
     {
      "name": "open_play_passes",
-     "stat": 463
+     "stat": 466
     },
     {
      "name": "overruns",
@@ -631,7 +1418,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 64
+     "stat": 66
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -643,7 +1430,7 @@
     },
     {
      "name": "recoveries",
-     "stat": 49
+     "stat": 51
     },
     {
      "name": "rightside_passes",
@@ -671,15 +1458,15 @@
     },
     {
      "name": "substitute_on",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "successful_crosses_corners",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "successful_crosses_open_play",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "successful_dribbles",
@@ -699,23 +1486,23 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 383
-    },
-    {
-     "name": "successful_passes_opposition_half",
-     "stat": 217
-    },
-    {
-     "name": "successful_passes_own_half",
-     "stat": 178
-    },
-    {
-     "name": "successful_short_passes",
      "stat": 386
     },
     {
+     "name": "successful_passes_opposition_half",
+     "stat": 220
+    },
+    {
+     "name": "successful_passes_own_half",
+     "stat": 179
+    },
+    {
+     "name": "successful_short_passes",
+     "stat": 389
+    },
+    {
      "name": "tackles_lost",
-     "stat": 10
+     "stat": 11
     },
     {
      "name": "tackles_won",
@@ -731,7 +1518,7 @@
     },
     {
      "name": "time_played",
-     "stat": 1010
+     "stat": 1011
     },
     {
      "name": "times_tackled",
@@ -759,7 +1546,7 @@
     },
     {
      "name": "total_passes",
-     "stat": 474
+     "stat": 477
     },
     {
      "name": "total_shots",
@@ -767,15 +1554,15 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 394
+     "stat": 397
     },
     {
      "name": "total_tackles",
-     "stat": 36
+     "stat": 37
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 8
+     "stat": 9
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
@@ -783,7 +1570,7 @@
     },
     {
      "name": "touches",
-     "stat": 782
+     "stat": 787
     },
     {
      "name": "unsuccessful_crosses_corners",
@@ -827,7 +1614,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -929,11 +1716,11 @@
     },
     {
      "name": "appearances",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "backward_passes",
-     "stat": 94
+     "stat": 99
     },
     {
      "name": "blocked_shots",
@@ -945,7 +1732,7 @@
     },
     {
      "name": "carries",
-     "stat": 112
+     "stat": 126
     },
     {
      "name": "corners_won",
@@ -953,23 +1740,23 @@
     },
     {
      "name": "duels",
-     "stat": 73
+     "stat": 80
     },
     {
      "name": "duels_lost",
-     "stat": 33
+     "stat": 36
     },
     {
      "name": "duels_won",
-     "stat": 40
+     "stat": 44
     },
     {
      "name": "final_third_touches",
-     "stat": 150
+     "stat": 153
     },
     {
      "name": "forward_passes",
-     "stat": 130
+     "stat": 132
     },
     {
      "name": "foul_attempted_tackle",
@@ -977,7 +1764,7 @@
     },
     {
      "name": "games_played",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "goal_assists",
@@ -985,27 +1772,27 @@
     },
     {
      "name": "goals_conceded",
-     "stat": 18
+     "stat": 20
     },
     {
      "name": "goals_conceded_inside_box",
-     "stat": 17
+     "stat": 18
     },
     {
      "name": "goals_conceded_outside_box",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "ground_duels",
-     "stat": 57
+     "stat": 64
     },
     {
      "name": "ground_duels_lost",
-     "stat": 27
+     "stat": 30
     },
     {
      "name": "ground_duels_won",
-     "stat": 30
+     "stat": 34
     },
     {
      "name": "interceptions",
@@ -1017,11 +1804,11 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 196
+     "stat": 206
     },
     {
      "name": "open_play_passes",
-     "stat": 586
+     "stat": 606
     },
     {
      "name": "overruns",
@@ -1033,23 +1820,23 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 49
+     "stat": 56
     },
     {
      "name": "putthrough_blocked_distribution",
-     "stat": 15
+     "stat": 19
     },
     {
      "name": "putthrough_blocked_distribution_won",
-     "stat": 5
+     "stat": 7
     },
     {
      "name": "recoveries",
-     "stat": 40
+     "stat": 43
     },
     {
      "name": "rightside_passes",
-     "stat": 180
+     "stat": 184
     },
     {
      "name": "shots_created",
@@ -1061,11 +1848,11 @@
     },
     {
      "name": "starts",
-     "stat": 8
+     "stat": 9
     },
     {
      "name": "substitute_off",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "substitute_on",
@@ -1073,7 +1860,7 @@
     },
     {
      "name": "successful_dribbles",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "successful_layoffs",
@@ -1085,23 +1872,23 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 530
+     "stat": 546
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 298
+     "stat": 301
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 246
+     "stat": 260
     },
     {
      "name": "successful_short_passes",
-     "stat": 534
+     "stat": 551
     },
     {
      "name": "tackles_lost",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "tackles_won",
@@ -1113,7 +1900,7 @@
     },
     {
      "name": "time_played",
-     "stat": 727
+     "stat": 772
     },
     {
      "name": "times_tackled",
@@ -1125,19 +1912,19 @@
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 8
+     "stat": 9
     },
     {
      "name": "total_fouls_won",
-     "stat": 8
+     "stat": 10
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 79
+     "stat": 84
     },
     {
      "name": "total_passes",
-     "stat": 600
+     "stat": 621
     },
     {
      "name": "total_shots",
@@ -1145,11 +1932,11 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 544
+     "stat": 561
     },
     {
      "name": "total_tackles",
-     "stat": 19
+     "stat": 20
     },
     {
      "name": "total_touches_in_opposition_box",
@@ -1157,11 +1944,11 @@
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 56
+     "stat": 60
     },
     {
      "name": "touches",
-     "stat": 705
+     "stat": 733
     },
     {
      "name": "unsuccessful_crosses_corners",
@@ -1181,19 +1968,19 @@
     },
     {
      "name": "unsuccessful_long_passes",
-     "stat": 8
+     "stat": 9
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 40
+     "stat": 42
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 18
+     "stat": 20
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 48
+     "stat": 51
     },
     {
      "name": "yellow_cards",
@@ -1205,7 +1992,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -1322,7 +2109,7 @@
     },
     {
      "name": "carries",
-     "stat": 43
+     "stat": 50
     },
     {
      "name": "corners_won",
@@ -1330,7 +2117,7 @@
     },
     {
      "name": "duels",
-     "stat": 66
+     "stat": 67
     },
     {
      "name": "duels_lost",
@@ -1338,7 +2125,7 @@
     },
     {
      "name": "duels_won",
-     "stat": 25
+     "stat": 26
     },
     {
      "name": "final_third_touches",
@@ -1346,7 +2133,7 @@
     },
     {
      "name": "forward_passes",
-     "stat": 61
+     "stat": 63
     },
     {
      "name": "foul_attempted_tackle",
@@ -1382,7 +2169,7 @@
     },
     {
      "name": "ground_duels",
-     "stat": 47
+     "stat": 48
     },
     {
      "name": "ground_duels_lost",
@@ -1390,7 +2177,7 @@
     },
     {
      "name": "ground_duels_won",
-     "stat": 18
+     "stat": 19
     },
     {
      "name": "handballs_conceded",
@@ -1398,7 +2185,7 @@
     },
     {
      "name": "interceptions",
-     "stat": 7
+     "stat": 5
     },
     {
      "name": "key_passes_attempt_assists",
@@ -1410,11 +2197,11 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 53
+     "stat": 52
     },
     {
      "name": "open_play_passes",
-     "stat": 196
+     "stat": 197
     },
     {
      "name": "penalties_taken",
@@ -1426,7 +2213,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 24
+     "stat": 28
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -1490,11 +2277,11 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 162
+     "stat": 163
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 105
+     "stat": 106
     },
     {
      "name": "successful_passes_own_half",
@@ -1502,11 +2289,11 @@
     },
     {
      "name": "successful_short_passes",
-     "stat": 162
+     "stat": 163
     },
     {
      "name": "tackles_lost",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "tackles_won",
@@ -1546,7 +2333,7 @@
     },
     {
      "name": "total_passes",
-     "stat": 199
+     "stat": 200
     },
     {
      "name": "total_shots",
@@ -1554,11 +2341,11 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 165
+     "stat": 166
     },
     {
      "name": "total_tackles",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "total_touches_in_opposition_box",
@@ -1666,35 +2453,35 @@
    "stats": [
     {
      "name": "aerial_duels",
-     "stat": 59
+     "stat": 61
     },
     {
      "name": "aerial_duels_lost",
-     "stat": 22
+     "stat": 21
     },
     {
      "name": "aerial_duels_won",
-     "stat": 37
+     "stat": 40
     },
     {
      "name": "appearances",
-     "stat": 15
+     "stat": 16
     },
     {
      "name": "backward_passes",
-     "stat": 42
+     "stat": 48
     },
     {
      "name": "blocked_shots",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "blocks",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "carries",
-     "stat": 173
+     "stat": 206
     },
     {
      "name": "clean_sheets",
@@ -1710,7 +2497,7 @@
     },
     {
      "name": "duels",
-     "stat": 130
+     "stat": 134
     },
     {
      "name": "duels_lost",
@@ -1718,19 +2505,19 @@
     },
     {
      "name": "duels_won",
-     "stat": 78
+     "stat": 82
     },
     {
      "name": "final_third_touches",
-     "stat": 25
+     "stat": 29
     },
     {
      "name": "forward_passes",
-     "stat": 274
+     "stat": 286
     },
     {
      "name": "foul_attempted_tackle",
-     "stat": 8
+     "stat": 9
     },
     {
      "name": "gk_successful_distribution",
@@ -1742,7 +2529,7 @@
     },
     {
      "name": "games_played",
-     "stat": 15
+     "stat": 16
     },
     {
      "name": "goal_assists",
@@ -1758,15 +2545,15 @@
     },
     {
      "name": "goals_conceded",
-     "stat": 24
+     "stat": 27
     },
     {
      "name": "goals_conceded_inside_box",
-     "stat": 22
+     "stat": 23
     },
     {
      "name": "goals_conceded_outside_box",
-     "stat": 2
+     "stat": 4
     },
     {
      "name": "goals_from_inside_box",
@@ -1774,15 +2561,15 @@
     },
     {
      "name": "ground_duels",
-     "stat": 71
+     "stat": 73
     },
     {
      "name": "ground_duels_lost",
-     "stat": 30
+     "stat": 31
     },
     {
      "name": "ground_duels_won",
-     "stat": 41
+     "stat": 42
     },
     {
      "name": "handballs_conceded",
@@ -1794,7 +2581,7 @@
     },
     {
      "name": "interceptions",
-     "stat": 21
+     "stat": 22
     },
     {
      "name": "key_passes_attempt_assists",
@@ -1806,11 +2593,11 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 324
+     "stat": 340
     },
     {
      "name": "open_play_passes",
-     "stat": 839
+     "stat": 883
     },
     {
      "name": "penalty_goals_conceded",
@@ -1818,7 +2605,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 75
+     "stat": 96
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -1830,11 +2617,11 @@
     },
     {
      "name": "recoveries",
-     "stat": 44
+     "stat": 47
     },
     {
      "name": "rightside_passes",
-     "stat": 226
+     "stat": 237
     },
     {
      "name": "shots_created",
@@ -1850,7 +2637,7 @@
     },
     {
      "name": "starts",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "straight_red_cards",
@@ -1870,27 +2657,27 @@
     },
     {
      "name": "successful_launches",
-     "stat": 4
+     "stat": 6
     },
     {
      "name": "successful_long_passes",
-     "stat": 14
+     "stat": 16
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 770
+     "stat": 812
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 212
+     "stat": 225
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 584
+     "stat": 614
     },
     {
      "name": "successful_short_passes",
-     "stat": 782
+     "stat": 823
     },
     {
      "name": "tackles_lost",
@@ -1898,11 +2685,11 @@
     },
     {
      "name": "tackles_won",
-     "stat": 15
+     "stat": 16
     },
     {
      "name": "time_played",
-     "stat": 1238
+     "stat": 1328
     },
     {
      "name": "times_tackled",
@@ -1918,11 +2705,11 @@
     },
     {
      "name": "total_clearances",
-     "stat": 65
+     "stat": 71
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 19
+     "stat": 20
     },
     {
      "name": "total_fouls_won",
@@ -1930,11 +2717,11 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 85
+     "stat": 88
     },
     {
      "name": "total_passes",
-     "stat": 866
+     "stat": 911
     },
     {
      "name": "total_red_cards",
@@ -1946,11 +2733,11 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 796
+     "stat": 839
     },
     {
      "name": "total_tackles",
-     "stat": 28
+     "stat": 29
     },
     {
      "name": "total_touches_in_opposition_box",
@@ -1958,11 +2745,11 @@
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 70
+     "stat": 72
     },
     {
      "name": "touches",
-     "stat": 1052
+     "stat": 1111
     },
     {
      "name": "unsuccessful_dribbles",
@@ -1978,19 +2765,19 @@
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 47
+     "stat": 48
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 23
+     "stat": 24
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 39
+     "stat": 41
     },
     {
      "name": "yellow_cards",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "home_goals",
@@ -2006,7 +2793,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "opta_id": "p620617",
@@ -2061,7 +2848,7 @@
    "stats": [
     {
      "name": "aerial_duels",
-     "stat": 18
+     "stat": 19
     },
     {
      "name": "aerial_duels_lost",
@@ -2069,15 +2856,15 @@
     },
     {
      "name": "aerial_duels_won",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "appearances",
-     "stat": 16
+     "stat": 17
     },
     {
      "name": "backward_passes",
-     "stat": 100
+     "stat": 107
     },
     {
      "name": "blocked_shots",
@@ -2089,7 +2876,7 @@
     },
     {
      "name": "carries",
-     "stat": 92
+     "stat": 94
     },
     {
      "name": "clean_sheets",
@@ -2105,23 +2892,23 @@
     },
     {
      "name": "duels",
-     "stat": 89
+     "stat": 94
     },
     {
      "name": "duels_lost",
-     "stat": 53
+     "stat": 56
     },
     {
      "name": "duels_won",
-     "stat": 36
+     "stat": 38
     },
     {
      "name": "final_third_touches",
-     "stat": 141
+     "stat": 156
     },
     {
      "name": "forward_passes",
-     "stat": 170
+     "stat": 177
     },
     {
      "name": "foul_attempted_tackle",
@@ -2129,31 +2916,31 @@
     },
     {
      "name": "games_played",
-     "stat": 16
+     "stat": 17
     },
     {
      "name": "goals_conceded",
-     "stat": 19
+     "stat": 22
     },
     {
      "name": "goals_conceded_inside_box",
-     "stat": 13
+     "stat": 15
     },
     {
      "name": "goals_conceded_outside_box",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "ground_duels",
-     "stat": 71
+     "stat": 75
     },
     {
      "name": "ground_duels_lost",
-     "stat": 40
+     "stat": 43
     },
     {
      "name": "ground_duels_won",
-     "stat": 31
+     "stat": 32
     },
     {
      "name": "interceptions",
@@ -2161,11 +2948,11 @@
     },
     {
      "name": "key_passes_attempt_assists",
-     "stat": 8
+     "stat": 10
     },
     {
      "name": "leftside_passes",
-     "stat": 122
+     "stat": 129
     },
     {
      "name": "offsides",
@@ -2173,7 +2960,7 @@
     },
     {
      "name": "open_play_passes",
-     "stat": 497
+     "stat": 526
     },
     {
      "name": "penalty_goals_conceded",
@@ -2181,27 +2968,27 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 44
+     "stat": 45
     },
     {
      "name": "putthrough_blocked_distribution",
-     "stat": 24
+     "stat": 27
     },
     {
      "name": "putthrough_blocked_distribution_won",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "recoveries",
-     "stat": 49
+     "stat": 53
     },
     {
      "name": "rightside_passes",
-     "stat": 118
+     "stat": 127
     },
     {
      "name": "shots_created",
-     "stat": 8
+     "stat": 10
     },
     {
      "name": "shots_off_target_inc_woodwork",
@@ -2209,15 +2996,15 @@
     },
     {
      "name": "shots_on_target_inc_goals",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "starts",
-     "stat": 15
+     "stat": 16
     },
     {
      "name": "substitute_off",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "substitute_on",
@@ -2241,27 +3028,27 @@
     },
     {
      "name": "successful_layoffs",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "successful_long_passes",
-     "stat": 33
+     "stat": 34
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 421
+     "stat": 444
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 215
+     "stat": 231
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 222
+     "stat": 230
     },
     {
      "name": "successful_short_passes",
-     "stat": 398
+     "stat": 421
     },
     {
      "name": "tackles_lost",
@@ -2281,7 +3068,7 @@
     },
     {
      "name": "time_played",
-     "stat": 1206
+     "stat": 1289
     },
     {
      "name": "times_tackled",
@@ -2292,32 +3079,36 @@
      "stat": 1
     },
     {
+     "name": "total_big_chances_missed",
+     "stat": 1
+    },
+    {
      "name": "total_clearances",
-     "stat": 23
+     "stat": 25
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 17
+     "stat": 20
     },
     {
      "name": "total_fouls_won",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 120
+     "stat": 131
     },
     {
      "name": "total_passes",
-     "stat": 510
+     "stat": 540
     },
     {
      "name": "total_shots",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 431
+     "stat": 455
     },
     {
      "name": "total_tackles",
@@ -2325,15 +3116,15 @@
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 6
+     "stat": 8
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 79
+     "stat": 85
     },
     {
      "name": "touches",
-     "stat": 677
+     "stat": 717
     },
     {
      "name": "unsuccessful_corners_into_box",
@@ -2341,11 +3132,11 @@
     },
     {
      "name": "unsuccessful_crosses_corners",
-     "stat": 20
+     "stat": 24
     },
     {
      "name": "unsuccessful_crosses_open_play",
-     "stat": 17
+     "stat": 21
     },
     {
      "name": "unsuccessful_launches",
@@ -2357,7 +3148,7 @@
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 71
+     "stat": 81
     },
     {
      "name": "unsuccessful_passes_own_half",
@@ -2365,7 +3156,7 @@
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 49
+     "stat": 55
     },
     {
      "name": "unsuccessful_layoffs",
@@ -2373,7 +3164,7 @@
     },
     {
      "name": "yellow_cards",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "winning_goal",
@@ -2381,7 +3172,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -2483,7 +3274,7 @@
     },
     {
      "name": "carries",
-     "stat": 2
+     "stat": 14
     },
     {
      "name": "duels",
@@ -2532,6 +3323,10 @@
     {
      "name": "open_play_passes",
      "stat": 45
+    },
+    {
+     "name": "progressive_carries",
+     "stat": 9
     },
     {
      "name": "recoveries",
@@ -2631,7 +3426,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -3074,7 +3869,7 @@
    "stats": [
     {
      "name": "aerial_duels",
-     "stat": 17
+     "stat": 19
     },
     {
      "name": "aerial_duels_lost",
@@ -3082,19 +3877,19 @@
     },
     {
      "name": "aerial_duels_won",
-     "stat": 4
+     "stat": 6
     },
     {
      "name": "appearances",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "assists_intentional",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "backward_passes",
-     "stat": 50
+     "stat": 54
     },
     {
      "name": "blocked_shots",
@@ -3106,7 +3901,7 @@
     },
     {
      "name": "carries",
-     "stat": 32
+     "stat": 39
     },
     {
      "name": "clean_sheets",
@@ -3114,27 +3909,27 @@
     },
     {
      "name": "corners_won",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "duels",
-     "stat": 65
+     "stat": 71
     },
     {
      "name": "duels_lost",
-     "stat": 43
+     "stat": 44
     },
     {
      "name": "duels_won",
-     "stat": 22
+     "stat": 27
     },
     {
      "name": "final_third_touches",
-     "stat": 120
+     "stat": 127
     },
     {
      "name": "forward_passes",
-     "stat": 20
+     "stat": 21
     },
     {
      "name": "foul_attempted_tackle",
@@ -3146,11 +3941,11 @@
     },
     {
      "name": "games_played",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "goal_assists",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "goals",
@@ -3178,15 +3973,15 @@
     },
     {
      "name": "ground_duels",
-     "stat": 48
+     "stat": 52
     },
     {
      "name": "ground_duels_lost",
-     "stat": 30
+     "stat": 31
     },
     {
      "name": "ground_duels_won",
-     "stat": 18
+     "stat": 21
     },
     {
      "name": "interceptions",
@@ -3202,7 +3997,7 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 30
+     "stat": 33
     },
     {
      "name": "offsides",
@@ -3210,7 +4005,7 @@
     },
     {
      "name": "open_play_passes",
-     "stat": 129
+     "stat": 139
     },
     {
      "name": "overruns",
@@ -3222,7 +4017,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 22
+     "stat": 27
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -3234,7 +4029,7 @@
     },
     {
      "name": "recoveries",
-     "stat": 15
+     "stat": 16
     },
     {
      "name": "right_foot_goals",
@@ -3242,11 +4037,11 @@
     },
     {
      "name": "rightside_passes",
-     "stat": 40
+     "stat": 42
     },
     {
      "name": "shots_created",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "shots_off_target_inc_woodwork",
@@ -3254,7 +4049,7 @@
     },
     {
      "name": "shots_on_target_inc_goals",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "starts",
@@ -3266,7 +4061,7 @@
     },
     {
      "name": "substitute_on",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "successful_dribbles",
@@ -3282,19 +4077,19 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 99
+     "stat": 109
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 74
+     "stat": 80
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 36
+     "stat": 40
     },
     {
      "name": "successful_short_passes",
-     "stat": 108
+     "stat": 118
     },
     {
      "name": "tackles_lost",
@@ -3310,15 +4105,15 @@
     },
     {
      "name": "time_played",
-     "stat": 581
+     "stat": 602
     },
     {
      "name": "times_tackled",
-     "stat": 19
+     "stat": 20
     },
     {
      "name": "total_big_chances_created",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "total_big_chances_missed",
@@ -3330,7 +4125,7 @@
     },
     {
      "name": "total_clearances",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "total_fouls_conceded",
@@ -3338,23 +4133,23 @@
     },
     {
      "name": "total_fouls_won",
-     "stat": 10
+     "stat": 13
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 68
+     "stat": 71
     },
     {
      "name": "total_passes",
-     "stat": 140
+     "stat": 150
     },
     {
      "name": "total_shots",
-     "stat": 16
+     "stat": 17
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 110
+     "stat": 120
     },
     {
      "name": "total_tackles",
@@ -3362,7 +4157,7 @@
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 40
+     "stat": 43
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
@@ -3370,7 +4165,7 @@
     },
     {
      "name": "touches",
-     "stat": 239
+     "stat": 258
     },
     {
      "name": "unsuccessful_crosses_corners",
@@ -3426,7 +4221,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "opta_id": "p421821",
@@ -3806,7 +4601,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -3894,11 +4689,11 @@
     },
     {
      "name": "appearances",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "backward_passes",
-     "stat": 24
+     "stat": 26
     },
     {
      "name": "blocked_shots",
@@ -3914,7 +4709,7 @@
     },
     {
      "name": "duels",
-     "stat": 11
+     "stat": 13
     },
     {
      "name": "duels_lost",
@@ -3922,15 +4717,15 @@
     },
     {
      "name": "duels_won",
-     "stat": 3
+     "stat": 5
     },
     {
      "name": "final_third_touches",
-     "stat": 54
+     "stat": 65
     },
     {
      "name": "forward_passes",
-     "stat": 2
+     "stat": 4
     },
     {
      "name": "foul_attempted_tackle",
@@ -3938,19 +4733,19 @@
     },
     {
      "name": "games_played",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "goals_conceded",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "goals_conceded_inside_box",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "ground_duels",
-     "stat": 10
+     "stat": 12
     },
     {
      "name": "ground_duels_lost",
@@ -3958,11 +4753,19 @@
     },
     {
      "name": "ground_duels_won",
-     "stat": 2
+     "stat": 4
+    },
+    {
+     "name": "interceptions",
+     "stat": 1
+    },
+    {
+     "name": "key_passes_attempt_assists",
+     "stat": 1
     },
     {
      "name": "leftside_passes",
-     "stat": 12
+     "stat": 17
     },
     {
      "name": "offsides",
@@ -3970,7 +4773,7 @@
     },
     {
      "name": "open_play_passes",
-     "stat": 41
+     "stat": 50
     },
     {
      "name": "overruns",
@@ -3986,11 +4789,15 @@
     },
     {
      "name": "recoveries",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "rightside_passes",
      "stat": 3
+    },
+    {
+     "name": "shots_created",
+     "stat": 1
     },
     {
      "name": "shots_off_target_inc_woodwork",
@@ -4010,11 +4817,19 @@
     },
     {
      "name": "substitute_on",
-     "stat": 2
+     "stat": 3
+    },
+    {
+     "name": "successful_crosses_corners",
+     "stat": 1
+    },
+    {
+     "name": "successful_crosses_open_play",
+     "stat": 1
     },
     {
      "name": "successful_dribbles",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "successful_layoffs",
@@ -4026,11 +4841,11 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 36
+     "stat": 41
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 28
+     "stat": 34
     },
     {
      "name": "successful_passes_own_half",
@@ -4038,7 +4853,11 @@
     },
     {
      "name": "successful_short_passes",
-     "stat": 34
+     "stat": 39
+    },
+    {
+     "name": "tackles_won",
+     "stat": 1
     },
     {
      "name": "throw_ins_to_opposition_player",
@@ -4046,11 +4865,11 @@
     },
     {
      "name": "throw_ins_to_own_player",
-     "stat": 6
+     "stat": 8
     },
     {
      "name": "time_played",
-     "stat": 160
+     "stat": 182
     },
     {
      "name": "times_tackled",
@@ -4074,11 +4893,11 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 26
+     "stat": 31
     },
     {
      "name": "total_passes",
-     "stat": 41
+     "stat": 50
     },
     {
      "name": "total_shots",
@@ -4086,27 +4905,31 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 36
+     "stat": 41
+    },
+    {
+     "name": "total_tackles",
+     "stat": 1
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 7
+     "stat": 9
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 5
+     "stat": 9
     },
     {
      "name": "touches",
-     "stat": 78
+     "stat": 94
     },
     {
      "name": "unsuccessful_crosses_corners",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "unsuccessful_crosses_open_play",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "unsuccessful_dribbles",
@@ -4114,7 +4937,7 @@
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 11
+     "stat": 16
     },
     {
      "name": "unsuccessful_passes_own_half",
@@ -4122,7 +4945,7 @@
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 5
+     "stat": 9
     },
     {
      "name": "unsuccessful_layoffs",
@@ -4134,7 +4957,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "opta_id": "p566165",
@@ -4583,7 +5406,7 @@
    "stats": [
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -4760,6 +5583,10 @@
      "stat": 2
     },
     {
+     "name": "carries",
+     "stat": 3
+    },
+    {
      "name": "duels",
      "stat": 6
     },
@@ -4810,6 +5637,10 @@
     {
      "name": "open_play_passes",
      "stat": 19
+    },
+    {
+     "name": "progressive_carries",
+     "stat": 2
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -4991,7 +5822,7 @@
    "stats": [
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "opta_id": "p593184",
@@ -5219,7 +6050,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -5313,11 +6144,11 @@
     },
     {
      "name": "appearances",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "backward_passes",
-     "stat": 7
+     "stat": 9
     },
     {
      "name": "blocks",
@@ -5325,7 +6156,7 @@
     },
     {
      "name": "carries",
-     "stat": 33
+     "stat": 35
     },
     {
      "name": "clean_sheets",
@@ -5337,11 +6168,11 @@
     },
     {
      "name": "duels",
-     "stat": 28
+     "stat": 29
     },
     {
      "name": "duels_lost",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "duels_won",
@@ -5353,7 +6184,7 @@
     },
     {
      "name": "forward_passes",
-     "stat": 57
+     "stat": 63
     },
     {
      "name": "gk_successful_distribution",
@@ -5361,7 +6192,7 @@
     },
     {
      "name": "games_played",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "goal_kicks",
@@ -5381,11 +6212,11 @@
     },
     {
      "name": "ground_duels",
-     "stat": 16
+     "stat": 17
     },
     {
      "name": "ground_duels_lost",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "ground_duels_won",
@@ -5401,11 +6232,11 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 48
+     "stat": 51
     },
     {
      "name": "open_play_passes",
-     "stat": 172
+     "stat": 184
     },
     {
      "name": "penalties_conceded",
@@ -5417,7 +6248,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 15
+     "stat": 16
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -5429,11 +6260,11 @@
     },
     {
      "name": "recoveries",
-     "stat": 9
+     "stat": 13
     },
     {
      "name": "rightside_passes",
-     "stat": 71
+     "stat": 72
     },
     {
      "name": "shots_on_target_inc_goals",
@@ -5446,6 +6277,10 @@
     {
      "name": "substitute_off",
      "stat": 2
+    },
+    {
+     "name": "substitute_on",
+     "stat": 1
     },
     {
      "name": "successful_dribbles",
@@ -5461,19 +6296,19 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 147
+     "stat": 155
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 33
+     "stat": 36
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 125
+     "stat": 130
     },
     {
      "name": "successful_short_passes",
-     "stat": 151
+     "stat": 159
     },
     {
      "name": "tackles_won",
@@ -5481,7 +6316,7 @@
     },
     {
      "name": "time_played",
-     "stat": 367
+     "stat": 412
     },
     {
      "name": "times_tackled",
@@ -5493,7 +6328,7 @@
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "total_fouls_won",
@@ -5501,11 +6336,11 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 28
+     "stat": 32
     },
     {
      "name": "total_passes",
-     "stat": 183
+     "stat": 195
     },
     {
      "name": "total_shots",
@@ -5513,7 +6348,7 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 158
+     "stat": 166
     },
     {
      "name": "total_tackles",
@@ -5525,11 +6360,11 @@
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 25
+     "stat": 29
     },
     {
      "name": "touches",
-     "stat": 230
+     "stat": 242
     },
     {
      "name": "unsuccessful_dribbles",
@@ -5537,23 +6372,23 @@
     },
     {
      "name": "unsuccessful_launches",
-     "stat": 7
+     "stat": 9
     },
     {
      "name": "unsuccessful_long_passes",
-     "stat": 13
+     "stat": 15
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 20
+     "stat": 22
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 5
+     "stat": 7
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 12
+     "stat": 14
     },
     {
      "name": "yellow_cards",
@@ -5565,7 +6400,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -5678,7 +6513,7 @@
     },
     {
      "name": "carries",
-     "stat": 119
+     "stat": 129
     },
     {
      "name": "corners_won",
@@ -5762,7 +6597,7 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 78
+     "stat": 77
     },
     {
      "name": "offsides",
@@ -5778,7 +6613,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 65
+     "stat": 72
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -5846,7 +6681,7 @@
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 223
+     "stat": 222
     },
     {
      "name": "successful_passes_own_half",
@@ -5854,7 +6689,7 @@
     },
     {
      "name": "successful_short_passes",
-     "stat": 396
+     "stat": 395
     },
     {
      "name": "tackles_lost",
@@ -5906,7 +6741,7 @@
     },
     {
      "name": "total_passes",
-     "stat": 530
+     "stat": 529
     },
     {
      "name": "total_shots",
@@ -5914,7 +6749,7 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 407
+     "stat": 406
     },
     {
      "name": "total_tackles",
@@ -5930,7 +6765,7 @@
     },
     {
      "name": "touches",
-     "stat": 953
+     "stat": 952
     },
     {
      "name": "unsuccessful_crosses_corners",
@@ -6056,11 +6891,11 @@
    "stats": [
     {
      "name": "aerial_duels",
-     "stat": 20
+     "stat": 21
     },
     {
      "name": "aerial_duels_lost",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "aerial_duels_won",
@@ -6068,7 +6903,7 @@
     },
     {
      "name": "appearances",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "assists_intentional",
@@ -6076,11 +6911,11 @@
     },
     {
      "name": "backward_passes",
-     "stat": 43
+     "stat": 49
     },
     {
      "name": "blocked_shots",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "carries",
@@ -6092,27 +6927,27 @@
     },
     {
      "name": "corners_won",
-     "stat": 8
+     "stat": 10
     },
     {
      "name": "duels",
-     "stat": 124
+     "stat": 131
     },
     {
      "name": "duels_lost",
-     "stat": 67
+     "stat": 71
     },
     {
      "name": "duels_won",
-     "stat": 57
+     "stat": 60
     },
     {
      "name": "final_third_touches",
-     "stat": 186
+     "stat": 197
     },
     {
      "name": "forward_passes",
-     "stat": 41
+     "stat": 47
     },
     {
      "name": "foul_attempted_tackle",
@@ -6120,7 +6955,7 @@
     },
     {
      "name": "games_played",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "goal_assists",
@@ -6128,15 +6963,15 @@
     },
     {
      "name": "goals",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "goals_conceded",
-     "stat": 19
+     "stat": 20
     },
     {
      "name": "goals_conceded_inside_box",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "goals_conceded_outside_box",
@@ -6144,11 +6979,11 @@
     },
     {
      "name": "goals_openplay",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "goals_from_inside_box",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "goals_from_outside_box",
@@ -6156,15 +6991,15 @@
     },
     {
      "name": "ground_duels",
-     "stat": 104
+     "stat": 110
     },
     {
      "name": "ground_duels_lost",
-     "stat": 54
+     "stat": 57
     },
     {
      "name": "ground_duels_won",
-     "stat": 50
+     "stat": 53
     },
     {
      "name": "hit_woodwork",
@@ -6184,19 +7019,19 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 70
+     "stat": 74
     },
     {
      "name": "offsides",
-     "stat": 7
+     "stat": 9
     },
     {
      "name": "open_play_passes",
-     "stat": 186
+     "stat": 203
     },
     {
      "name": "overruns",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "penalty_goals_conceded",
@@ -6208,7 +7043,7 @@
     },
     {
      "name": "putthrough_blocked_distribution",
-     "stat": 19
+     "stat": 20
     },
     {
      "name": "putthrough_blocked_distribution_won",
@@ -6216,15 +7051,15 @@
     },
     {
      "name": "recoveries",
-     "stat": 31
+     "stat": 35
     },
     {
      "name": "right_foot_goals",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "rightside_passes",
-     "stat": 33
+     "stat": 34
     },
     {
      "name": "shots_created",
@@ -6232,15 +7067,15 @@
     },
     {
      "name": "shots_off_target_inc_woodwork",
-     "stat": 4
+     "stat": 6
     },
     {
      "name": "shots_on_target_inc_goals",
-     "stat": 12
+     "stat": 14
     },
     {
      "name": "starts",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "straight_red_cards",
@@ -6248,7 +7083,7 @@
     },
     {
      "name": "substitute_off",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "substitute_on",
@@ -6264,31 +7099,31 @@
     },
     {
      "name": "successful_dribbles",
-     "stat": 16
+     "stat": 17
     },
     {
      "name": "successful_layoffs",
-     "stat": 11
+     "stat": 14
     },
     {
      "name": "successful_long_passes",
-     "stat": 4
+     "stat": 6
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 130
+     "stat": 144
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 93
+     "stat": 104
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 46
+     "stat": 49
     },
     {
      "name": "successful_short_passes",
-     "stat": 127
+     "stat": 139
     },
     {
      "name": "tackles_lost",
@@ -6296,7 +7131,7 @@
     },
     {
      "name": "tackles_won",
-     "stat": 12
+     "stat": 14
     },
     {
      "name": "through_balls",
@@ -6308,11 +7143,11 @@
     },
     {
      "name": "time_played",
-     "stat": 1019
+     "stat": 1097
     },
     {
      "name": "times_tackled",
-     "stat": 24
+     "stat": 25
     },
     {
      "name": "total_big_chances_created",
@@ -6320,19 +7155,19 @@
     },
     {
      "name": "total_big_chances_missed",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "total_big_chances_scored",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "total_clearances",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 18
+     "stat": 19
     },
     {
      "name": "total_fouls_won",
@@ -6340,11 +7175,11 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 134
+     "stat": 140
     },
     {
      "name": "total_passes",
-     "stat": 187
+     "stat": 204
     },
     {
      "name": "total_red_cards",
@@ -6352,27 +7187,27 @@
     },
     {
      "name": "total_shots",
-     "stat": 16
+     "stat": 20
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 131
+     "stat": 145
     },
     {
      "name": "total_tackles",
-     "stat": 16
+     "stat": 18
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 29
+     "stat": 37
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 56
+     "stat": 59
     },
     {
      "name": "touches",
-     "stat": 380
+     "stat": 409
     },
     {
      "name": "unsuccessful_crosses_corners",
@@ -6384,7 +7219,7 @@
     },
     {
      "name": "unsuccessful_dribbles",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "unsuccessful_launches",
@@ -6396,15 +7231,15 @@
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 67
+     "stat": 69
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 49
+     "stat": 52
     },
     {
      "name": "unsuccessful_layoffs",
@@ -6416,7 +7251,7 @@
     },
     {
      "name": "home_goals",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "away_goals",
@@ -6424,11 +7259,11 @@
     },
     {
      "name": "winning_goal",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -6834,7 +7669,7 @@
    "stats": [
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -7120,7 +7955,7 @@
    "stats": [
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -7561,7 +8396,7 @@
     },
     {
      "name": "final_third_touches",
-     "stat": 131
+     "stat": 132
     },
     {
      "name": "forward_passes",
@@ -8592,7 +9427,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -9604,7 +10439,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -9706,7 +10541,7 @@
     },
     {
      "name": "appearances",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "assists_intentional",
@@ -9714,43 +10549,43 @@
     },
     {
      "name": "backward_passes",
-     "stat": 85
+     "stat": 96
     },
     {
      "name": "blocked_shots",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "carries",
-     "stat": 105
+     "stat": 115
     },
     {
      "name": "corners_taken_incl_short_corners",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "corners_won",
-     "stat": 8
+     "stat": 9
     },
     {
      "name": "duels",
-     "stat": 81
+     "stat": 89
     },
     {
      "name": "duels_lost",
-     "stat": 46
+     "stat": 52
     },
     {
      "name": "duels_won",
-     "stat": 35
+     "stat": 37
     },
     {
      "name": "final_third_touches",
-     "stat": 219
+     "stat": 233
     },
     {
      "name": "forward_passes",
-     "stat": 158
+     "stat": 166
     },
     {
      "name": "foul_attempted_tackle",
@@ -9758,7 +10593,7 @@
     },
     {
      "name": "games_played",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "goal_assists",
@@ -9766,7 +10601,7 @@
     },
     {
      "name": "goals",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "goals_conceded",
@@ -9782,23 +10617,23 @@
     },
     {
      "name": "goals_openplay",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "goals_from_outside_box",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "ground_duels",
-     "stat": 64
+     "stat": 72
     },
     {
      "name": "ground_duels_lost",
-     "stat": 40
+     "stat": 46
     },
     {
      "name": "ground_duels_won",
-     "stat": 24
+     "stat": 26
     },
     {
      "name": "hit_woodwork",
@@ -9814,7 +10649,7 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 62
+     "stat": 63
     },
     {
      "name": "offsides",
@@ -9822,31 +10657,35 @@
     },
     {
      "name": "open_play_passes",
-     "stat": 462
+     "stat": 492
     },
     {
-     "name": "progressive_carries",
-     "stat": 58
-    },
-    {
-     "name": "putthrough_blocked_distribution",
-     "stat": 15
-    },
-    {
-     "name": "putthrough_blocked_distribution_won",
-     "stat": 11
-    },
-    {
-     "name": "recoveries",
-     "stat": 38
-    },
-    {
-     "name": "right_foot_goals",
+     "name": "overruns",
      "stat": 1
     },
     {
+     "name": "progressive_carries",
+     "stat": 62
+    },
+    {
+     "name": "putthrough_blocked_distribution",
+     "stat": 18
+    },
+    {
+     "name": "putthrough_blocked_distribution_won",
+     "stat": 12
+    },
+    {
+     "name": "recoveries",
+     "stat": 41
+    },
+    {
+     "name": "right_foot_goals",
+     "stat": 2
+    },
+    {
      "name": "rightside_passes",
-     "stat": 168
+     "stat": 178
     },
     {
      "name": "shots_created",
@@ -9854,11 +10693,11 @@
     },
     {
      "name": "shots_off_target_inc_woodwork",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "shots_on_target_inc_goals",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "starts",
@@ -9870,15 +10709,15 @@
     },
     {
      "name": "substitute_on",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "successful_corners_into_box",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "successful_crosses_corners",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "successful_crosses_open_play",
@@ -9886,7 +10725,7 @@
     },
     {
      "name": "successful_dribbles",
-     "stat": 5
+     "stat": 7
     },
     {
      "name": "successful_launches",
@@ -9898,23 +10737,23 @@
     },
     {
      "name": "successful_long_passes",
-     "stat": 19
+     "stat": 21
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 413
+     "stat": 440
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 255
+     "stat": 270
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 174
+     "stat": 187
     },
     {
      "name": "successful_short_passes",
-     "stat": 405
+     "stat": 430
     },
     {
      "name": "tackles_lost",
@@ -9934,15 +10773,15 @@
     },
     {
      "name": "throw_ins_to_own_player",
-     "stat": 43
+     "stat": 44
     },
     {
      "name": "time_played",
-     "stat": 691
+     "stat": 736
     },
     {
      "name": "times_tackled",
-     "stat": 20
+     "stat": 24
     },
     {
      "name": "total_big_chances_created",
@@ -9950,7 +10789,7 @@
     },
     {
      "name": "total_clearances",
-     "stat": 18
+     "stat": 19
     },
     {
      "name": "total_fouls_conceded",
@@ -9962,19 +10801,19 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 104
+     "stat": 112
     },
     {
      "name": "total_passes",
-     "stat": 473
+     "stat": 503
     },
     {
      "name": "total_shots",
-     "stat": 8
+     "stat": 10
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 424
+     "stat": 451
     },
     {
      "name": "total_tackles",
@@ -9982,15 +10821,15 @@
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 14
+     "stat": 17
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 49
+     "stat": 52
     },
     {
      "name": "touches",
-     "stat": 658
+     "stat": 704
     },
     {
      "name": "unsuccessful_corners_into_box",
@@ -10006,7 +10845,7 @@
     },
     {
      "name": "unsuccessful_dribbles",
-     "stat": 15
+     "stat": 18
     },
     {
      "name": "unsuccessful_launches",
@@ -10014,19 +10853,19 @@
     },
     {
      "name": "unsuccessful_long_passes",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 49
+     "stat": 50
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 16
+     "stat": 18
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 38
+     "stat": 40
     },
     {
      "name": "yellow_cards",
@@ -10034,7 +10873,7 @@
     },
     {
      "name": "home_goals",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "away_goals",
@@ -10046,7 +10885,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -10354,7 +11193,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -10451,7 +11290,7 @@
     },
     {
      "name": "carries",
-     "stat": 4
+     "stat": 6
     },
     {
      "name": "duels",
@@ -10755,15 +11594,19 @@
    "stats": [
     {
      "name": "aerial_duels",
-     "stat": 1
+     "stat": 4
+    },
+    {
+     "name": "aerial_duels_lost",
+     "stat": 2
     },
     {
      "name": "aerial_duels_won",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "appearances",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "assists_intentional",
@@ -10771,7 +11614,7 @@
     },
     {
      "name": "backward_passes",
-     "stat": 28
+     "stat": 31
     },
     {
      "name": "carries",
@@ -10783,27 +11626,27 @@
     },
     {
      "name": "corners_won",
-     "stat": 5
+     "stat": 7
     },
     {
      "name": "duels",
-     "stat": 28
+     "stat": 32
     },
     {
      "name": "duels_lost",
-     "stat": 13
+     "stat": 16
     },
     {
      "name": "duels_won",
-     "stat": 15
+     "stat": 16
     },
     {
      "name": "final_third_touches",
-     "stat": 82
+     "stat": 97
     },
     {
      "name": "forward_passes",
-     "stat": 23
+     "stat": 25
     },
     {
      "name": "foul_attempted_tackle",
@@ -10811,7 +11654,7 @@
     },
     {
      "name": "games_played",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "goal_assists",
@@ -10831,11 +11674,11 @@
     },
     {
      "name": "ground_duels",
-     "stat": 27
+     "stat": 28
     },
     {
      "name": "ground_duels_lost",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "ground_duels_won",
@@ -10847,7 +11690,7 @@
     },
     {
      "name": "key_passes_attempt_assists",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "leftside_passes",
@@ -10859,7 +11702,7 @@
     },
     {
      "name": "open_play_passes",
-     "stat": 99
+     "stat": 109
     },
     {
      "name": "overruns",
@@ -10875,11 +11718,11 @@
     },
     {
      "name": "putthrough_blocked_distribution",
-     "stat": 6
+     "stat": 9
     },
     {
      "name": "putthrough_blocked_distribution_won",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "recoveries",
@@ -10887,11 +11730,11 @@
     },
     {
      "name": "rightside_passes",
-     "stat": 28
+     "stat": 33
     },
     {
      "name": "shots_created",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "shots_off_target_inc_woodwork",
@@ -10911,15 +11754,15 @@
     },
     {
      "name": "substitute_on",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "successful_crosses_corners",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "successful_crosses_open_play",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "successful_dribbles",
@@ -10935,19 +11778,19 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 80
+     "stat": 90
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 64
+     "stat": 73
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 19
+     "stat": 21
     },
     {
      "name": "successful_short_passes",
-     "stat": 78
+     "stat": 88
     },
     {
      "name": "tackles_lost",
@@ -10967,11 +11810,11 @@
     },
     {
      "name": "throw_ins_to_own_player",
-     "stat": 2
+     "stat": 4
     },
     {
      "name": "time_played",
-     "stat": 338
+     "stat": 362
     },
     {
      "name": "times_tackled",
@@ -10983,7 +11826,7 @@
     },
     {
      "name": "total_clearances",
-     "stat": 3
+     "stat": 6
     },
     {
      "name": "total_fouls_conceded",
@@ -10995,11 +11838,11 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 53
+     "stat": 57
     },
     {
      "name": "total_passes",
-     "stat": 100
+     "stat": 110
     },
     {
      "name": "total_shots",
@@ -11007,7 +11850,7 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 81
+     "stat": 91
     },
     {
      "name": "total_tackles",
@@ -11023,7 +11866,7 @@
     },
     {
      "name": "touches",
-     "stat": 167
+     "stat": 190
     },
     {
      "name": "unsuccessful_corners_into_box",
@@ -11031,11 +11874,11 @@
     },
     {
      "name": "unsuccessful_crosses_corners",
-     "stat": 16
+     "stat": 20
     },
     {
      "name": "unsuccessful_crosses_open_play",
-     "stat": 11
+     "stat": 15
     },
     {
      "name": "unsuccessful_dribbles",
@@ -11051,7 +11894,7 @@
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 27
+     "stat": 31
     },
     {
      "name": "unsuccessful_passes_own_half",
@@ -11071,7 +11914,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -11164,11 +12007,11 @@
     },
     {
      "name": "appearances",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "backward_passes",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "blocked_shots",
@@ -11180,7 +12023,7 @@
     },
     {
      "name": "carries",
-     "stat": 86
+     "stat": 87
     },
     {
      "name": "clean_sheets",
@@ -11192,7 +12035,7 @@
     },
     {
      "name": "duels",
-     "stat": 36
+     "stat": 37
     },
     {
      "name": "duels_lost",
@@ -11200,7 +12043,7 @@
     },
     {
      "name": "duels_won",
-     "stat": 23
+     "stat": 24
     },
     {
      "name": "final_third_touches",
@@ -11208,19 +12051,19 @@
     },
     {
      "name": "forward_passes",
-     "stat": 129
+     "stat": 131
     },
     {
      "name": "gk_successful_distribution",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "games_played",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "goal_kicks",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "goals_conceded",
@@ -11236,7 +12079,7 @@
     },
     {
      "name": "ground_duels",
-     "stat": 20
+     "stat": 21
     },
     {
      "name": "ground_duels_lost",
@@ -11244,7 +12087,7 @@
     },
     {
      "name": "ground_duels_won",
-     "stat": 12
+     "stat": 13
     },
     {
      "name": "hit_woodwork",
@@ -11260,11 +12103,11 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 164
+     "stat": 167
     },
     {
      "name": "open_play_passes",
-     "stat": 387
+     "stat": 393
     },
     {
      "name": "penalty_goals_conceded",
@@ -11272,7 +12115,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 50
+     "stat": 51
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -11284,11 +12127,11 @@
     },
     {
      "name": "recoveries",
-     "stat": 28
+     "stat": 29
     },
     {
      "name": "rightside_passes",
-     "stat": 104
+     "stat": 105
     },
     {
      "name": "shots_created",
@@ -11312,7 +12155,7 @@
     },
     {
      "name": "substitute_on",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "successful_long_passes",
@@ -11320,19 +12163,19 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 358
+     "stat": 364
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 158
+     "stat": 160
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 223
+     "stat": 228
     },
     {
      "name": "successful_short_passes",
-     "stat": 364
+     "stat": 371
     },
     {
      "name": "tackles_lost",
@@ -11340,7 +12183,7 @@
     },
     {
      "name": "tackles_won",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "through_balls",
@@ -11352,7 +12195,7 @@
     },
     {
      "name": "time_played",
-     "stat": 496
+     "stat": 500
     },
     {
      "name": "times_tackled",
@@ -11380,7 +12223,7 @@
     },
     {
      "name": "total_passes",
-     "stat": 410
+     "stat": 417
     },
     {
      "name": "total_shots",
@@ -11388,11 +12231,11 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 381
+     "stat": 388
     },
     {
      "name": "total_tackles",
-     "stat": 9
+     "stat": 10
     },
     {
      "name": "total_touches_in_opposition_box",
@@ -11404,7 +12247,7 @@
     },
     {
      "name": "touches",
-     "stat": 484
+     "stat": 492
     },
     {
      "name": "unsuccessful_long_passes",
@@ -11432,7 +12275,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -11541,7 +12384,7 @@
     },
     {
      "name": "backward_passes",
-     "stat": 55
+     "stat": 56
     },
     {
      "name": "blocked_shots",
@@ -11553,7 +12396,7 @@
     },
     {
      "name": "carries",
-     "stat": 109
+     "stat": 120
     },
     {
      "name": "clean_sheets",
@@ -11649,7 +12492,7 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 151
+     "stat": 150
     },
     {
      "name": "offsides",
@@ -11669,7 +12512,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 65
+     "stat": 75
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -11959,7 +12802,7 @@
    "stats": [
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -12250,7 +13093,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -13020,7 +13863,7 @@
     },
     {
      "name": "unsuccessful_launches",
-     "stat": 56
+     "stat": 57
     },
     {
      "name": "unsuccessful_long_passes",
@@ -13176,7 +14019,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "opta_id": "p495392",
@@ -13243,11 +14086,11 @@
     },
     {
      "name": "appearances",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "backward_passes",
-     "stat": 71
+     "stat": 83
     },
     {
      "name": "blocks",
@@ -13255,39 +14098,39 @@
     },
     {
      "name": "carries",
-     "stat": 113
+     "stat": 124
     },
     {
      "name": "clean_sheets",
-     "stat": 2
-    },
-    {
-     "name": "duels",
-     "stat": 51
-    },
-    {
-     "name": "duels_lost",
-     "stat": 25
-    },
-    {
-     "name": "duels_won",
-     "stat": 26
-    },
-    {
-     "name": "final_third_touches",
-     "stat": 130
-    },
-    {
-     "name": "forward_passes",
-     "stat": 209
-    },
-    {
-     "name": "foul_attempted_tackle",
      "stat": 3
     },
     {
+     "name": "duels",
+     "stat": 55
+    },
+    {
+     "name": "duels_lost",
+     "stat": 28
+    },
+    {
+     "name": "duels_won",
+     "stat": 27
+    },
+    {
+     "name": "final_third_touches",
+     "stat": 145
+    },
+    {
+     "name": "forward_passes",
+     "stat": 233
+    },
+    {
+     "name": "foul_attempted_tackle",
+     "stat": 4
+    },
+    {
      "name": "games_played",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "goal_assists",
@@ -13315,19 +14158,19 @@
     },
     {
      "name": "ground_duels",
-     "stat": 36
+     "stat": 40
     },
     {
      "name": "ground_duels_lost",
-     "stat": 17
+     "stat": 20
     },
     {
      "name": "ground_duels_won",
-     "stat": 19
+     "stat": 20
     },
     {
      "name": "interceptions",
-     "stat": 5
+     "stat": 9
     },
     {
      "name": "key_passes_attempt_assists",
@@ -13339,7 +14182,7 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 283
+     "stat": 312
     },
     {
      "name": "offsides",
@@ -13347,15 +14190,15 @@
     },
     {
      "name": "open_play_passes",
-     "stat": 603
+     "stat": 670
     },
     {
      "name": "progressive_carries",
-     "stat": 62
+     "stat": 66
     },
     {
      "name": "putthrough_blocked_distribution",
-     "stat": 19
+     "stat": 20
     },
     {
      "name": "putthrough_blocked_distribution_won",
@@ -13363,11 +14206,11 @@
     },
     {
      "name": "recoveries",
-     "stat": 25
+     "stat": 29
     },
     {
      "name": "rightside_passes",
-     "stat": 62
+     "stat": 67
     },
     {
      "name": "shots_created",
@@ -13379,7 +14222,7 @@
     },
     {
      "name": "starts",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "substitute_off",
@@ -13391,11 +14234,11 @@
     },
     {
      "name": "successful_crosses_corners",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "successful_crosses_open_play",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "successful_dribbles",
@@ -13411,23 +14254,23 @@
     },
     {
      "name": "successful_long_passes",
-     "stat": 12
+     "stat": 13
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 562
+     "stat": 625
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 297
+     "stat": 324
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 288
+     "stat": 328
     },
     {
      "name": "successful_short_passes",
-     "stat": 572
+     "stat": 637
     },
     {
      "name": "tackles_lost",
@@ -13435,7 +14278,7 @@
     },
     {
      "name": "tackles_won",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "through_balls",
@@ -13443,19 +14286,19 @@
     },
     {
      "name": "throw_ins_to_opposition_player",
-     "stat": 1
+     "stat": 3
     },
     {
      "name": "throw_ins_to_own_player",
-     "stat": 51
+     "stat": 55
     },
     {
      "name": "time_played",
-     "stat": 648
+     "stat": 738
     },
     {
      "name": "times_tackled",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "total_big_chances_created",
@@ -13475,7 +14318,7 @@
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 6
+     "stat": 8
     },
     {
      "name": "total_fouls_won",
@@ -13483,11 +14326,11 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 57
+     "stat": 64
     },
     {
      "name": "total_passes",
-     "stat": 625
+     "stat": 695
     },
     {
      "name": "total_shots",
@@ -13495,27 +14338,27 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 584
+     "stat": 650
     },
     {
      "name": "total_tackles",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 11
+     "stat": 13
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 41
+     "stat": 45
     },
     {
      "name": "touches",
-     "stat": 760
+     "stat": 847
     },
     {
      "name": "unsuccessful_dribbles",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "unsuccessful_launches",
@@ -13527,15 +14370,15 @@
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 31
+     "stat": 32
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 10
+     "stat": 13
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 33
+     "stat": 37
     },
     {
      "name": "home_goals",
@@ -13551,7 +14394,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -14346,7 +15189,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -15262,7 +16105,7 @@
     },
     {
      "name": "appearances",
-     "stat": 17
+     "stat": 18
     },
     {
      "name": "assists_intentional",
@@ -15270,7 +16113,7 @@
     },
     {
      "name": "backward_passes",
-     "stat": 121
+     "stat": 128
     },
     {
      "name": "blocked_shots",
@@ -15278,7 +16121,7 @@
     },
     {
      "name": "carries",
-     "stat": 178
+     "stat": 196
     },
     {
      "name": "clean_sheets",
@@ -15294,23 +16137,23 @@
     },
     {
      "name": "duels",
-     "stat": 107
+     "stat": 113
     },
     {
      "name": "duels_lost",
-     "stat": 47
+     "stat": 49
     },
     {
      "name": "duels_won",
-     "stat": 60
+     "stat": 64
     },
     {
      "name": "final_third_touches",
-     "stat": 284
+     "stat": 307
     },
     {
      "name": "forward_passes",
-     "stat": 41
+     "stat": 43
     },
     {
      "name": "foul_attempted_tackle",
@@ -15322,7 +16165,7 @@
     },
     {
      "name": "games_played",
-     "stat": 17
+     "stat": 18
     },
     {
      "name": "goal_assists",
@@ -15354,15 +16197,15 @@
     },
     {
      "name": "ground_duels",
-     "stat": 101
+     "stat": 107
     },
     {
      "name": "ground_duels_lost",
-     "stat": 45
+     "stat": 47
     },
     {
      "name": "ground_duels_won",
-     "stat": 56
+     "stat": 60
     },
     {
      "name": "interceptions",
@@ -15370,7 +16213,7 @@
     },
     {
      "name": "key_passes_attempt_assists",
-     "stat": 19
+     "stat": 20
     },
     {
      "name": "left_foot_goals",
@@ -15378,7 +16221,7 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 64
+     "stat": 77
     },
     {
      "name": "offsides",
@@ -15386,7 +16229,7 @@
     },
     {
      "name": "open_play_passes",
-     "stat": 300
+     "stat": 323
     },
     {
      "name": "overruns",
@@ -15394,11 +16237,11 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 102
+     "stat": 109
     },
     {
      "name": "putthrough_blocked_distribution",
-     "stat": 23
+     "stat": 24
     },
     {
      "name": "putthrough_blocked_distribution_won",
@@ -15406,7 +16249,7 @@
     },
     {
      "name": "recoveries",
-     "stat": 24
+     "stat": 26
     },
     {
      "name": "right_foot_goals",
@@ -15414,27 +16257,31 @@
     },
     {
      "name": "rightside_passes",
-     "stat": 76
+     "stat": 77
+    },
+    {
+     "name": "second_goal_assists",
+     "stat": 1
     },
     {
      "name": "shots_created",
-     "stat": 23
+     "stat": 24
     },
     {
      "name": "shots_off_target_inc_woodwork",
-     "stat": 14
+     "stat": 17
     },
     {
      "name": "shots_on_target_inc_goals",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "starts",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "substitute_off",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "substitute_on",
@@ -15450,7 +16297,7 @@
     },
     {
      "name": "successful_dribbles",
-     "stat": 28
+     "stat": 30
     },
     {
      "name": "successful_layoffs",
@@ -15458,23 +16305,23 @@
     },
     {
      "name": "successful_long_passes",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 255
+     "stat": 276
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 185
+     "stat": 201
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 75
+     "stat": 80
     },
     {
      "name": "successful_short_passes",
-     "stat": 253
+     "stat": 273
     },
     {
      "name": "tackles_lost",
@@ -15490,11 +16337,11 @@
     },
     {
      "name": "time_played",
-     "stat": 704
+     "stat": 749
     },
     {
      "name": "times_tackled",
-     "stat": 38
+     "stat": 39
     },
     {
      "name": "total_big_chances_created",
@@ -15502,7 +16349,7 @@
     },
     {
      "name": "total_big_chances_missed",
-     "stat": 13
+     "stat": 15
     },
     {
      "name": "total_big_chances_scored",
@@ -15514,27 +16361,27 @@
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "total_fouls_won",
-     "stat": 23
-    },
-    {
-     "name": "total_losses_of_possession",
-     "stat": 122
-    },
-    {
-     "name": "total_passes",
-     "stat": 302
-    },
-    {
-     "name": "total_shots",
      "stat": 25
     },
     {
+     "name": "total_losses_of_possession",
+     "stat": 126
+    },
+    {
+     "name": "total_passes",
+     "stat": 325
+    },
+    {
+     "name": "total_shots",
+     "stat": 29
+    },
+    {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 257
+     "stat": 278
     },
     {
      "name": "total_tackles",
@@ -15542,15 +16389,15 @@
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 82
+     "stat": 87
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 45
+     "stat": 47
     },
     {
      "name": "touches",
-     "stat": 501
+     "stat": 534
     },
     {
      "name": "unsuccessful_corners_into_box",
@@ -15574,15 +16421,15 @@
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 47
+     "stat": 48
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 42
+     "stat": 44
     },
     {
      "name": "unsuccessful_layoffs",
@@ -15606,7 +16453,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -16162,7 +17009,7 @@
    "stats": [
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -16488,11 +17335,11 @@
     },
     {
      "name": "appearances",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "backward_passes",
-     "stat": 38
+     "stat": 40
     },
     {
      "name": "blocked_shots",
@@ -16504,43 +17351,43 @@
     },
     {
      "name": "carries",
-     "stat": 35
+     "stat": 39
     },
     {
      "name": "corners_taken_incl_short_corners",
-     "stat": 3
-    },
-    {
-     "name": "corners_won",
      "stat": 4
     },
     {
+     "name": "corners_won",
+     "stat": 5
+    },
+    {
      "name": "duels",
-     "stat": 42
+     "stat": 47
     },
     {
      "name": "duels_lost",
-     "stat": 29
+     "stat": 32
     },
     {
      "name": "duels_won",
-     "stat": 13
+     "stat": 15
     },
     {
      "name": "final_third_touches",
-     "stat": 104
+     "stat": 117
     },
     {
      "name": "forward_passes",
-     "stat": 16
+     "stat": 17
     },
     {
      "name": "foul_attempted_tackle",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "games_played",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "goals",
@@ -16568,15 +17415,15 @@
     },
     {
      "name": "ground_duels",
-     "stat": 38
+     "stat": 43
     },
     {
      "name": "ground_duels_lost",
-     "stat": 25
+     "stat": 28
     },
     {
      "name": "ground_duels_won",
-     "stat": 13
+     "stat": 15
     },
     {
      "name": "interceptions",
@@ -16584,7 +17431,7 @@
     },
     {
      "name": "key_passes_attempt_assists",
-     "stat": 8
+     "stat": 10
     },
     {
      "name": "leftside_passes",
@@ -16596,7 +17443,7 @@
     },
     {
      "name": "open_play_passes",
-     "stat": 82
+     "stat": 85
     },
     {
      "name": "overruns",
@@ -16604,7 +17451,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 18
+     "stat": 20
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -16616,7 +17463,7 @@
     },
     {
      "name": "recoveries",
-     "stat": 9
+     "stat": 10
     },
     {
      "name": "right_foot_goals",
@@ -16628,7 +17475,7 @@
     },
     {
      "name": "shots_created",
-     "stat": 8
+     "stat": 10
     },
     {
      "name": "shots_off_target_inc_woodwork",
@@ -16636,7 +17483,7 @@
     },
     {
      "name": "shots_on_target_inc_goals",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "starts",
@@ -16648,7 +17495,7 @@
     },
     {
      "name": "substitute_on",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "successful_corners_into_box",
@@ -16656,11 +17503,11 @@
     },
     {
      "name": "successful_crosses_corners",
-     "stat": 15
+     "stat": 17
     },
     {
      "name": "successful_crosses_open_play",
-     "stat": 12
+     "stat": 14
     },
     {
      "name": "successful_dribbles",
@@ -16668,7 +17515,7 @@
     },
     {
      "name": "successful_layoffs",
-     "stat": 10
+     "stat": 11
     },
     {
      "name": "successful_long_passes",
@@ -16676,19 +17523,19 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 58
+     "stat": 60
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 45
+     "stat": 48
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 32
+     "stat": 33
     },
     {
      "name": "successful_short_passes",
-     "stat": 60
+     "stat": 62
     },
     {
      "name": "tackles_lost",
@@ -16696,7 +17543,7 @@
     },
     {
      "name": "tackles_won",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "throw_ins_to_own_player",
@@ -16704,15 +17551,15 @@
     },
     {
      "name": "time_played",
-     "stat": 334
+     "stat": 353
     },
     {
      "name": "times_tackled",
-     "stat": 16
+     "stat": 18
     },
     {
      "name": "total_big_chances_created",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "total_big_chances_missed",
@@ -16728,59 +17575,59 @@
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "total_fouls_won",
-     "stat": 5
-    },
-    {
-     "name": "total_losses_of_possession",
-     "stat": 65
-    },
-    {
-     "name": "total_passes",
-     "stat": 86
-    },
-    {
-     "name": "total_shots",
      "stat": 6
     },
     {
+     "name": "total_losses_of_possession",
+     "stat": 75
+    },
+    {
+     "name": "total_passes",
+     "stat": 89
+    },
+    {
+     "name": "total_shots",
+     "stat": 7
+    },
+    {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 62
+     "stat": 64
     },
     {
      "name": "total_tackles",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 16
+     "stat": 17
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 24
+     "stat": 25
     },
     {
      "name": "touches",
-     "stat": 182
+     "stat": 200
     },
     {
      "name": "unsuccessful_corners_into_box",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "unsuccessful_crosses_corners",
-     "stat": 16
+     "stat": 23
     },
     {
      "name": "unsuccessful_crosses_open_play",
-     "stat": 12
+     "stat": 16
     },
     {
      "name": "unsuccessful_dribbles",
-     "stat": 10
+     "stat": 11
     },
     {
      "name": "unsuccessful_launches",
@@ -16792,19 +17639,19 @@
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 36
+     "stat": 43
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 17
+     "stat": 18
     },
     {
      "name": "unsuccessful_layoffs",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "yellow_cards",
@@ -16824,7 +17671,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -16921,7 +17768,7 @@
     },
     {
      "name": "backward_passes",
-     "stat": 24
+     "stat": 25
     },
     {
      "name": "blocked_shots",
@@ -16933,7 +17780,7 @@
     },
     {
      "name": "carries",
-     "stat": 114
+     "stat": 117
     },
     {
      "name": "clean_sheets",
@@ -16961,7 +17808,7 @@
     },
     {
      "name": "forward_passes",
-     "stat": 313
+     "stat": 311
     },
     {
      "name": "foul_attempted_tackle",
@@ -17069,7 +17916,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 51
+     "stat": 53
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -17085,7 +17932,7 @@
     },
     {
      "name": "rightside_passes",
-     "stat": 202
+     "stat": 203
     },
     {
      "name": "shots_created",
@@ -17133,11 +17980,11 @@
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 195
+     "stat": 194
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 325
+     "stat": 326
     },
     {
      "name": "successful_short_passes",
@@ -17745,7 +18592,7 @@
    "stats": [
     {
      "name": "aerial_duels",
-     "stat": 5
+     "stat": 7
     },
     {
      "name": "aerial_duels_lost",
@@ -17753,15 +18600,15 @@
     },
     {
      "name": "aerial_duels_won",
-     "stat": 2
+     "stat": 4
     },
     {
      "name": "appearances",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "backward_passes",
-     "stat": 107
+     "stat": 114
     },
     {
      "name": "blocked_shots",
@@ -17769,15 +18616,15 @@
     },
     {
      "name": "blocks",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "carries",
-     "stat": 141
+     "stat": 154
     },
     {
      "name": "clean_sheets",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "clearances_off_the_line",
@@ -17785,31 +18632,31 @@
     },
     {
      "name": "corners_taken_incl_short_corners",
-     "stat": 12
+     "stat": 15
     },
     {
      "name": "corners_won",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "duels",
-     "stat": 70
+     "stat": 77
     },
     {
      "name": "duels_lost",
-     "stat": 29
+     "stat": 32
     },
     {
      "name": "duels_won",
-     "stat": 41
+     "stat": 45
     },
     {
      "name": "final_third_touches",
-     "stat": 193
+     "stat": 213
     },
     {
      "name": "forward_passes",
-     "stat": 219
+     "stat": 243
     },
     {
      "name": "foul_attempted_tackle",
@@ -17817,7 +18664,7 @@
     },
     {
      "name": "games_played",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "goals_conceded",
@@ -17833,31 +18680,31 @@
     },
     {
      "name": "ground_duels",
-     "stat": 65
+     "stat": 70
     },
     {
      "name": "ground_duels_lost",
-     "stat": 26
+     "stat": 29
     },
     {
      "name": "ground_duels_won",
-     "stat": 39
+     "stat": 41
     },
     {
      "name": "interceptions",
-     "stat": 9
+     "stat": 10
     },
     {
      "name": "key_passes_attempt_assists",
-     "stat": 14
+     "stat": 18
     },
     {
      "name": "leftside_passes",
-     "stat": 246
+     "stat": 267
     },
     {
      "name": "open_play_passes",
-     "stat": 779
+     "stat": 850
     },
     {
      "name": "penalties_conceded",
@@ -17869,27 +18716,27 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 66
+     "stat": 74
     },
     {
      "name": "putthrough_blocked_distribution",
-     "stat": 19
+     "stat": 21
     },
     {
      "name": "putthrough_blocked_distribution_won",
-     "stat": 9
+     "stat": 11
     },
     {
      "name": "recoveries",
-     "stat": 60
+     "stat": 69
     },
     {
      "name": "rightside_passes",
-     "stat": 224
+     "stat": 246
     },
     {
      "name": "shots_created",
-     "stat": 14
+     "stat": 18
     },
     {
      "name": "shots_off_target_inc_woodwork",
@@ -17901,7 +18748,7 @@
     },
     {
      "name": "starts",
-     "stat": 8
+     "stat": 9
     },
     {
      "name": "substitute_off",
@@ -17913,11 +18760,11 @@
     },
     {
      "name": "successful_corners_into_box",
-     "stat": 5
+     "stat": 7
     },
     {
      "name": "successful_crosses_corners",
-     "stat": 6
+     "stat": 8
     },
     {
      "name": "successful_crosses_open_play",
@@ -17929,39 +18776,39 @@
     },
     {
      "name": "successful_layoffs",
-     "stat": 23
+     "stat": 27
     },
     {
      "name": "successful_long_passes",
-     "stat": 41
+     "stat": 43
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 710
+     "stat": 773
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 433
+     "stat": 473
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 299
+     "stat": 325
     },
     {
      "name": "successful_short_passes",
-     "stat": 685
+     "stat": 747
     },
     {
      "name": "tackles_lost",
-     "stat": 9
+     "stat": 10
     },
     {
      "name": "tackles_won",
-     "stat": 16
+     "stat": 17
     },
     {
      "name": "through_balls",
-     "stat": 6
+     "stat": 9
     },
     {
      "name": "throw_ins_to_own_player",
@@ -17969,11 +18816,11 @@
     },
     {
      "name": "time_played",
-     "stat": 816
+     "stat": 906
     },
     {
      "name": "times_tackled",
-     "stat": 10
+     "stat": 11
     },
     {
      "name": "total_big_chances_created",
@@ -17985,7 +18832,7 @@
     },
     {
      "name": "total_clearances",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "total_fouls_conceded",
@@ -17997,11 +18844,11 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 102
+     "stat": 114
     },
     {
      "name": "total_passes",
-     "stat": 796
+     "stat": 870
     },
     {
      "name": "total_shots",
@@ -18009,31 +18856,31 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 726
+     "stat": 790
     },
     {
      "name": "total_tackles",
-     "stat": 25
+     "stat": 27
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 5
-    },
-    {
-     "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 70
-    },
-    {
-     "name": "touches",
-     "stat": 912
-    },
-    {
-     "name": "unsuccessful_corners_into_box",
      "stat": 6
     },
     {
+     "name": "total_unsuccessful_passes_excl_crosses_corners",
+     "stat": 80
+    },
+    {
+     "name": "touches",
+     "stat": 999
+    },
+    {
+     "name": "unsuccessful_corners_into_box",
+     "stat": 7
+    },
+    {
      "name": "unsuccessful_crosses_corners",
-     "stat": 12
+     "stat": 13
     },
     {
      "name": "unsuccessful_crosses_open_play",
@@ -18041,7 +18888,7 @@
     },
     {
      "name": "unsuccessful_dribbles",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "unsuccessful_launches",
@@ -18049,19 +18896,19 @@
     },
     {
      "name": "unsuccessful_long_passes",
-     "stat": 24
+     "stat": 26
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 63
+     "stat": 72
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 19
+     "stat": 21
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 46
+     "stat": 54
     },
     {
      "name": "winning_goal",
@@ -18069,7 +18916,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -19016,7 +19863,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -19588,19 +20435,19 @@
    "stats": [
     {
      "name": "aerial_duels",
-     "stat": 16
+     "stat": 18
     },
     {
      "name": "aerial_duels_lost",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "aerial_duels_won",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "appearances",
-     "stat": 17
+     "stat": 18
     },
     {
      "name": "assists_intentional",
@@ -19608,15 +20455,19 @@
     },
     {
      "name": "backward_passes",
-     "stat": 144
+     "stat": 155
     },
     {
      "name": "blocked_shots",
-     "stat": 13
+     "stat": 15
+    },
+    {
+     "name": "blocks",
+     "stat": 1
     },
     {
      "name": "carries",
-     "stat": 186
+     "stat": 213
     },
     {
      "name": "clean_sheets",
@@ -19624,39 +20475,39 @@
     },
     {
      "name": "corners_taken_incl_short_corners",
-     "stat": 11
+     "stat": 13
     },
     {
      "name": "corners_won",
-     "stat": 10
+     "stat": 11
     },
     {
      "name": "duels",
-     "stat": 136
+     "stat": 148
     },
     {
      "name": "duels_lost",
-     "stat": 71
+     "stat": 77
     },
     {
      "name": "duels_won",
-     "stat": 65
+     "stat": 71
     },
     {
      "name": "final_third_touches",
-     "stat": 381
+     "stat": 401
     },
     {
      "name": "forward_passes",
-     "stat": 138
+     "stat": 145
     },
     {
      "name": "foul_attempted_tackle",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "games_played",
-     "stat": 17
+     "stat": 18
     },
     {
      "name": "goal_assists",
@@ -19692,15 +20543,15 @@
     },
     {
      "name": "ground_duels",
-     "stat": 120
+     "stat": 130
     },
     {
      "name": "ground_duels_lost",
-     "stat": 60
+     "stat": 65
     },
     {
      "name": "ground_duels_won",
-     "stat": 60
+     "stat": 65
     },
     {
      "name": "handballs_conceded",
@@ -19716,7 +20567,7 @@
     },
     {
      "name": "key_passes_attempt_assists",
-     "stat": 20
+     "stat": 23
     },
     {
      "name": "left_foot_goals",
@@ -19724,7 +20575,7 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 202
+     "stat": 211
     },
     {
      "name": "offsides",
@@ -19732,7 +20583,7 @@
     },
     {
      "name": "open_play_passes",
-     "stat": 525
+     "stat": 557
     },
     {
      "name": "overruns",
@@ -19744,11 +20595,11 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 74
+     "stat": 86
     },
     {
      "name": "putthrough_blocked_distribution",
-     "stat": 33
+     "stat": 35
     },
     {
      "name": "putthrough_blocked_distribution_won",
@@ -19764,7 +20615,7 @@
     },
     {
      "name": "rightside_passes",
-     "stat": 50
+     "stat": 56
     },
     {
      "name": "second_goal_assists",
@@ -19772,7 +20623,7 @@
     },
     {
      "name": "shots_created",
-     "stat": 22
+     "stat": 25
     },
     {
      "name": "shots_off_target_inc_woodwork",
@@ -19784,11 +20635,11 @@
     },
     {
      "name": "starts",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "substitute_off",
-     "stat": 12
+     "stat": 13
     },
     {
      "name": "substitute_on",
@@ -19796,43 +20647,43 @@
     },
     {
      "name": "successful_corners_into_box",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "successful_crosses_corners",
-     "stat": 12
+     "stat": 14
     },
     {
      "name": "successful_crosses_open_play",
-     "stat": 8
+     "stat": 9
     },
     {
      "name": "successful_dribbles",
-     "stat": 22
+     "stat": 25
     },
     {
      "name": "successful_layoffs",
-     "stat": 22
+     "stat": 24
     },
     {
      "name": "successful_long_passes",
-     "stat": 26
+     "stat": 25
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 441
+     "stat": 470
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 330
+     "stat": 349
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 132
+     "stat": 145
     },
     {
      "name": "successful_short_passes",
-     "stat": 424
+     "stat": 455
     },
     {
      "name": "tackles_lost",
@@ -19852,11 +20703,11 @@
     },
     {
      "name": "time_played",
-     "stat": 1072
+     "stat": 1141
     },
     {
      "name": "times_tackled",
-     "stat": 32
+     "stat": 34
     },
     {
      "name": "total_big_chances_created",
@@ -19876,19 +20727,19 @@
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 20
+     "stat": 22
     },
     {
      "name": "total_fouls_won",
-     "stat": 21
+     "stat": 23
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 162
+     "stat": 173
     },
     {
      "name": "total_passes",
-     "stat": 534
+     "stat": 567
     },
     {
      "name": "total_shots",
@@ -19896,7 +20747,7 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 450
+     "stat": 480
     },
     {
      "name": "total_tackles",
@@ -19904,27 +20755,27 @@
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 35
+     "stat": 38
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 84
+     "stat": 87
     },
     {
      "name": "touches",
-     "stat": 764
+     "stat": 816
     },
     {
      "name": "unsuccessful_corners_into_box",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "unsuccessful_crosses_corners",
-     "stat": 17
+     "stat": 21
     },
     {
      "name": "unsuccessful_crosses_open_play",
-     "stat": 14
+     "stat": 17
     },
     {
      "name": "unsuccessful_dribbles",
@@ -19936,19 +20787,19 @@
     },
     {
      "name": "unsuccessful_long_passes",
-     "stat": 19
+     "stat": 20
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 80
+     "stat": 84
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 21
+     "stat": 24
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 65
+     "stat": 67
     },
     {
      "name": "yellow_cards",
@@ -19968,7 +20819,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -20447,11 +21298,11 @@
     },
     {
      "name": "appearances",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "backward_passes",
-     "stat": 16
+     "stat": 17
     },
     {
      "name": "blocked_shots",
@@ -20463,7 +21314,7 @@
     },
     {
      "name": "carries",
-     "stat": 110
+     "stat": 125
     },
     {
      "name": "clean_sheets",
@@ -20475,11 +21326,11 @@
     },
     {
      "name": "duels",
-     "stat": 27
+     "stat": 28
     },
     {
      "name": "duels_lost",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "duels_won",
@@ -20487,15 +21338,15 @@
     },
     {
      "name": "final_third_touches",
-     "stat": 29
+     "stat": 30
     },
     {
      "name": "forward_passes",
-     "stat": 161
+     "stat": 195
     },
     {
      "name": "foul_attempted_tackle",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "gk_successful_distribution",
@@ -20503,7 +21354,7 @@
     },
     {
      "name": "games_played",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "goal_kicks",
@@ -20511,11 +21362,11 @@
     },
     {
      "name": "goals_conceded",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "goals_conceded_inside_box",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "goals_conceded_outside_box",
@@ -20523,11 +21374,11 @@
     },
     {
      "name": "ground_duels",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "ground_duels_lost",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "ground_duels_won",
@@ -20543,7 +21394,7 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 126
+     "stat": 137
     },
     {
      "name": "offsides",
@@ -20551,27 +21402,27 @@
     },
     {
      "name": "open_play_passes",
-     "stat": 460
+     "stat": 537
     },
     {
      "name": "progressive_carries",
-     "stat": 73
+     "stat": 81
     },
     {
      "name": "putthrough_blocked_distribution",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "putthrough_blocked_distribution_won",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "recoveries",
-     "stat": 28
+     "stat": 36
     },
     {
      "name": "rightside_passes",
-     "stat": 176
+     "stat": 208
     },
     {
      "name": "shots_created",
@@ -20587,31 +21438,35 @@
     },
     {
      "name": "starts",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "substitute_off",
      "stat": 1
     },
     {
+     "name": "successful_launches",
+     "stat": 1
+    },
+    {
      "name": "successful_long_passes",
-     "stat": 26
+     "stat": 34
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 422
+     "stat": 492
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 172
+     "stat": 196
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 269
+     "stat": 316
     },
     {
      "name": "successful_short_passes",
-     "stat": 415
+     "stat": 478
     },
     {
      "name": "tackles_lost",
@@ -20631,7 +21486,7 @@
     },
     {
      "name": "time_played",
-     "stat": 533
+     "stat": 623
     },
     {
      "name": "times_tackled",
@@ -20643,11 +21498,11 @@
     },
     {
      "name": "total_clearances",
-     "stat": 27
+     "stat": 32
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "total_fouls_won",
@@ -20655,11 +21510,11 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 44
+     "stat": 51
     },
     {
      "name": "total_passes",
-     "stat": 479
+     "stat": 557
     },
     {
      "name": "total_shots",
@@ -20667,7 +21522,7 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 441
+     "stat": 512
     },
     {
      "name": "total_tackles",
@@ -20679,11 +21534,11 @@
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 38
+     "stat": 45
     },
     {
      "name": "touches",
-     "stat": 549
+     "stat": 633
     },
     {
      "name": "unsuccessful_crosses_corners",
@@ -20699,27 +21554,27 @@
     },
     {
      "name": "unsuccessful_launches",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "unsuccessful_long_passes",
-     "stat": 17
+     "stat": 20
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 27
+     "stat": 29
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 12
+     "stat": 17
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 21
+     "stat": 25
     },
     {
      "name": "yellow_cards",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "winning_goal",
@@ -20727,7 +21582,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -22850,11 +23705,11 @@
    "stats": [
     {
      "name": "aerial_duels",
-     "stat": 37
+     "stat": 38
     },
     {
      "name": "aerial_duels_lost",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "aerial_duels_won",
@@ -22862,11 +23717,11 @@
     },
     {
      "name": "appearances",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "backward_passes",
-     "stat": 34
+     "stat": 36
     },
     {
      "name": "blocked_shots",
@@ -22886,15 +23741,15 @@
     },
     {
      "name": "duels",
-     "stat": 83
+     "stat": 87
     },
     {
      "name": "duels_lost",
-     "stat": 37
+     "stat": 38
     },
     {
      "name": "duels_won",
-     "stat": 46
+     "stat": 49
     },
     {
      "name": "final_third_touches",
@@ -22902,7 +23757,7 @@
     },
     {
      "name": "forward_passes",
-     "stat": 103
+     "stat": 104
     },
     {
      "name": "foul_attempted_tackle",
@@ -22910,7 +23765,7 @@
     },
     {
      "name": "games_played",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "goals_conceded",
@@ -22926,7 +23781,7 @@
     },
     {
      "name": "ground_duels",
-     "stat": 46
+     "stat": 49
     },
     {
      "name": "ground_duels_lost",
@@ -22934,7 +23789,7 @@
     },
     {
      "name": "ground_duels_won",
-     "stat": 22
+     "stat": 25
     },
     {
      "name": "interceptions",
@@ -22946,11 +23801,11 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 114
+     "stat": 115
     },
     {
      "name": "open_play_passes",
-     "stat": 322
+     "stat": 327
     },
     {
      "name": "penalty_goals_conceded",
@@ -22962,19 +23817,19 @@
     },
     {
      "name": "putthrough_blocked_distribution",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "putthrough_blocked_distribution_won",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "recoveries",
-     "stat": 43
+     "stat": 44
     },
     {
      "name": "rightside_passes",
-     "stat": 76
+     "stat": 77
     },
     {
      "name": "shots_created",
@@ -22994,7 +23849,7 @@
     },
     {
      "name": "substitute_on",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "successful_dribbles",
@@ -23014,19 +23869,19 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 257
+     "stat": 261
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 120
+     "stat": 122
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 141
+     "stat": 143
     },
     {
      "name": "successful_short_passes",
-     "stat": 250
+     "stat": 254
     },
     {
      "name": "tackles_lost",
@@ -23034,11 +23889,11 @@
     },
     {
      "name": "tackles_won",
-     "stat": 5
+     "stat": 7
     },
     {
      "name": "time_played",
-     "stat": 679
+     "stat": 698
     },
     {
      "name": "times_tackled",
@@ -23058,15 +23913,15 @@
     },
     {
      "name": "total_fouls_won",
-     "stat": 9
+     "stat": 10
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 83
+     "stat": 84
     },
     {
      "name": "total_passes",
-     "stat": 327
+     "stat": 332
     },
     {
      "name": "total_shots",
@@ -23074,11 +23929,11 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 261
+     "stat": 265
     },
     {
      "name": "total_tackles",
-     "stat": 9
+     "stat": 11
     },
     {
      "name": "total_touches_in_opposition_box",
@@ -23086,11 +23941,11 @@
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 66
+     "stat": 67
     },
     {
      "name": "touches",
-     "stat": 437
+     "stat": 446
     },
     {
      "name": "unsuccessful_crosses_corners",
@@ -23118,11 +23973,11 @@
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 15
+     "stat": 16
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 45
+     "stat": 46
     },
     {
      "name": "yellow_cards",
@@ -23134,7 +23989,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -23247,7 +24102,7 @@
     },
     {
      "name": "carries",
-     "stat": 134
+     "stat": 140
     },
     {
      "name": "clean_sheets",
@@ -23347,7 +24202,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 71
+     "stat": 73
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -23419,11 +24274,11 @@
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 348
+     "stat": 349
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 249
+     "stat": 248
     },
     {
      "name": "successful_short_passes",
@@ -24531,7 +25386,7 @@
    "stats": [
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -24632,7 +25487,7 @@
     },
     {
      "name": "appearances",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "carries",
@@ -24640,7 +25495,7 @@
     },
     {
      "name": "catches",
-     "stat": 4
+     "stat": 7
     },
     {
      "name": "clean_sheets",
@@ -24660,31 +25515,31 @@
     },
     {
      "name": "forward_passes",
-     "stat": 51
+     "stat": 69
     },
     {
      "name": "gk_successful_distribution",
-     "stat": 30
+     "stat": 41
     },
     {
      "name": "gk_unsuccessful_distribution",
-     "stat": 3
-    },
-    {
-     "name": "games_played",
      "stat": 5
     },
     {
+     "name": "games_played",
+     "stat": 6
+    },
+    {
      "name": "goal_kicks",
-     "stat": 18
+     "stat": 27
     },
     {
      "name": "goals_conceded",
-     "stat": 8
+     "stat": 9
     },
     {
      "name": "goals_conceded_inside_box",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "goals_conceded_outside_box",
@@ -24692,11 +25547,11 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 22
+     "stat": 28
     },
     {
      "name": "open_play_passes",
-     "stat": 92
+     "stat": 111
     },
     {
      "name": "penalties_faced",
@@ -24716,23 +25571,23 @@
     },
     {
      "name": "recoveries",
-     "stat": 32
-    },
-    {
-     "name": "rightside_passes",
      "stat": 41
     },
     {
+     "name": "rightside_passes",
+     "stat": 49
+    },
+    {
      "name": "saves_made",
-     "stat": 8
+     "stat": 13
     },
     {
      "name": "saves_made_from_inside_box",
-     "stat": 3
+     "stat": 6
     },
     {
      "name": "saves_made_from_outside_box",
-     "stat": 3
+     "stat": 5
     },
     {
      "name": "saves_made_parried",
@@ -24740,35 +25595,39 @@
     },
     {
      "name": "starts",
-     "stat": 5
+     "stat": 6
     },
     {
      "name": "successful_launches",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "successful_long_passes",
-     "stat": 9
+     "stat": 12
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 84
+     "stat": 101
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 1
+     "stat": 3
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 102
+     "stat": 127
     },
     {
      "name": "successful_short_passes",
-     "stat": 94
+     "stat": 118
     },
     {
      "name": "time_played",
-     "stat": 450
+     "stat": 540
+    },
+    {
+     "name": "total_big_chances_saved",
+     "stat": 2
     },
     {
      "name": "total_clearances",
@@ -24776,39 +25635,39 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 11
+     "stat": 16
     },
     {
      "name": "total_passes",
-     "stat": 114
+     "stat": 146
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 103
+     "stat": 130
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 11
+     "stat": 16
     },
     {
      "name": "touches",
-     "stat": 145
+     "stat": 189
     },
     {
      "name": "unsuccessful_launches",
-     "stat": 7
+     "stat": 9
     },
     {
      "name": "unsuccessful_long_passes",
-     "stat": 10
+     "stat": 15
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 6
+     "stat": 8
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 5
+     "stat": 8
     },
     {
      "name": "unsuccessful_short_passes",
@@ -24824,7 +25683,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -24926,11 +25785,11 @@
     },
     {
      "name": "appearances",
-     "stat": 16
+     "stat": 17
     },
     {
      "name": "backward_passes",
-     "stat": 133
+     "stat": 144
     },
     {
      "name": "blocked_shots",
@@ -24942,7 +25801,7 @@
     },
     {
      "name": "carries",
-     "stat": 241
+     "stat": 271
     },
     {
      "name": "clean_sheets",
@@ -24954,35 +25813,35 @@
     },
     {
      "name": "corners_won",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "duels",
-     "stat": 90
+     "stat": 99
     },
     {
      "name": "duels_lost",
-     "stat": 54
+     "stat": 59
     },
     {
      "name": "duels_won",
-     "stat": 36
+     "stat": 40
     },
     {
      "name": "final_third_touches",
-     "stat": 262
+     "stat": 289
     },
     {
      "name": "forward_passes",
-     "stat": 120
+     "stat": 131
     },
     {
      "name": "foul_attempted_tackle",
-     "stat": 3
+     "stat": 4
     },
     {
      "name": "games_played",
-     "stat": 16
+     "stat": 17
     },
     {
      "name": "goals",
@@ -24990,15 +25849,15 @@
     },
     {
      "name": "goals_conceded",
-     "stat": 32
+     "stat": 35
     },
     {
      "name": "goals_conceded_inside_box",
-     "stat": 28
+     "stat": 29
     },
     {
      "name": "goals_conceded_outside_box",
-     "stat": 4
+     "stat": 6
     },
     {
      "name": "goals_openplay",
@@ -25014,15 +25873,15 @@
     },
     {
      "name": "ground_duels",
-     "stat": 79
+     "stat": 88
     },
     {
      "name": "ground_duels_lost",
-     "stat": 48
+     "stat": 53
     },
     {
      "name": "ground_duels_won",
-     "stat": 31
+     "stat": 35
     },
     {
      "name": "handballs_conceded",
@@ -25046,15 +25905,15 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 252
+     "stat": 271
     },
     {
      "name": "offsides",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "open_play_passes",
-     "stat": 598
+     "stat": 653
     },
     {
      "name": "penalty_goals_conceded",
@@ -25062,23 +25921,23 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 102
+     "stat": 123
     },
     {
      "name": "putthrough_blocked_distribution",
-     "stat": 21
+     "stat": 24
     },
     {
      "name": "putthrough_blocked_distribution_won",
-     "stat": 6
+     "stat": 7
     },
     {
      "name": "recoveries",
-     "stat": 49
+     "stat": 53
     },
     {
      "name": "rightside_passes",
-     "stat": 125
+     "stat": 140
     },
     {
      "name": "shots_created",
@@ -25086,15 +25945,15 @@
     },
     {
      "name": "shots_off_target_inc_woodwork",
-     "stat": 9
+     "stat": 11
     },
     {
      "name": "shots_on_target_inc_goals",
-     "stat": 13
+     "stat": 17
     },
     {
      "name": "starts",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "substitute_off",
@@ -25118,7 +25977,7 @@
     },
     {
      "name": "successful_dribbles",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "successful_layoffs",
@@ -25126,23 +25985,23 @@
     },
     {
      "name": "successful_long_passes",
-     "stat": 42
+     "stat": 44
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 534
+     "stat": 584
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 362
+     "stat": 399
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 208
+     "stat": 222
     },
     {
      "name": "successful_short_passes",
-     "stat": 524
+     "stat": 573
     },
     {
      "name": "tackles_lost",
@@ -25150,11 +26009,11 @@
     },
     {
      "name": "tackles_won",
-     "stat": 11
+     "stat": 14
     },
     {
      "name": "through_balls",
-     "stat": 8
+     "stat": 10
     },
     {
      "name": "throw_ins_to_own_player",
@@ -25162,11 +26021,11 @@
     },
     {
      "name": "time_played",
-     "stat": 1229
+     "stat": 1319
     },
     {
      "name": "times_tackled",
-     "stat": 30
+     "stat": 33
     },
     {
      "name": "total_big_chances_created",
@@ -25174,7 +26033,7 @@
     },
     {
      "name": "total_big_chances_missed",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "total_clearances",
@@ -25182,7 +26041,7 @@
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "total_fouls_won",
@@ -25190,35 +26049,35 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 126
+     "stat": 136
     },
     {
      "name": "total_passes",
-     "stat": 630
+     "stat": 686
     },
     {
      "name": "total_shots",
-     "stat": 22
+     "stat": 28
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 566
+     "stat": 617
     },
     {
      "name": "total_tackles",
-     "stat": 14
+     "stat": 17
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 25
+     "stat": 32
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 64
+     "stat": 69
     },
     {
      "name": "touches",
-     "stat": 808
+     "stat": 884
     },
     {
      "name": "unsuccessful_corners_into_box",
@@ -25226,15 +26085,15 @@
     },
     {
      "name": "unsuccessful_crosses_corners",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "unsuccessful_crosses_open_play",
-     "stat": 7
+     "stat": 8
     },
     {
      "name": "unsuccessful_dribbles",
-     "stat": 14
+     "stat": 15
     },
     {
      "name": "unsuccessful_launches",
@@ -25242,19 +26101,23 @@
     },
     {
      "name": "unsuccessful_long_passes",
-     "stat": 10
+     "stat": 11
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 65
+     "stat": 69
     },
     {
      "name": "unsuccessful_passes_own_half",
-     "stat": 10
+     "stat": 12
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 54
+     "stat": 58
+    },
+    {
+     "name": "unsuccessful_layoffs",
+     "stat": 1
     },
     {
      "name": "yellow_cards",
@@ -25274,7 +26137,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -25624,7 +26487,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -26194,11 +27057,11 @@
     },
     {
      "name": "appearances",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "backward_passes",
-     "stat": 45
+     "stat": 48
     },
     {
      "name": "blocks",
@@ -26206,7 +27069,7 @@
     },
     {
      "name": "carries",
-     "stat": 139
+     "stat": 167
     },
     {
      "name": "clearances_off_the_line",
@@ -26218,23 +27081,23 @@
     },
     {
      "name": "duels",
-     "stat": 67
+     "stat": 71
     },
     {
      "name": "duels_lost",
-     "stat": 20
+     "stat": 23
     },
     {
      "name": "duels_won",
-     "stat": 47
+     "stat": 48
     },
     {
      "name": "final_third_touches",
-     "stat": 36
+     "stat": 42
     },
     {
      "name": "forward_passes",
-     "stat": 186
+     "stat": 203
     },
     {
      "name": "foul_attempted_tackle",
@@ -26242,43 +27105,43 @@
     },
     {
      "name": "gk_successful_distribution",
-     "stat": 27
+     "stat": 30
     },
     {
      "name": "games_played",
-     "stat": 11
+     "stat": 12
     },
     {
      "name": "goal_kicks",
-     "stat": 27
+     "stat": 30
     },
     {
      "name": "goals_conceded",
-     "stat": 23
+     "stat": 26
     },
     {
      "name": "goals_conceded_inside_box",
-     "stat": 20
+     "stat": 21
     },
     {
      "name": "goals_conceded_outside_box",
-     "stat": 3
+     "stat": 5
     },
     {
      "name": "ground_duels",
-     "stat": 49
+     "stat": 53
     },
     {
      "name": "ground_duels_lost",
-     "stat": 15
+     "stat": 18
     },
     {
      "name": "ground_duels_won",
-     "stat": 34
+     "stat": 35
     },
     {
      "name": "interceptions",
-     "stat": 10
+     "stat": 13
     },
     {
      "name": "key_passes_attempt_assists",
@@ -26286,11 +27149,11 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 187
+     "stat": 201
     },
     {
      "name": "open_play_passes",
-     "stat": 661
+     "stat": 721
     },
     {
      "name": "penalty_goals_conceded",
@@ -26298,7 +27161,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 68
+     "stat": 81
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -26310,11 +27173,11 @@
     },
     {
      "name": "recoveries",
-     "stat": 47
+     "stat": 52
     },
     {
      "name": "rightside_passes",
-     "stat": 282
+     "stat": 311
     },
     {
      "name": "shots_created",
@@ -26326,7 +27189,7 @@
     },
     {
      "name": "starts",
-     "stat": 10
+     "stat": 11
     },
     {
      "name": "substitute_off",
@@ -26350,19 +27213,19 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 623
+     "stat": 681
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 235
+     "stat": 261
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 427
+     "stat": 462
     },
     {
      "name": "successful_short_passes",
-     "stat": 652
+     "stat": 713
     },
     {
      "name": "tackles_lost",
@@ -26370,7 +27233,7 @@
     },
     {
      "name": "tackles_won",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "through_balls",
@@ -26382,7 +27245,7 @@
     },
     {
      "name": "time_played",
-     "stat": 851
+     "stat": 941
     },
     {
      "name": "times_tackled",
@@ -26398,11 +27261,11 @@
     },
     {
      "name": "total_clearances",
-     "stat": 27
+     "stat": 31
     },
     {
      "name": "total_fouls_conceded",
-     "stat": 10
+     "stat": 12
     },
     {
      "name": "total_fouls_won",
@@ -26410,11 +27273,11 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 49
+     "stat": 52
     },
     {
      "name": "total_passes",
-     "stat": 700
+     "stat": 763
     },
     {
      "name": "total_shots",
@@ -26422,11 +27285,11 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 662
+     "stat": 723
     },
     {
      "name": "total_tackles",
-     "stat": 20
+     "stat": 21
     },
     {
      "name": "total_touches_in_opposition_box",
@@ -26434,11 +27297,11 @@
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 38
+     "stat": 40
     },
     {
      "name": "touches",
-     "stat": 823
+     "stat": 896
     },
     {
      "name": "unsuccessful_launches",
@@ -26450,7 +27313,7 @@
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 25
+     "stat": 27
     },
     {
      "name": "unsuccessful_passes_own_half",
@@ -26458,7 +27321,7 @@
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 21
+     "stat": 23
     },
     {
      "name": "yellow_cards",
@@ -26470,7 +27333,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -27896,8 +28759,92 @@
    },
    "stats": [
     {
+     "name": "appearances",
+     "stat": 1
+    },
+    {
+     "name": "forward_passes",
+     "stat": 1
+    },
+    {
+     "name": "games_played",
+     "stat": 1
+    },
+    {
+     "name": "interceptions",
+     "stat": 1
+    },
+    {
+     "name": "open_play_passes",
+     "stat": 2
+    },
+    {
+     "name": "rightside_passes",
+     "stat": 1
+    },
+    {
+     "name": "substitute_on",
+     "stat": 1
+    },
+    {
+     "name": "successful_open_play_passes",
+     "stat": 1
+    },
+    {
+     "name": "successful_passes_own_half",
+     "stat": 1
+    },
+    {
+     "name": "successful_short_passes",
+     "stat": 1
+    },
+    {
+     "name": "time_played",
+     "stat": 1
+    },
+    {
+     "name": "total_clearances",
+     "stat": 1
+    },
+    {
+     "name": "total_losses_of_possession",
+     "stat": 1
+    },
+    {
+     "name": "total_passes",
+     "stat": 2
+    },
+    {
+     "name": "total_successful_passes_excl_crosses_corners",
+     "stat": 1
+    },
+    {
+     "name": "total_unsuccessful_passes_excl_crosses_corners",
+     "stat": 1
+    },
+    {
+     "name": "touches",
+     "stat": 4
+    },
+    {
+     "name": "unsuccessful_launches",
+     "stat": 1
+    },
+    {
+     "name": "unsuccessful_long_passes",
+     "stat": 1
+    },
+    {
+     "name": "unsuccessful_passes_opposition_half",
+     "stat": 1
+    },
+    {
+     "name": "winning_goal",
+     "stat": 0
+    },
+    {
      "name": "team_games_played",
-     "stat": 16
+     "stat": 17
     }
    ],
    "photos": {
@@ -29084,7 +30031,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -29846,7 +30793,7 @@
    "stats": [
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "opta_id": "p665346",
@@ -29902,7 +30849,7 @@
    "stats": [
     {
      "name": "aerial_duels",
-     "stat": 26
+     "stat": 27
     },
     {
      "name": "aerial_duels_lost",
@@ -29910,15 +30857,15 @@
     },
     {
      "name": "aerial_duels_won",
-     "stat": 19
+     "stat": 20
     },
     {
      "name": "appearances",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "backward_passes",
-     "stat": 41
+     "stat": 45
     },
     {
      "name": "blocks",
@@ -29926,7 +30873,7 @@
     },
     {
      "name": "carries",
-     "stat": 114
+     "stat": 130
     },
     {
      "name": "clean_sheets",
@@ -29938,23 +30885,23 @@
     },
     {
      "name": "duels",
-     "stat": 72
+     "stat": 74
     },
     {
      "name": "duels_lost",
-     "stat": 26
+     "stat": 27
     },
     {
      "name": "duels_won",
-     "stat": 46
+     "stat": 47
     },
     {
      "name": "final_third_touches",
-     "stat": 75
+     "stat": 79
     },
     {
      "name": "forward_passes",
-     "stat": 216
+     "stat": 218
     },
     {
      "name": "foul_attempted_tackle",
@@ -29966,7 +30913,7 @@
     },
     {
      "name": "games_played",
-     "stat": 13
+     "stat": 14
     },
     {
      "name": "goal_kicks",
@@ -30002,11 +30949,11 @@
     },
     {
      "name": "ground_duels",
-     "stat": 46
+     "stat": 47
     },
     {
      "name": "ground_duels_lost",
-     "stat": 19
+     "stat": 20
     },
     {
      "name": "ground_duels_won",
@@ -30034,7 +30981,7 @@
     },
     {
      "name": "leftside_passes",
-     "stat": 259
+     "stat": 261
     },
     {
      "name": "offsides",
@@ -30042,7 +30989,7 @@
     },
     {
      "name": "open_play_passes",
-     "stat": 664
+     "stat": 672
     },
     {
      "name": "overruns",
@@ -30054,7 +31001,7 @@
     },
     {
      "name": "progressive_carries",
-     "stat": 70
+     "stat": 81
     },
     {
      "name": "putthrough_blocked_distribution",
@@ -30098,7 +31045,7 @@
     },
     {
      "name": "substitute_on",
-     "stat": 2
+     "stat": 3
     },
     {
      "name": "successful_crosses_corners",
@@ -30122,19 +31069,19 @@
     },
     {
      "name": "successful_open_play_passes",
-     "stat": 614
+     "stat": 621
     },
     {
      "name": "successful_passes_opposition_half",
-     "stat": 220
+     "stat": 223
     },
     {
      "name": "successful_passes_own_half",
-     "stat": 419
+     "stat": 423
     },
     {
      "name": "successful_short_passes",
-     "stat": 612
+     "stat": 619
     },
     {
      "name": "tackles_lost",
@@ -30146,19 +31093,19 @@
     },
     {
      "name": "throw_ins_to_opposition_player",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "throw_ins_to_own_player",
-     "stat": 26
+     "stat": 27
     },
     {
      "name": "time_played",
-     "stat": 978
+     "stat": 999
     },
     {
      "name": "times_tackled",
-     "stat": 4
+     "stat": 5
     },
     {
      "name": "total_big_chances_saved",
@@ -30166,7 +31113,7 @@
     },
     {
      "name": "total_clearances",
-     "stat": 30
+     "stat": 31
     },
     {
      "name": "total_fouls_conceded",
@@ -30178,11 +31125,11 @@
     },
     {
      "name": "total_losses_of_possession",
-     "stat": 77
+     "stat": 81
     },
     {
      "name": "total_passes",
-     "stat": 689
+     "stat": 697
     },
     {
      "name": "total_shots",
@@ -30190,7 +31137,7 @@
     },
     {
      "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 637
+     "stat": 644
     },
     {
      "name": "total_tackles",
@@ -30198,15 +31145,15 @@
     },
     {
      "name": "total_touches_in_opposition_box",
-     "stat": 9
+     "stat": 10
     },
     {
      "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 52
+     "stat": 53
     },
     {
      "name": "touches",
-     "stat": 856
+     "stat": 870
     },
     {
      "name": "unsuccessful_crosses_corners",
@@ -30218,7 +31165,7 @@
     },
     {
      "name": "unsuccessful_dribbles",
-     "stat": 1
+     "stat": 2
     },
     {
      "name": "unsuccessful_launches",
@@ -30226,11 +31173,11 @@
     },
     {
      "name": "unsuccessful_long_passes",
-     "stat": 22
+     "stat": 21
     },
     {
      "name": "unsuccessful_passes_opposition_half",
-     "stat": 39
+     "stat": 40
     },
     {
      "name": "unsuccessful_passes_own_half",
@@ -30238,7 +31185,7 @@
     },
     {
      "name": "unsuccessful_short_passes",
-     "stat": 30
+     "stat": 32
     },
     {
      "name": "yellow_cards",
@@ -30258,7 +31205,7 @@
     },
     {
      "name": "team_games_played",
-     "stat": 17
+     "stat": 18
     }
    ],
    "photos": {
@@ -30289,771 +31236,6 @@
    },
    "opta_id": "p562720",
    "shirt_number": 18,
-   "extra_info": []
-  },
-  {
-   "id": 4631,
-   "name": "Marc Roca",
-   "nickname": "Marc Roca",
-   "position": {
-    "id": 3,
-    "name": "Centrocampista",
-    "slug": "centrocampista",
-    "plural_name": "Centrocampistas",
-    "female_name": "Centrocampista",
-    "female_plural_name": "Centrocampistas"
-   },
-   "slug": "marc-roca",
-   "country": {
-    "id": "ES"
-   },
-   "team": {
-    "id": 5,
-    "slug": "real-betis",
-    "name": "Real Betis Balompié SAD",
-    "nickname": "Real Betis",
-    "boundname": "Real Betis",
-    "shortname": "BET",
-    "color": "#038316",
-    "color_secondary": "#ffffff",
-    "foundation": "1907-09-12T00:00:00+0000",
-    "web": "http://www.realbetisbalompie.es/",
-    "sprite_status": "created",
-    "shield": {
-     "id": 627565,
-     "name": "LOGO BETIS OK",
-     "url": "https://assets.laliga.com/assets/2022/09/15/xlarge/e4a09419d3bd115b8f3dab73d480e146.png",
-     "resizes": {
-      "xsmall": "https://assets.laliga.com/assets/2022/09/15/xsmall/e4a09419d3bd115b8f3dab73d480e146.png",
-      "small": "https://assets.laliga.com/assets/2022/09/15/small/e4a09419d3bd115b8f3dab73d480e146.png",
-      "medium": "https://assets.laliga.com/assets/2022/09/15/medium/e4a09419d3bd115b8f3dab73d480e146.png",
-      "large": "https://assets.laliga.com/assets/2022/09/15/large/e4a09419d3bd115b8f3dab73d480e146.png",
-      "xlarge": "https://assets.laliga.com/assets/2022/09/15/xlarge/e4a09419d3bd115b8f3dab73d480e146.png"
-     }
-    },
-    "competitions": [],
-    "opta_id": "t185",
-    "lde_id": 81
-   },
-   "stats": [
-    {
-     "name": "aerial_duels",
-     "stat": 11
-    },
-    {
-     "name": "aerial_duels_lost",
-     "stat": 3
-    },
-    {
-     "name": "aerial_duels_won",
-     "stat": 8
-    },
-    {
-     "name": "appearances",
-     "stat": 13
-    },
-    {
-     "name": "backward_passes",
-     "stat": 80
-    },
-    {
-     "name": "blocked_shots",
-     "stat": 2
-    },
-    {
-     "name": "blocks",
-     "stat": 5
-    },
-    {
-     "name": "carries",
-     "stat": 178
-    },
-    {
-     "name": "clean_sheets",
-     "stat": 4
-    },
-    {
-     "name": "corners_won",
-     "stat": 2
-    },
-    {
-     "name": "duels",
-     "stat": 111
-    },
-    {
-     "name": "duels_lost",
-     "stat": 51
-    },
-    {
-     "name": "duels_won",
-     "stat": 60
-    },
-    {
-     "name": "final_third_touches",
-     "stat": 110
-    },
-    {
-     "name": "forward_passes",
-     "stat": 208
-    },
-    {
-     "name": "foul_attempted_tackle",
-     "stat": 13
-    },
-    {
-     "name": "games_played",
-     "stat": 13
-    },
-    {
-     "name": "goal_assists",
-     "stat": 1
-    },
-    {
-     "name": "goals_conceded",
-     "stat": 15
-    },
-    {
-     "name": "goals_conceded_inside_box",
-     "stat": 12
-    },
-    {
-     "name": "goals_conceded_outside_box",
-     "stat": 3
-    },
-    {
-     "name": "ground_duels",
-     "stat": 100
-    },
-    {
-     "name": "ground_duels_lost",
-     "stat": 48
-    },
-    {
-     "name": "ground_duels_won",
-     "stat": 52
-    },
-    {
-     "name": "handballs_conceded",
-     "stat": 1
-    },
-    {
-     "name": "hit_woodwork",
-     "stat": 1
-    },
-    {
-     "name": "interceptions",
-     "stat": 15
-    },
-    {
-     "name": "key_passes_attempt_assists",
-     "stat": 6
-    },
-    {
-     "name": "last_player_tackle",
-     "stat": 1
-    },
-    {
-     "name": "leftside_passes",
-     "stat": 243
-    },
-    {
-     "name": "open_play_passes",
-     "stat": 747
-    },
-    {
-     "name": "penalty_goals_conceded",
-     "stat": 1
-    },
-    {
-     "name": "progressive_carries",
-     "stat": 74
-    },
-    {
-     "name": "putthrough_blocked_distribution",
-     "stat": 15
-    },
-    {
-     "name": "putthrough_blocked_distribution_won",
-     "stat": 10
-    },
-    {
-     "name": "recoveries",
-     "stat": 91
-    },
-    {
-     "name": "rightside_passes",
-     "stat": 252
-    },
-    {
-     "name": "shots_created",
-     "stat": 7
-    },
-    {
-     "name": "shots_off_target_inc_woodwork",
-     "stat": 4
-    },
-    {
-     "name": "starts",
-     "stat": 13
-    },
-    {
-     "name": "substitute_off",
-     "stat": 2
-    },
-    {
-     "name": "successful_dribbles",
-     "stat": 6
-    },
-    {
-     "name": "successful_launches",
-     "stat": 3
-    },
-    {
-     "name": "successful_layoffs",
-     "stat": 4
-    },
-    {
-     "name": "successful_long_passes",
-     "stat": 38
-    },
-    {
-     "name": "successful_open_play_passes",
-     "stat": 689
-    },
-    {
-     "name": "successful_passes_opposition_half",
-     "stat": 380
-    },
-    {
-     "name": "successful_passes_own_half",
-     "stat": 345
-    },
-    {
-     "name": "successful_short_passes",
-     "stat": 687
-    },
-    {
-     "name": "tackles_lost",
-     "stat": 15
-    },
-    {
-     "name": "tackles_won",
-     "stat": 16
-    },
-    {
-     "name": "through_balls",
-     "stat": 2
-    },
-    {
-     "name": "throw_ins_to_own_player",
-     "stat": 4
-    },
-    {
-     "name": "time_played",
-     "stat": 1136
-    },
-    {
-     "name": "times_tackled",
-     "stat": 8
-    },
-    {
-     "name": "total_big_chances_created",
-     "stat": 2
-    },
-    {
-     "name": "total_clearances",
-     "stat": 19
-    },
-    {
-     "name": "total_fouls_conceded",
-     "stat": 26
-    },
-    {
-     "name": "total_fouls_won",
-     "stat": 15
-    },
-    {
-     "name": "total_losses_of_possession",
-     "stat": 83
-    },
-    {
-     "name": "total_passes",
-     "stat": 783
-    },
-    {
-     "name": "total_shots",
-     "stat": 4
-    },
-    {
-     "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 725
-    },
-    {
-     "name": "total_tackles",
-     "stat": 31
-    },
-    {
-     "name": "total_touches_in_opposition_box",
-     "stat": 12
-    },
-    {
-     "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 58
-    },
-    {
-     "name": "touches",
-     "stat": 934
-    },
-    {
-     "name": "unsuccessful_crosses_corners",
-     "stat": 4
-    },
-    {
-     "name": "unsuccessful_crosses_open_play",
-     "stat": 3
-    },
-    {
-     "name": "unsuccessful_dribbles",
-     "stat": 2
-    },
-    {
-     "name": "unsuccessful_launches",
-     "stat": 9
-    },
-    {
-     "name": "unsuccessful_long_passes",
-     "stat": 23
-    },
-    {
-     "name": "unsuccessful_passes_opposition_half",
-     "stat": 45
-    },
-    {
-     "name": "unsuccessful_passes_own_half",
-     "stat": 17
-    },
-    {
-     "name": "unsuccessful_short_passes",
-     "stat": 35
-    },
-    {
-     "name": "unsuccessful_layoffs",
-     "stat": 1
-    },
-    {
-     "name": "yellow_cards",
-     "stat": 2
-    },
-    {
-     "name": "winning_goal",
-     "stat": 0
-    },
-    {
-     "name": "team_games_played",
-     "stat": 16
-    }
-   ],
-   "photos": {
-    "004": {
-     "1024x1024": "https://assets.laliga.com/squad/2026/t185/p234370/1024x1024/p234370_t185_2026_0_004_000.png",
-     "128x128": "https://assets.laliga.com/squad/2026/t185/p234370/128x128/p234370_t185_2026_0_004_000.png",
-     "2048x2048": "https://assets.laliga.com/squad/2026/t185/p234370/2048x2048/p234370_t185_2026_0_004_000.png",
-     "256x256": "https://assets.laliga.com/squad/2026/t185/p234370/256x256/p234370_t185_2026_0_004_000.png",
-     "512x512": "https://assets.laliga.com/squad/2026/t185/p234370/512x512/p234370_t185_2026_0_004_000.png",
-     "64x64": "https://assets.laliga.com/squad/2026/t185/p234370/64x64/p234370_t185_2026_0_004_000.png"
-    },
-    "001": {
-     "1024x1113": "https://assets.laliga.com/squad/2026/t185/p234370/1024x1113/p234370_t185_2026_1_001_000.png",
-     "128x139": "https://assets.laliga.com/squad/2026/t185/p234370/128x139/p234370_t185_2026_1_001_000.png",
-     "2048x2225": "https://assets.laliga.com/squad/2026/t185/p234370/2048x2225/p234370_t185_2026_1_001_000.png",
-     "256x278": "https://assets.laliga.com/squad/2026/t185/p234370/256x278/p234370_t185_2026_1_001_000.png",
-     "512x556": "https://assets.laliga.com/squad/2026/t185/p234370/512x556/p234370_t185_2026_1_001_000.png",
-     "64x70": "https://assets.laliga.com/squad/2026/t185/p234370/64x70/p234370_t185_2026_1_001_000.png"
-    },
-    "002": {
-     "1024x1024": "https://assets.laliga.com/squad/2026/t185/p234370/1024x1024/p234370_t185_2026_1_002_000.jpg",
-     "128x128": "https://assets.laliga.com/squad/2026/t185/p234370/128x128/p234370_t185_2026_1_002_000.jpg",
-     "2048x2048": "https://assets.laliga.com/squad/2026/t185/p234370/2048x2048/p234370_t185_2026_1_002_000.jpg",
-     "256x256": "https://assets.laliga.com/squad/2026/t185/p234370/256x256/p234370_t185_2026_1_002_000.jpg",
-     "512x512": "https://assets.laliga.com/squad/2026/t185/p234370/512x512/p234370_t185_2026_1_002_000.jpg",
-     "64x64": "https://assets.laliga.com/squad/2026/t185/p234370/64x64/p234370_t185_2026_1_002_000.jpg"
-    },
-    "003": {
-     "1024x1024": "https://assets.laliga.com/squad/2026/t185/p234370/1024x1024/p234370_t185_2026_1_003_000.png",
-     "128x128": "https://assets.laliga.com/squad/2026/t185/p234370/128x128/p234370_t185_2026_1_003_000.png",
-     "2048x2048": "https://assets.laliga.com/squad/2026/t185/p234370/2048x2048/p234370_t185_2026_1_003_000.png",
-     "256x256": "https://assets.laliga.com/squad/2026/t185/p234370/256x256/p234370_t185_2026_1_003_000.png",
-     "512x512": "https://assets.laliga.com/squad/2026/t185/p234370/512x512/p234370_t185_2026_1_003_000.png",
-     "64x64": "https://assets.laliga.com/squad/2026/t185/p234370/64x64/p234370_t185_2026_1_003_000.png"
-    }
-   },
-   "opta_id": "p234370",
-   "shirt_number": 21,
-   "extra_info": []
-  },
-  {
-   "id": 47217,
-   "name": "Marc Santos",
-   "nickname": "Marc Santos",
-   "position": {
-    "id": 2,
-    "name": "Defensa",
-    "slug": "defensa",
-    "plural_name": "Defensas",
-    "female_name": "Defensa",
-    "female_plural_name": "Defensas"
-   },
-   "slug": "marc-santos",
-   "country": {
-    "id": "ES"
-   },
-   "team": {
-    "id": 11,
-    "slug": "levante-ud",
-    "name": "Levante Unión Deportiva SAD",
-    "nickname": "Levante UD",
-    "boundname": "Levante UD",
-    "shortname": "LEV",
-    "color": "#bc161c",
-    "color_secondary": "#08237f",
-    "foundation": "1909-09-07T00:00:00+0000",
-    "web": "https://www.levanteud.com/es/",
-    "sprite_status": "created",
-    "shield": {
-     "id": 141,
-     "name": "Escudo LUD",
-     "caption": "Escudo LUD",
-     "url": "https://assets.laliga.com/assets/2019/06/07/xlarge/levante.png",
-     "resizes": {
-      "xsmall": "https://assets.laliga.com/assets/2019/06/07/xsmall/levante.png",
-      "small": "https://assets.laliga.com/assets/2019/06/07/small/levante.png",
-      "medium": "https://assets.laliga.com/assets/2019/06/07/medium/levante.png",
-      "large": "https://assets.laliga.com/assets/2019/06/07/large/levante.png",
-      "xlarge": "https://assets.laliga.com/assets/2019/06/07/xlarge/levante.png"
-     }
-    },
-    "competitions": [],
-    "opta_id": "t855",
-    "lde_id": 244
-   },
-   "stats": [
-    {
-     "name": "aerial_duels",
-     "stat": 7
-    },
-    {
-     "name": "aerial_duels_lost",
-     "stat": 4
-    },
-    {
-     "name": "aerial_duels_won",
-     "stat": 3
-    },
-    {
-     "name": "appearances",
-     "stat": 7
-    },
-    {
-     "name": "backward_passes",
-     "stat": 29
-    },
-    {
-     "name": "blocked_shots",
-     "stat": 1
-    },
-    {
-     "name": "carries",
-     "stat": 44
-    },
-    {
-     "name": "corners_won",
-     "stat": 1
-    },
-    {
-     "name": "duels",
-     "stat": 49
-    },
-    {
-     "name": "duels_lost",
-     "stat": 16
-    },
-    {
-     "name": "duels_won",
-     "stat": 33
-    },
-    {
-     "name": "final_third_touches",
-     "stat": 50
-    },
-    {
-     "name": "forward_passes",
-     "stat": 51
-    },
-    {
-     "name": "foul_attempted_tackle",
-     "stat": 1
-    },
-    {
-     "name": "games_played",
-     "stat": 7
-    },
-    {
-     "name": "goals_conceded",
-     "stat": 10
-    },
-    {
-     "name": "goals_conceded_inside_box",
-     "stat": 9
-    },
-    {
-     "name": "goals_conceded_outside_box",
-     "stat": 1
-    },
-    {
-     "name": "ground_duels",
-     "stat": 42
-    },
-    {
-     "name": "ground_duels_lost",
-     "stat": 12
-    },
-    {
-     "name": "ground_duels_won",
-     "stat": 30
-    },
-    {
-     "name": "handballs_conceded",
-     "stat": 1
-    },
-    {
-     "name": "interceptions",
-     "stat": 9
-    },
-    {
-     "name": "key_passes_attempt_assists",
-     "stat": 3
-    },
-    {
-     "name": "leftside_passes",
-     "stat": 7
-    },
-    {
-     "name": "open_play_passes",
-     "stat": 140
-    },
-    {
-     "name": "penalties_conceded",
-     "stat": 1
-    },
-    {
-     "name": "penalty_goals_conceded",
-     "stat": 2
-    },
-    {
-     "name": "progressive_carries",
-     "stat": 26
-    },
-    {
-     "name": "putthrough_blocked_distribution",
-     "stat": 8
-    },
-    {
-     "name": "putthrough_blocked_distribution_won",
-     "stat": 3
-    },
-    {
-     "name": "recoveries",
-     "stat": 18
-    },
-    {
-     "name": "rightside_passes",
-     "stat": 61
-    },
-    {
-     "name": "shots_created",
-     "stat": 3
-    },
-    {
-     "name": "shots_off_target_inc_woodwork",
-     "stat": 3
-    },
-    {
-     "name": "starts",
-     "stat": 3
-    },
-    {
-     "name": "substitute_on",
-     "stat": 4
-    },
-    {
-     "name": "successful_crosses_corners",
-     "stat": 4
-    },
-    {
-     "name": "successful_crosses_open_play",
-     "stat": 4
-    },
-    {
-     "name": "successful_dribbles",
-     "stat": 8
-    },
-    {
-     "name": "successful_launches",
-     "stat": 2
-    },
-    {
-     "name": "successful_long_passes",
-     "stat": 6
-    },
-    {
-     "name": "successful_open_play_passes",
-     "stat": 126
-    },
-    {
-     "name": "successful_passes_opposition_half",
-     "stat": 68
-    },
-    {
-     "name": "successful_passes_own_half",
-     "stat": 69
-    },
-    {
-     "name": "successful_short_passes",
-     "stat": 127
-    },
-    {
-     "name": "tackles_lost",
-     "stat": 5
-    },
-    {
-     "name": "tackles_won",
-     "stat": 7
-    },
-    {
-     "name": "throw_ins_to_opposition_player",
-     "stat": 9
-    },
-    {
-     "name": "throw_ins_to_own_player",
-     "stat": 34
-    },
-    {
-     "name": "time_played",
-     "stat": 352
-    },
-    {
-     "name": "times_tackled",
-     "stat": 6
-    },
-    {
-     "name": "total_clearances",
-     "stat": 13
-    },
-    {
-     "name": "total_fouls_conceded",
-     "stat": 3
-    },
-    {
-     "name": "total_fouls_won",
-     "stat": 11
-    },
-    {
-     "name": "total_losses_of_possession",
-     "stat": 42
-    },
-    {
-     "name": "total_passes",
-     "stat": 148
-    },
-    {
-     "name": "total_shots",
-     "stat": 3
-    },
-    {
-     "name": "total_successful_passes_excl_crosses_corners",
-     "stat": 133
-    },
-    {
-     "name": "total_tackles",
-     "stat": 12
-    },
-    {
-     "name": "total_unsuccessful_passes_excl_crosses_corners",
-     "stat": 15
-    },
-    {
-     "name": "touches",
-     "stat": 279
-    },
-    {
-     "name": "unsuccessful_crosses_corners",
-     "stat": 5
-    },
-    {
-     "name": "unsuccessful_crosses_open_play",
-     "stat": 5
-    },
-    {
-     "name": "unsuccessful_dribbles",
-     "stat": 4
-    },
-    {
-     "name": "unsuccessful_launches",
-     "stat": 4
-    },
-    {
-     "name": "unsuccessful_long_passes",
-     "stat": 5
-    },
-    {
-     "name": "unsuccessful_passes_opposition_half",
-     "stat": 15
-    },
-    {
-     "name": "unsuccessful_passes_own_half",
-     "stat": 5
-    },
-    {
-     "name": "unsuccessful_short_passes",
-     "stat": 10
-    },
-    {
-     "name": "winning_goal",
-     "stat": 0
-    },
-    {
-     "name": "team_games_played",
-     "stat": 16
-    }
-   ],
-   "photos": {
-    "001": {
-     "1024x1113": "https://assets.laliga.com/squad/2026/t855/p719440/1024x1113/p719440_t855_2026_1_001_000.png",
-     "128x139": "https://assets.laliga.com/squad/2026/t855/p719440/128x139/p719440_t855_2026_1_001_000.png",
-     "2048x2225": "https://assets.laliga.com/squad/2026/t855/p719440/2048x2225/p719440_t855_2026_1_001_000.png",
-     "256x278": "https://assets.laliga.com/squad/2026/t855/p719440/256x278/p719440_t855_2026_1_001_000.png",
-     "512x556": "https://assets.laliga.com/squad/2026/t855/p719440/512x556/p719440_t855_2026_1_001_000.png",
-     "64x70": "https://assets.laliga.com/squad/2026/t855/p719440/64x70/p719440_t855_2026_1_001_000.png"
-    },
-    "002": {
-     "1024x1024": "https://assets.laliga.com/squad/2026/t855/p719440/1024x1024/p719440_t855_2026_1_002_000.jpg",
-     "128x128": "https://assets.laliga.com/squad/2026/t855/p719440/128x128/p719440_t855_2026_1_002_000.jpg",
-     "2048x2048": "https://assets.laliga.com/squad/2026/t855/p719440/2048x2048/p719440_t855_2026_1_002_000.jpg",
-     "256x256": "https://assets.laliga.com/squad/2026/t855/p719440/256x256/p719440_t855_2026_1_002_000.jpg",
-     "512x512": "https://assets.laliga.com/squad/2026/t855/p719440/512x512/p719440_t855_2026_1_002_000.jpg",
-     "64x64": "https://assets.laliga.com/squad/2026/t855/p719440/64x64/p719440_t855_2026_1_002_000.jpg"
-    },
-    "003": {
-     "1024x1024": "https://assets.laliga.com/squad/2026/t855/p719440/1024x1024/p719440_t855_2026_1_003_000.png",
-     "128x128": "https://assets.laliga.com/squad/2026/t855/p719440/128x128/p719440_t855_2026_1_003_000.png",
-     "2048x2048": "https://assets.laliga.com/squad/2026/t855/p719440/2048x2048/p719440_t855_2026_1_003_000.png",
-     "256x256": "https://assets.laliga.com/squad/2026/t855/p719440/256x256/p719440_t855_2026_1_003_000.png",
-     "512x512": "https://assets.laliga.com/squad/2026/t855/p719440/512x512/p719440_t855_2026_1_003_000.png",
-     "64x64": "https://assets.laliga.com/squad/2026/t855/p719440/64x64/p719440_t855_2026_1_003_000.png"
-    }
-   },
-   "opta_id": "p719440",
-   "shirt_number": 33,
    "extra_info": []
   }
  ]
