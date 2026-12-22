@@ -1,8 +1,8 @@
 {
  "league": "bundesliga",
- "source": "SportsGambler + Transfermarkt",
+ "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-21T22:02:33.506578+00:00",
+ "fetched_at": "2026-12-22T20:18:25.384516+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Augsburg": {
@@ -17,12 +17,30 @@
      "assists": 0,
      "reason": "Yellow cards",
      "news": "Yellow cards",
-     "expected_return": null,
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
      ]
+    },
+    {
+     "player": "Noahkai Banks",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 4,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": "2027-01-10",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 328
     }
    ],
    "doubtful": [
@@ -52,22 +70,20 @@
      "matches": 0,
      "goals": 0,
      "assists": 0,
-     "reason": "unknown injury",
+     "reason": "Other",
      "news": "Other",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 0.7
+      "SportsGambler"
+     ]
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
    "drag_att": 0.0,
-   "drag_def": 0.02
+   "drag_def": 0.036
   },
   "Bayern Munich": {
    "out": [
@@ -79,16 +95,14 @@
      "matches": 10,
      "goals": 4,
      "assists": 7,
-     "reason": "Syndesmotic ligament tear",
+     "reason": "Ankle",
      "news": "Ankle",
      "expected_return": "2027-03-06",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 60.0,
      "minutes": 762
     },
     {
@@ -117,16 +131,14 @@
      "matches": 5,
      "goals": 0,
      "assists": 0,
-     "reason": "Foot injury",
+     "reason": "Foot",
      "news": "Foot",
-     "expected_return": "2027-01-02",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 4.0,
      "minutes": 410
     }
    ],
@@ -139,16 +151,14 @@
      "matches": 8,
      "goals": 2,
      "assists": 3,
-     "reason": "Syndesmotic ligament tear",
+     "reason": "Ankle",
      "news": "Ankle",
      "expected_return": null,
      "chance_this_round": 50,
-     "regular_starter": true,
+     "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 55.0,
      "minutes": 482
     },
     {
@@ -159,16 +169,14 @@
      "matches": 4,
      "goals": 1,
      "assists": 1,
-     "reason": "Muscle injury",
+     "reason": "Muscle",
      "news": "Muscle",
      "expected_return": null,
      "chance_this_round": 50,
-     "regular_starter": true,
+     "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 50.0,
      "minutes": 154
     },
     {
@@ -179,16 +187,14 @@
      "matches": 8,
      "goals": 1,
      "assists": 0,
-     "reason": "Ankle injury",
+     "reason": "Other",
      "news": "Other",
      "expected_return": null,
      "chance_this_round": 50,
-     "regular_starter": true,
+     "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 32.0,
      "minutes": 598
     },
     {
@@ -210,52 +216,12 @@
     }
    ],
    "key_absences": 2,
-   "doubtful_absences": 3,
+   "doubtful_absences": 0,
    "drag_att": 0.0929,
    "drag_def": 0.0687
   },
   "Dortmund": {
    "out": [
-    {
-     "player": "Gregor Kobel",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "GK",
-     "matches": 12,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Arthroscopy",
-     "news": "Knee",
-     "expected_return": "2027-01-15",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 40.0,
-     "minutes": 984
-    },
-    {
-     "player": "G. Konstantelias",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "MID",
-     "matches": 1,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Cruciate ligament tear",
-     "news": "Cruciate ligame",
-     "expected_return": "2027-06-01",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 22.0,
-     "minutes": 82
-    },
     {
      "player": "Felix Nmecha",
      "bucket": "out",
@@ -273,6 +239,24 @@
       "SportsGambler"
      ],
      "minutes": 1008
+    },
+    {
+     "player": "Gregor Kobel",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "GK",
+     "matches": 12,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": "2027-01-15",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 984
     },
     {
      "player": "Julian Ryerson",
@@ -302,32 +286,13 @@
      "assists": 1,
      "reason": "Red card (direct)",
      "news": "Red card (direct)",
-     "expected_return": "2027-01-12",
+     "expected_return": "2027-01-23",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
       "SportsGambler"
      ],
      "minutes": 1008
-    },
-    {
-     "player": "Ramy Bensebaini",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 8,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Ill",
-     "news": "Ill",
-     "expected_return": "2026-12-23",
-     "market_value_m": 6.0,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 366
     },
     {
      "player": "Emre Can",
@@ -337,39 +302,35 @@
      "matches": 0,
      "goals": 0,
      "assists": 0,
-     "reason": "Cruciate ligament tear",
+     "reason": "Cruciate ligame",
      "news": "Cruciate ligame",
      "expected_return": "2027-01-23",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "G. Konstantelias",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "MID",
+     "matches": 1,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Cruciate ligame",
+     "news": "Cruciate ligame",
+     "expected_return": "2027-06-01",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
      ],
-     "market_value_m": 2.5
+     "minutes": 82
     }
    ],
    "doubtful": [
-    {
-     "player": "Samuele Inacio",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 2,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Meniscus injury",
-     "news": "Knee",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 20.0,
-     "minutes": 48
-    },
     {
      "player": "Luca Reggiani",
      "bucket": "doubtful",
@@ -378,16 +339,14 @@
      "matches": 1,
      "goals": 0,
      "assists": 0,
-     "reason": "Metatarsal fracture",
+     "reason": "Foot",
      "news": "Foot",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 8.0,
      "minutes": 24
     },
     {
@@ -398,22 +357,56 @@
      "matches": 0,
      "goals": 0,
      "assists": 0,
-     "reason": "Shoulder injury",
+     "reason": "Shoulder",
      "news": "Shoulder",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "Ramy Bensebaini",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 8,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Illness",
+     "news": "Illness",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
      ],
-     "market_value_m": 0.2
+     "minutes": 366
+    },
+    {
+     "player": "Samuele Inacio",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 2,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 48
     }
    ],
-   "key_absences": 5,
-   "doubtful_absences": 1,
-   "drag_att": 0.0735,
-   "drag_def": 0.1582
+   "key_absences": 4,
+   "doubtful_absences": 0,
+   "drag_att": 0.0653,
+   "drag_def": 0.1496
   },
   "Ein Frankfurt": {
    "out": [
@@ -434,29 +427,27 @@
       "SportsGambler"
      ],
      "minutes": 950
+    },
+    {
+     "player": "Raphael Onyedika",
+     "bucket": "out",
+     "kind": "suspended",
+     "position": "MID",
+     "matches": 14,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Yellow cards",
+     "news": "Yellow cards",
+     "expected_return": "2027-01-13",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1148
     }
    ],
    "doubtful": [
-    {
-     "player": "Robin Koch",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 12,
-     "goals": 0,
-     "assists": 2,
-     "reason": "Hamstring injury",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 8.0,
-     "minutes": 984
-    },
     {
      "player": "Fares Chaibi",
      "bucket": "doubtful",
@@ -465,6 +456,24 @@
      "matches": 12,
      "goals": 1,
      "assists": 1,
+     "reason": "Ankle",
+     "news": "Ankle",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 868
+    },
+    {
+     "player": "Robin Koch",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 12,
+     "goals": 0,
+     "assists": 2,
      "reason": "Other",
      "news": "Other",
      "expected_return": null,
@@ -473,17 +482,70 @@
      "sources": [
       "SportsGambler"
      ],
-     "minutes": 868
+     "minutes": 984
+    },
+    {
+     "player": "Mario Goetze",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 9,
+     "goals": 0,
+     "assists": 1,
+     "reason": "Illness",
+     "news": "Illness",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     }
    ],
-   "key_absences": 1,
+   "key_absences": 2,
    "doubtful_absences": 2,
-   "drag_att": 0.0176,
+   "drag_att": 0.0675,
    "drag_def": 0.0676
   },
   "Elversberg": {
-   "out": [],
+   "out": [
+    {
+     "player": "Luis Seifert",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Foot",
+     "news": "Foot",
+     "expected_return": "2027-01-10",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    }
+   ],
    "doubtful": [
+    {
+     "player": "Jan Gyamerah",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 8,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Illness",
+     "news": "Illness",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 656
+    },
     {
      "player": "Cole Campbell",
      "bucket": "doubtful",
@@ -492,100 +554,59 @@
      "matches": 10,
      "goals": 2,
      "assists": 0,
-     "reason": "Ankle injury",
+     "reason": "Ankle",
      "news": "Ankle",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 6.0,
      "minutes": 530
+    },
+    {
+     "player": "Nicholas Mickelson",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 5,
+     "goals": 0,
+     "assists": 1,
+     "reason": "Illness",
+     "news": "Illness",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 120
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 0,
+   "doubtful_absences": 1,
    "drag_att": 0.0118,
-   "drag_def": 0.0
+   "drag_def": 0.0174
   },
   "FC Koln": {
    "out": [
     {
-     "player": "Marvin Schwäbe",
+     "player": "A. Castro-Montes",
      "bucket": "out",
      "kind": "injured",
-     "position": "GK",
-     "matches": 12,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Back problems",
-     "news": "Back problems",
-     "expected_return": "2026-12-31",
-     "market_value_m": 3.0,
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 984
-    },
-    {
-     "player": "Thijs Dallinga",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 3,
-     "goals": 2,
-     "assists": 0,
-     "reason": "Cruciate ligament injury",
-     "news": "Cruciate ligament injury",
-     "expected_return": null,
-     "market_value_m": 8.0,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 188
-    },
-    {
-     "player": "Ragnar Ache",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
+     "position": "MID",
      "matches": 8,
-     "goals": 2,
-     "assists": 0,
-     "reason": "Muscle injury",
-     "news": "Muscle injury",
-     "expected_return": null,
-     "market_value_m": 7.5,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 366
-    },
-    {
-     "player": "Rav van den Berg",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 0,
      "goals": 0,
-     "assists": 0,
-     "reason": "Muscle injury",
-     "news": "Muscle injury",
-     "expected_return": null,
-     "market_value_m": 5.0,
+     "assists": 1,
+     "reason": "Calf",
+     "news": "Calf",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "Transfermarkt"
-     ]
+      "SportsGambler"
+     ],
+     "minutes": 424
     },
     {
      "player": "Joel Schmied",
@@ -595,54 +616,31 @@
      "matches": 8,
      "goals": 0,
      "assists": 1,
-     "reason": "Muscle injury",
+     "reason": "Muscle",
      "news": "Muscle",
-     "expected_return": "2027-01-08",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 3.0,
      "minutes": 482
     },
     {
-     "player": "A. Castro-Montes",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "MID",
-     "matches": 8,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Calf injury",
-     "news": "Calf",
-     "expected_return": "2027-01-08",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 2.5,
-     "minutes": 424
-    },
-    {
-     "player": "Timo Hübers",
+     "player": "Rav van den Berg",
      "bucket": "out",
      "kind": "injured",
      "position": "DEF",
      "matches": 0,
      "goals": 0,
      "assists": 0,
-     "reason": "Knee injury",
-     "news": "Knee injury",
-     "expected_return": null,
-     "market_value_m": 0.8,
+     "reason": "Muscle",
+     "news": "Muscle",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "Transfermarkt"
+      "SportsGambler"
      ]
     },
     {
@@ -672,16 +670,14 @@
      "matches": 5,
      "goals": 0,
      "assists": 2,
-     "reason": "Syndesmotic ligament tear",
+     "reason": "Ankle",
      "news": "Ankle",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 2.0,
      "minutes": 294
     },
     {
@@ -692,17 +688,33 @@
      "matches": 2,
      "goals": 0,
      "assists": 0,
-     "reason": "Hamstring injury",
+     "reason": "Hamstring",
      "news": "Hamstring",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 0.75,
      "minutes": 48
+    },
+    {
+     "player": "Jan Thielmann",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 9,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 390
     },
     {
      "player": "Marvin Schwaebe",
@@ -720,15 +732,50 @@
      "sources": [
       "SportsGambler"
      ]
+    },
+    {
+     "player": "Ragnar Ache",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 8,
+     "goals": 2,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 366
     }
    ],
-   "key_absences": 1,
+   "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0643,
-   "drag_def": 0.1067
+   "drag_att": 0.0377,
+   "drag_def": 0.059
   },
   "Freiburg": {
    "out": [
+    {
+     "player": "Bruno Ogbus",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Muscle",
+     "news": "Muscle",
+     "expected_return": "2027-01-10",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
     {
      "player": "Florent Muslija",
      "bucket": "out",
@@ -737,16 +784,14 @@
      "matches": 0,
      "goals": 0,
      "assists": 0,
-     "reason": "Cruciate ligament tear",
+     "reason": "Cruciate ligame",
      "news": "Cruciate ligame",
      "expected_return": "2027-01-15",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 0.8
+      "SportsGambler"
+     ]
     },
     {
      "player": "Louey Ben Farhat",
@@ -758,7 +803,7 @@
      "assists": 0,
      "reason": "Other",
      "news": "Other",
-     "expected_return": "2026-12-31",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -775,16 +820,14 @@
      "matches": 11,
      "goals": 2,
      "assists": 4,
-     "reason": "Toe injury",
+     "reason": "Foot",
      "news": "Foot",
-     "expected_return": "2026-12-31",
+     "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 30.0,
      "minutes": 902
     },
     {
@@ -820,36 +863,33 @@
      "matches": 10,
      "goals": 0,
      "assists": 0,
-     "reason": "Syndesmotic ligament tear",
+     "reason": "Ankle",
      "news": "Ankle",
-     "expected_return": "2027-03-30",
+     "expected_return": null,
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 4.0,
      "minutes": 762
     },
     {
-     "player": "Daniel Heuer Fernandes",
+     "player": "Kofi Amoako",
      "bucket": "out",
      "kind": "injured",
-     "position": "GK",
-     "matches": 13,
+     "position": "MID",
+     "matches": 5,
      "goals": 0,
      "assists": 0,
-     "reason": "influenza",
-     "news": "influenza",
-     "expected_return": "2026-12-22",
-     "market_value_m": 1.2,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
-     "regular_starter": true,
+     "regular_starter": false,
      "sources": [
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "minutes": 1066
+     "minutes": 120
     },
     {
      "player": "Nicolai Remberg",
@@ -859,16 +899,14 @@
      "matches": 5,
      "goals": 0,
      "assists": 0,
-     "reason": "Cruciate ligament tear",
+     "reason": "Knee",
      "news": "Knee",
-     "expected_return": "2027-06-30",
+     "expected_return": null,
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 9.0,
      "minutes": 410
     }
    ],
@@ -881,37 +919,33 @@
      "matches": 4,
      "goals": 0,
      "assists": 0,
-     "reason": "Tendon tear",
+     "reason": "Thigh",
      "news": "Thigh",
-     "expected_return": "2026-12-31",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 8.0,
-     "minutes": 270
-    },
-    {
-     "player": "Miro Muheim",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 6,
-     "goals": 3,
-     "assists": 1,
-     "reason": "Calf injury",
-     "news": "Calf",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 5.0,
-     "minutes": 434
+     "minutes": 270
+    },
+    {
+     "player": "D. Heuer Fernandes",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "GK",
+     "matches": 13,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Illness",
+     "news": "Illness",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1066
     },
     {
      "player": "Mario Vuskovic",
@@ -921,8 +955,8 @@
      "matches": 4,
      "goals": 0,
      "assists": 0,
-     "reason": "Other",
-     "news": "Other",
+     "reason": "Thigh",
+     "news": "Thigh",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
@@ -930,34 +964,33 @@
       "SportsGambler"
      ],
      "minutes": 328
+    },
+    {
+     "player": "Miro Muheim",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 6,
+     "goals": 3,
+     "assists": 1,
+     "reason": "Calf",
+     "news": "Calf",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 434
     }
    ],
-   "key_absences": 2,
+   "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0177,
-   "drag_def": 0.1312
+   "drag_att": 0.0216,
+   "drag_def": 0.0966
   },
   "Hoffenheim": {
    "out": [
-    {
-     "player": "Nathan De Cat",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "MID",
-     "matches": 2,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Meniscus injury",
-     "news": "Meniscus injury",
-     "expected_return": null,
-     "market_value_m": 25.0,
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 48
-    },
     {
      "player": "Ozan Kabak",
      "bucket": "out",
@@ -995,6 +1028,24 @@
      "minutes": 762
     },
     {
+     "player": "Nathan De Cat",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "MID",
+     "matches": 2,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": "2027-01-10",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 48
+    },
+    {
      "player": "Valentin Gendrey",
      "bucket": "out",
      "kind": "injured",
@@ -1002,16 +1053,14 @@
      "matches": 2,
      "goals": 0,
      "assists": 0,
-     "reason": "Broken fibula",
+     "reason": "Lower leg",
      "news": "Lower leg",
      "expected_return": null,
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 4.0,
      "minutes": 48
     }
    ],
@@ -1024,16 +1073,14 @@
      "matches": 4,
      "goals": 0,
      "assists": 0,
-     "reason": "Meniscus injury",
+     "reason": "Knee",
      "news": "Knee",
      "expected_return": null,
      "chance_this_round": 50,
-     "regular_starter": true,
+     "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 25.0,
      "minutes": 270
     },
     {
@@ -1044,22 +1091,20 @@
      "matches": 6,
      "goals": 0,
      "assists": 0,
-     "reason": "Adductor pain",
+     "reason": "Other",
      "news": "Other",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 3.0,
      "minutes": 376
     }
    ],
-   "key_absences": 3,
-   "doubtful_absences": 1,
-   "drag_att": 0.0289,
+   "key_absences": 2,
+   "doubtful_absences": 0,
+   "drag_att": 0.0274,
    "drag_def": 0.0535
   },
   "Leverkusen": {
@@ -1081,28 +1126,27 @@
       "SportsGambler"
      ],
      "minutes": 844
-    },
-    {
-     "player": "Victor Boniface",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 2,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Ill",
-     "news": "Ill",
-     "expected_return": null,
-     "market_value_m": 5.0,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 48
     }
    ],
    "doubtful": [
+    {
+     "player": "Ibrahim Maza",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 13,
+     "goals": 3,
+     "assists": 5,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1066
+    },
     {
      "player": "Kennet Eichhorn",
      "bucket": "doubtful",
@@ -1115,52 +1159,10 @@
      "news": "Illness",
      "expected_return": null,
      "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 20.0
-    },
-    {
-     "player": "Martin Terrier",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 2,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": null,
-     "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 7.0,
-     "minutes": 48
-    },
-    {
-     "player": "Robert Andrich",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 7,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Calf injury",
-     "news": "Calf",
-     "expected_return": "2026-12-31",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 4.0,
-     "minutes": 226
+      "SportsGambler"
+     ]
     },
     {
      "player": "Luca Erlein",
@@ -1178,34 +1180,51 @@
      "sources": [
       "SportsGambler"
      ]
+    },
+    {
+     "player": "Martin Terrier",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 2,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Hamstring",
+     "news": "Hamstring",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 48
+    },
+    {
+     "player": "Robert Andrich",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 7,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Calf",
+     "news": "Calf",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 226
     }
    ],
    "key_absences": 1,
    "doubtful_absences": 1,
-   "drag_att": 0.0171,
+   "drag_att": 0.0313,
    "drag_def": 0.037
   },
   "M'gladbach": {
    "out": [
-    {
-     "player": "Philipp Sander",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "MID",
-     "matches": 13,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Ill",
-     "news": "Ill",
-     "expected_return": "2026-12-22",
-     "market_value_m": 4.0,
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 1066
-    },
     {
      "player": "Enzo Leopold",
      "bucket": "out",
@@ -1214,35 +1233,32 @@
      "matches": 0,
      "goals": 0,
      "assists": 0,
-     "reason": "Cruciate ligament tear",
+     "reason": "Cruciate ligame",
      "news": "Cruciate ligame",
      "expected_return": "2027-06-01",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 3.5
+      "SportsGambler"
+     ]
     },
     {
-     "player": "Daiki Hashioka",
+     "player": "Fritz Fleck",
      "bucket": "out",
      "kind": "injured",
-     "position": "DEF",
-     "matches": 6,
+     "position": "MID",
+     "matches": 2,
      "goals": 0,
      "assists": 0,
-     "reason": "muscular problems",
-     "news": "muscular problems",
-     "expected_return": null,
-     "market_value_m": 1.5,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "minutes": 376
+     "minutes": 48
     }
    ],
    "doubtful": [
@@ -1254,16 +1270,14 @@
      "matches": 8,
      "goals": 0,
      "assists": 2,
-     "reason": "Broken collarbone",
+     "reason": "Shoulder",
      "news": "Shoulder",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 6.0,
      "minutes": 656
     },
     {
@@ -1284,50 +1298,13 @@
      ]
     }
    ],
-   "key_absences": 1,
+   "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.0351,
-   "drag_def": 0.0387
+   "drag_att": 0.0,
+   "drag_def": 0.018
   },
   "Mainz": {
    "out": [
-    {
-     "player": "Silas",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "MID",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Fitness",
-     "news": "Fitness",
-     "expected_return": null,
-     "market_value_m": 2.0,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
-     ]
-    },
-    {
-     "player": "Dominik Kohr",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 1,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Ill",
-     "news": "Ill",
-     "expected_return": null,
-     "market_value_m": 1.8,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 82
-    },
     {
      "player": "Silas Katompa Mvumpa",
      "bucket": "out",
@@ -1338,7 +1315,7 @@
      "assists": 0,
      "reason": "Foot",
      "news": "Foot",
-     "expected_return": "2027-01-09",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -1348,23 +1325,21 @@
    ],
    "doubtful": [
     {
-     "player": "Kaishu Sano",
+     "player": "Anthony Caci",
      "bucket": "doubtful",
      "kind": "doubtful",
-     "position": "MID",
+     "position": "DEF",
      "matches": 13,
-     "goals": 0,
-     "assists": 2,
-     "reason": "Head injury",
-     "news": "Other",
+     "goals": 4,
+     "assists": 3,
+     "reason": "Illness",
+     "news": "Illness",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 30.0,
      "minutes": 1066
     },
     {
@@ -1375,17 +1350,51 @@
      "matches": 11,
      "goals": 0,
      "assists": 0,
-     "reason": "Hamstring injury",
+     "reason": "Hamstring",
      "news": "Hamstring",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 20.0,
      "minutes": 844
+    },
+    {
+     "player": "Kaishu Sano",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 13,
+     "goals": 0,
+     "assists": 2,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1066
+    },
+    {
+     "player": "Dominik Kohr",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 1,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Illness",
+     "news": "Illness",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 82
     },
     {
      "player": "Silvan Widmer",
@@ -1407,9 +1416,9 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 2,
+   "doubtful_absences": 3,
    "drag_att": 0.0195,
-   "drag_def": 0.0328
+   "drag_def": 0.0583
   },
   "Paderborn": {
    "out": [
@@ -1441,16 +1450,14 @@
      "matches": 12,
      "goals": 0,
      "assists": 2,
-     "reason": "Femoral fracture",
+     "reason": "Other",
      "news": "Other",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 6.0,
      "minutes": 984
     },
     {
@@ -1472,29 +1479,27 @@
      "minutes": 1066
     },
     {
-     "player": "Timur Gayret",
+     "player": "N. Awortwie-Grant",
      "bucket": "doubtful",
      "kind": "doubtful",
-     "position": "MID",
+     "position": "DEF",
      "matches": 0,
      "goals": 0,
      "assists": 0,
-     "reason": "Cruciate ligament tear",
+     "reason": "Knee",
      "news": "Knee",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 0.45
+      "SportsGambler"
+     ]
     },
     {
-     "player": "N. Awortwie-Grant",
+     "player": "Timur Gayret",
      "bucket": "doubtful",
      "kind": "doubtful",
-     "position": "DEF",
+     "position": "MID",
      "matches": 0,
      "goals": 0,
      "assists": 0,
@@ -1516,43 +1521,22 @@
   "RB Leipzig": {
    "out": [
     {
-     "player": "Marc Guiu",
+     "player": "F. Assan Ouedraogo",
      "bucket": "out",
      "kind": "injured",
-     "position": "FWD",
+     "position": "MID",
      "matches": 1,
      "goals": 0,
      "assists": 0,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": "2026-12-31",
+     "reason": "Shoulder",
+     "news": "Shoulder",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 12.0,
-     "minutes": 24
-    },
-    {
-     "player": "Samba Konaté",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 2,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Adductor pain",
-     "news": "Adductor pain",
-     "expected_return": null,
-     "market_value_m": 5.0,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 48
+     "minutes": 82
     },
     {
      "player": "Lukas Klostermann",
@@ -1571,9 +1555,63 @@
       "SportsGambler"
      ],
      "minutes": 82
+    },
+    {
+     "player": "Marc Guiu",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "FWD",
+     "matches": 1,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Hamstring",
+     "news": "Hamstring",
+     "expected_return": null,
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 24
     }
    ],
    "doubtful": [
+    {
+     "player": "Ridle Baku",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 10,
+     "goals": 3,
+     "assists": 0,
+     "reason": "Illness",
+     "news": "Illness",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 646
+    },
+    {
+     "player": "Andrija Maksimovic",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 7,
+     "goals": 1,
+     "assists": 2,
+     "reason": "Illness",
+     "news": "Illness",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 342
+    },
     {
      "player": "Nicolas Seiwald",
      "bucket": "doubtful",
@@ -1582,37 +1620,15 @@
      "matches": 10,
      "goals": 0,
      "assists": 0,
-     "reason": "Calf injury",
+     "reason": "Calf",
      "news": "Calf",
      "expected_return": null,
      "chance_this_round": 50,
-     "regular_starter": true,
+     "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 22.0,
      "minutes": 414
-    },
-    {
-     "player": "F. Assan Ouedraogo",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 1,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Shoulder injury",
-     "news": "Shoulder",
-     "expected_return": "2026-12-25",
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 18.0,
-     "minutes": 82
     },
     {
      "player": "Viggo Gebel",
@@ -1633,89 +1649,30 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 2,
-   "drag_att": 0.0082,
+   "doubtful_absences": 1,
+   "drag_att": 0.0302,
    "drag_def": 0.0
   },
   "Schalke 04": {
-   "out": [
-    {
-     "player": "Robin Gosens",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 11,
-     "goals": 1,
-     "assists": 1,
-     "reason": "Knee problems",
-     "news": "Knee problems",
-     "expected_return": null,
-     "market_value_m": 3.0,
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 786
-    },
-    {
-     "player": "Maximilian Wöber",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 6,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Hamstring injury",
-     "news": "Hamstring injury",
-     "expected_return": "2026-12-31",
-     "market_value_m": 2.0,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 202
-    },
-    {
-     "player": "Emil Højlund",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Achilles tendon surgery",
-     "news": "Achilles tendon surgery",
-     "expected_return": null,
-     "market_value_m": 0.5,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
-     ]
-    }
-   ],
+   "out": [],
    "doubtful": [
     {
-     "player": "Eric Ebimbe",
+     "player": "Dejan Ljubicic",
      "bucket": "doubtful",
      "kind": "doubtful",
      "position": "MID",
      "matches": 10,
      "goals": 0,
      "assists": 0,
-     "reason": "Hamstring injury",
+     "reason": "Other",
      "news": "Other",
      "expected_return": null,
      "chance_this_round": 50,
-     "regular_starter": false,
+     "regular_starter": true,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 3.0,
-     "minutes": 530
+     "minutes": 762
     },
     {
      "player": "Adrian Gantenbein",
@@ -1725,8 +1682,8 @@
      "matches": 5,
      "goals": 1,
      "assists": 1,
-     "reason": "Other",
-     "news": "Other",
+     "reason": "Thigh",
+     "news": "Thigh",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
@@ -1752,6 +1709,24 @@
       "SportsGambler"
      ],
      "minutes": 24
+    },
+    {
+     "player": "Eric Ebimbe",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 10,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 530
     },
     {
      "player": "Johannes Siebeking",
@@ -1786,35 +1761,33 @@
      "sources": [
       "SportsGambler"
      ]
+    },
+    {
+     "player": "Vitalie Becker",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 11,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Illness",
+     "news": "Illness",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 612
     }
    ],
-   "key_absences": 1,
-   "doubtful_absences": 0,
-   "drag_att": 0.0079,
-   "drag_def": 0.0676
+   "key_absences": 0,
+   "doubtful_absences": 1,
+   "drag_att": 0.0193,
+   "drag_def": 0.0337
   },
   "Stuttgart": {
    "out": [
-    {
-     "player": "Jeff Chabot",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 11,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Hamstring injury",
-     "news": "Thigh",
-     "expected_return": "2027-01-08",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 15.0,
-     "minutes": 844
-    },
     {
      "player": "Angelo Stiller",
      "bucket": "out",
@@ -1834,23 +1807,22 @@
      "minutes": 844
     },
     {
-     "player": "Yanik Spalt",
+     "player": "Jeff Chabot",
      "bucket": "out",
      "kind": "injured",
-     "position": "MID",
-     "matches": 4,
-     "goals": 0,
+     "position": "DEF",
+     "matches": 11,
+     "goals": 1,
      "assists": 0,
-     "reason": "Hip flexor problems",
-     "news": "Hip flexor problems",
-     "expected_return": null,
-     "market_value_m": 10.0,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
-     "regular_starter": false,
+     "regular_starter": true,
      "sources": [
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "minutes": 212
+     "minutes": 844
     },
     {
      "player": "Jeremy Arevalo",
@@ -1862,7 +1834,7 @@
      "assists": 0,
      "reason": "Upper back",
      "news": "Upper back",
-     "expected_return": "2027-01-09",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -1879,63 +1851,24 @@
      "matches": 11,
      "goals": 0,
      "assists": 0,
-     "reason": "Foot injury",
+     "reason": "Foot",
      "news": "Foot",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 25.0,
      "minutes": 844
     }
    ],
    "key_absences": 2,
    "doubtful_absences": 1,
-   "drag_att": 0.0448,
+   "drag_att": 0.038,
    "drag_def": 0.068
   },
   "Union Berlin": {
    "out": [
-    {
-     "player": "Felix Uduokhai",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 6,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Hamstring injury",
-     "news": "Hamstring injury",
-     "expected_return": null,
-     "market_value_m": 2.5,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
-     ],
-     "minutes": 492
-    },
-    {
-     "player": "Stanley Nsoki",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Muscle injury",
-     "news": "Muscle injury",
-     "expected_return": null,
-     "market_value_m": 2.0,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
-     ]
-    },
     {
      "player": "Andrik Markgraf",
      "bucket": "out",
@@ -1944,16 +1877,14 @@
      "matches": 0,
      "goals": 0,
      "assists": 0,
-     "reason": "Cruciate ligament tear",
+     "reason": "Knee",
      "news": "Knee",
      "expected_return": "2027-04-02",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 0.3
+      "SportsGambler"
+     ]
     },
     {
      "player": "Derrick Koehn",
@@ -1971,6 +1902,24 @@
      "sources": [
       "SportsGambler"
      ]
+    },
+    {
+     "player": "Felix Uduokhai",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 6,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": "2027-01-10",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 492
     },
     {
      "player": "Stanley N'Soki",
@@ -2005,10 +1954,8 @@
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 1.5,
      "minutes": 820
     },
     {
@@ -2025,10 +1972,8 @@
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 1.8,
      "minutes": 246
     },
     {
@@ -2045,10 +1990,8 @@
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 1.0,
      "minutes": 24
     }
    ],
@@ -2085,33 +2028,13 @@
      "matches": 0,
      "goals": 0,
      "assists": 0,
-     "reason": "Tendon rupture",
+     "reason": "Thigh",
      "news": "Thigh",
-     "expected_return": "2027-01-09",
+     "expected_return": "2027-01-10",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 8.0
-    },
-    {
-     "player": "Moussa Ndiaye",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Groin problems",
-     "news": "Groin problems",
-     "expected_return": null,
-     "market_value_m": 3.0,
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "Transfermarkt"
+      "SportsGambler"
      ]
     },
     {
@@ -2128,10 +2051,25 @@
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
-     ],
-     "market_value_m": 2.0
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "Markus Kolke",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "GK",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2027-01-10",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     }
    ],
    "doubtful": [
@@ -2143,16 +2081,14 @@
      "matches": 12,
      "goals": 0,
      "assists": 0,
-     "reason": "Tendon irritation",
+     "reason": "Foot",
      "news": "Foot",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 5.0,
      "minutes": 984
     },
     {
@@ -2163,16 +2099,14 @@
      "matches": 8,
      "goals": 1,
      "assists": 0,
-     "reason": "Muscle injury",
+     "reason": "Muscle",
      "news": "Muscle",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 2.5,
      "minutes": 366
     },
     {
@@ -2183,16 +2117,14 @@
      "matches": 3,
      "goals": 0,
      "assists": 0,
-     "reason": "Hamstring injury",
+     "reason": "Hamstring",
      "news": "Hamstring",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
-      "SportsGambler",
-      "Transfermarkt"
+      "SportsGambler"
      ],
-     "market_value_m": 2.0,
      "minutes": 72
     },
     {
