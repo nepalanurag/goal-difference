@@ -2,7 +2,7 @@
  "league": "laliga",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-22T20:18:25.316327+00:00",
+ "fetched_at": "2026-12-26T18:43:06.925986+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Alaves": {
@@ -1607,24 +1607,6 @@
      ]
     },
     {
-     "player": "Ander Barrenetxea",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 11,
-     "goals": 2,
-     "assists": 2,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 728
-    },
-    {
      "player": "Job Ochieng",
      "bucket": "out",
      "kind": "injured",
@@ -1661,11 +1643,29 @@
       "SportsGambler"
      ],
      "minutes": 858
+    },
+    {
+     "player": "Ander Barrenetxea",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 11,
+     "goals": 2,
+     "assists": 2,
+     "reason": "Hamstring",
+     "news": "Hamstring",
+     "expected_return": "2027-01-02",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 728
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.0776,
+   "drag_att": 0.0603,
    "drag_def": 0.0
   },
   "Santander": {
@@ -1921,23 +1921,6 @@
   "Valencia": {
    "out": [
     {
-     "player": "Diego Lopez",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Knee",
-     "news": "Knee",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "Hugo Duro",
      "bucket": "out",
      "kind": "suspended",
@@ -1991,6 +1974,23 @@
       "SportsGambler"
      ],
      "minutes": 284
+    },
+    {
+     "player": "Diego Lopez",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": "2027-01-02",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     }
    ],
    "key_absences": 0,

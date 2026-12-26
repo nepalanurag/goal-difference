@@ -2,7 +2,7 @@
  "league": "bundesliga",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-22T20:18:25.384516+00:00",
+ "fetched_at": "2026-12-26T18:43:07.645215+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Augsburg": {
@@ -144,6 +144,24 @@
    ],
    "doubtful": [
     {
+     "player": "Aleksandar Pavlovic",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 12,
+     "goals": 2,
+     "assists": 1,
+     "reason": "Illness",
+     "news": "Illness",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 984
+    },
+    {
      "player": "Ismael Saibari",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -216,8 +234,8 @@
     }
    ],
    "key_absences": 2,
-   "doubtful_absences": 0,
-   "drag_att": 0.0929,
+   "doubtful_absences": 1,
+   "drag_att": 0.1139,
    "drag_def": 0.0687
   },
   "Dortmund": {

@@ -1,4 +1,4 @@
-# Weekly AI forecast memo (2026-12-22)
+# Weekly AI forecast memo (2026-12-26)
 
 > AI-generated. All numbers below come from the fitted models and
 > real fixture results; nothing here was invented by the AI.
@@ -7,18 +7,18 @@
 
 | league | model version | poisson | ML (chosen) | ensemble | baseline |
 | --- | --- | --- | --- | --- | --- |
-| pl | v2026-12-22 | 0.9882 | 0.9755 (ordinal_logit) | 0.9740 | 1.0678 |
-| laliga | v2026-12-22 | 1.0012 | 0.9888 (ordinal_logit) | 0.9883 | 1.0697 |
-| bundesliga | v2026-12-22 | 1.0058 | 1.0008 (ordinal_logit) | 0.9960 | 1.0731 |
-| seriea | v2026-12-22 | 0.9841 | 0.9690 (ordinal_logit) | 0.9697 | 1.0810 |
-| ligue1 | v2026-12-22 | 1.0134 | 1.0015 (ordinal_logit) | 1.0003 | 1.0742 |
+| pl | v2026-12-26 | 0.9880 | 0.9735 (ordinal_logit) | 0.9731 | 1.0677 |
+| laliga | v2026-12-26 | 0.9995 | 0.9873 (ordinal_logit) | 0.9876 | 1.0694 |
+| bundesliga | v2026-12-26 | 1.0060 | 1.0016 (ordinal_logit) | 0.9968 | 1.0729 |
+| seriea | v2026-12-26 | 0.9836 | 0.9702 (ordinal_logit) | 0.9700 | 1.0814 |
+| ligue1 | v2026-12-26 | 1.0134 | 1.0015 (ordinal_logit) | 1.0003 | 1.0742 |
 
 ## 2. Ledger scoring this run
 
 | league | newly scored | logloss poisson | logloss ML | logloss ensemble |
 | --- | --- | --- | --- | --- |
-| pl | 1 | 1.2215 | 1.2803 | 1.2563 |
-| laliga | 1 | 0.7502 | 0.8946 | 0.8402 |
+| pl | 5 | 1.1142 | 1.0658 | 1.0836 |
+| laliga | 0 | n/a | n/a | n/a |
 | bundesliga | 0 | n/a | n/a | n/a |
 | seriea | 0 | n/a | n/a | n/a |
 | ligue1 | 0 | n/a | n/a | n/a |
@@ -29,8 +29,8 @@
 | band | n | mean P(predicted outcome) | hit rate |
 | --- | --- | --- | --- |
 | 0.3-0.4 | 26 | 0.371 | 0.385 |
-| 0.4-0.5 | 36 | 0.447 | 0.528 |
-| 0.5-0.6 | 25 | 0.557 | 0.480 |
+| 0.4-0.5 | 40 | 0.444 | 0.550 |
+| 0.5-0.6 | 26 | 0.558 | 0.462 |
 | 0.6-0.7 | 14 | 0.653 | 0.429 |
 | 0.7-0.8 | 7 | 0.744 | 0.571 |
 | 0.8-0.9 | 2 | 0.824 | 0.500 |
@@ -78,10 +78,10 @@
 
 Evaluates the active model_version cohort (or rolling last 50 matches) against walk-forward ensemble log-loss and closing Shin market odds. Flagged when delta > +0.05 without market explanation.
 
-- pl [rolling_last_50, n=50]: ledger 1.0487 vs walk-forward 0.9740 (delta +0.0747, vs market +0.0047 (n=50)) : ok.
-- laliga [rolling_last_50, n=50]: ledger 0.9470 vs walk-forward 0.9883 (delta -0.0413, vs market +0.0572 (n=49)) : DECAY FLAG.
-- bundesliga [rolling_last_50, n=50]: ledger 1.0242 vs walk-forward 0.9960 (delta +0.0282, vs market +0.0981 (n=50)) : DECAY FLAG.
-- seriea [rolling_last_50, n=50]: ledger 1.0432 vs walk-forward 0.9697 (delta +0.0735, vs market +0.0346 (n=50)) : ok.
+- pl [rolling_last_50, n=50]: ledger 1.0399 vs walk-forward 0.9731 (delta +0.0668, vs market -0.0081 (n=45)) : ok.
+- laliga [rolling_last_50, n=50]: ledger 0.9470 vs walk-forward 0.9876 (delta -0.0406, vs market +0.0572 (n=49)) : DECAY FLAG.
+- bundesliga [rolling_last_50, n=50]: ledger 1.0242 vs walk-forward 0.9968 (delta +0.0274, vs market +0.0981 (n=50)) : DECAY FLAG.
+- seriea [rolling_last_50, n=50]: ledger 1.0432 vs walk-forward 0.9700 (delta +0.0732, vs market +0.0346 (n=50)) : ok.
 - ligue1 [rolling_last_50, n=50]: ledger 1.0239 vs walk-forward 1.0003 (delta +0.0236, vs market +0.0338 (n=50)) : ok.
 
 One or more leagues are flagged. The weekly memo should investigate before the next refresh: check for distribution shift (new season, promoted teams) or stale features.

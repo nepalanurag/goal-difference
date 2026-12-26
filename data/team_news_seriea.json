@@ -2,7 +2,7 @@
  "league": "seriea",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-22T20:18:25.432373+00:00",
+ "fetched_at": "2026-12-26T18:43:08.363070+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Atalanta": {
@@ -240,23 +240,6 @@
   "Cagliari": {
    "out": [
     {
-     "player": "Kingstone Mutandwa",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 1,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Ankle",
-     "news": "Ankle",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "Mattia Felici",
      "bucket": "out",
      "kind": "injured",
@@ -312,6 +295,23 @@
     }
    ],
    "doubtful": [
+    {
+     "player": "Kingstone Mutandwa",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 1,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Ankle",
+     "news": "Ankle",
+     "expected_return": "2027-01-02",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
     {
      "player": "Yerry Mina",
      "bucket": "doubtful",
@@ -658,24 +658,6 @@
   "Inter": {
    "out": [
     {
-     "player": "Andy Diouf",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "MID",
-     "matches": 13,
-     "goals": 0,
-     "assists": 6,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2027-01-03",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 892
-    },
-    {
      "player": "Carlos Augusto",
      "bucket": "out",
      "kind": "injured",
@@ -692,24 +674,6 @@
       "SportsGambler"
      ],
      "minutes": 810
-    },
-    {
-     "player": "Hakan Calhanoglu",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "MID",
-     "matches": 10,
-     "goals": 3,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2027-01-03",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 646
     }
    ],
    "doubtful": [
@@ -729,29 +693,11 @@
      "sources": [
       "SportsGambler"
      ]
-    },
-    {
-     "player": "Piotr Zielinski",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 12,
-     "goals": 2,
-     "assists": 2,
-     "reason": "Foot",
-     "news": "Foot",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 752
     }
    ],
-   "key_absences": 2,
+   "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0977,
+   "drag_att": 0.0153,
    "drag_def": 0.038
   },
   "Juventus": {
@@ -926,24 +872,6 @@
      ]
     },
     {
-     "player": "Alfonso Pedraza",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 13,
-     "goals": 0,
-     "assists": 2,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 544
-    },
-    {
      "player": "Nicolo Rovella",
      "bucket": "out",
      "kind": "suspended",
@@ -980,30 +908,12 @@
       "SportsGambler"
      ],
      "minutes": 598
-    },
-    {
-     "player": "Fisayo Dele-Bashiru",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 11,
-     "goals": 2,
-     "assists": 3,
-     "reason": "Ankle",
-     "news": "Ankle",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 496
     }
    ],
    "key_absences": 2,
    "doubtful_absences": 1,
-   "drag_att": 0.0654,
-   "drag_def": 0.0765
+   "drag_att": 0.0521,
+   "drag_def": 0.054
   },
   "Lecce": {
    "out": [
@@ -1353,23 +1263,6 @@
       "SportsGambler"
      ],
      "minutes": 424
-    },
-    {
-     "player": "Cyril Ngonge",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 4,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
     }
    ],
    "doubtful": [
@@ -1408,6 +1301,23 @@
       "SportsGambler"
      ],
      "minutes": 1066
+    },
+    {
+     "player": "Cyril Ngonge",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 4,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2027-01-02",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     },
     {
      "player": "Giovane Nascimento",
@@ -1500,7 +1410,7 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 2,
-   "drag_att": 0.0755,
+   "drag_att": 0.0713,
    "drag_def": 0.0957
   },
   "Parma": {
@@ -1703,6 +1613,24 @@
   "Sassuolo": {
    "out": [
     {
+     "player": "Domenico Berardi",
+     "bucket": "out",
+     "kind": "suspended",
+     "position": "FWD",
+     "matches": 14,
+     "goals": 2,
+     "assists": 1,
+     "reason": "Yellow cards",
+     "news": "Yellow cards",
+     "expected_return": "2027-01-07",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1032
+    },
+    {
      "player": "Jay Idzes",
      "bucket": "out",
      "kind": "suspended",
@@ -1792,9 +1720,9 @@
      ]
     }
    ],
-   "key_absences": 1,
+   "key_absences": 2,
    "doubtful_absences": 0,
-   "drag_att": 0.0704,
+   "drag_att": 0.1184,
    "drag_def": 0.0
   },
   "Torino": {
@@ -2031,6 +1959,24 @@
   "Venezia": {
    "out": [
     {
+     "player": "Juan Jesus",
+     "bucket": "out",
+     "kind": "suspended",
+     "position": "DEF",
+     "matches": 13,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Yellow cards",
+     "news": "Yellow cards",
+     "expected_return": "2027-01-05",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1008
+    },
+    {
      "player": "Marin Sverko",
      "bucket": "out",
      "kind": "injured",
@@ -2155,10 +2101,10 @@
      ]
     }
    ],
-   "key_absences": 0,
+   "key_absences": 1,
    "doubtful_absences": 1,
    "drag_att": 0.0363,
-   "drag_def": 0.0
+   "drag_def": 0.0426
   }
  }
 }
