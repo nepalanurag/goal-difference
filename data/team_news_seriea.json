@@ -2,7 +2,7 @@
  "league": "seriea",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-26T18:43:08.363070+00:00",
+ "fetched_at": "2026-12-27T18:47:19.824547+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Atalanta": {
@@ -356,24 +356,6 @@
      ]
     },
     {
-     "player": "Jayden Addai",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 5,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2027-01-03",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 178
-    },
-    {
      "player": "Jesus Rodriguez",
      "bucket": "out",
      "kind": "injured",
@@ -392,10 +374,29 @@
      "minutes": 154
     }
    ],
-   "doubtful": [],
+   "doubtful": [
+    {
+     "player": "Jayden Addai",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 5,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2027-01-03",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 178
+    }
+   ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0086,
+   "drag_att": 0.0063,
    "drag_def": 0.0
   },
   "Fiorentina": {
@@ -1880,24 +1881,6 @@
      "minutes": 762
     },
     {
-     "player": "Alessandro Zanoli",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 4,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2027-01-03",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 96
-    },
-    {
      "player": "Jordan Zemura",
      "bucket": "out",
      "kind": "injured",
@@ -1950,11 +1933,30 @@
      ]
     }
    ],
-   "doubtful": [],
+   "doubtful": [
+    {
+     "player": "Alessandro Zanoli",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 4,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": "2027-01-03",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 96
+    }
+   ],
    "key_absences": 2,
    "doubtful_absences": 0,
    "drag_att": 0.1231,
-   "drag_def": 0.0335
+   "drag_def": 0.0314
   },
   "Venezia": {
    "out": [

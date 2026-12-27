@@ -2,7 +2,7 @@
  "league": "ligue1",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-26T18:43:09.074046+00:00",
+ "fetched_at": "2026-12-27T18:47:19.932234+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Angers": {
@@ -337,11 +337,13 @@
      "sources": [
       "SportsGambler"
      ]
-    },
+    }
+   ],
+   "doubtful": [
     {
      "player": "Lionel Mpasi-Nzau",
-     "bucket": "out",
-     "kind": "injured",
+     "bucket": "doubtful",
+     "kind": "doubtful",
      "position": "GK",
      "matches": 3,
      "goals": 0,
@@ -349,14 +351,12 @@
      "reason": "Other",
      "news": "Other",
      "expected_return": "2027-01-03",
-     "chance_this_round": 0,
+     "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
      ]
-    }
-   ],
-   "doubtful": [
+    },
     {
      "player": "Rayan Fofana",
      "bucket": "doubtful",
@@ -397,7 +397,7 @@
    "key_absences": 2,
    "doubtful_absences": 0,
    "drag_att": 0.1091,
-   "drag_def": 0.0205
+   "drag_def": 0.0135
   },
   "Le Mans": {
    "out": [],
@@ -1382,40 +1382,6 @@
   "Strasbourg": {
    "out": [
     {
-     "player": "Deivid Washington",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2027-01-03",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
-     "player": "Hermann Diandaga",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": "2027-01-03",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "Joaquin Panichelli",
      "bucket": "out",
      "kind": "injured",
@@ -1471,6 +1437,23 @@
      "minutes": 738
     },
     {
+     "player": "Deivid Washington",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2027-01-03",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
      "player": "Fabio Balde",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1487,6 +1470,23 @@
       "SportsGambler"
      ],
      "minutes": 154
+    },
+    {
+     "player": "Hermann Diandaga",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2027-01-03",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     },
     {
      "player": "Ismael Doukoure",
