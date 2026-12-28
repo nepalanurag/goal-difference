@@ -2,7 +2,7 @@
  "league": "laliga",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-27T18:47:19.665304+00:00",
+ "fetched_at": "2026-12-28T23:44:27.313106+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Alaves": {
@@ -44,23 +44,6 @@
      "minutes": 1278
     },
     {
-     "player": "Facundo Garces",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Cruciate ligame",
-     "news": "Cruciate ligame",
-     "expected_return": "2027-01-05",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
      "player": "Mikel Rodriguez",
      "bucket": "out",
      "kind": "injured",
@@ -97,6 +80,23 @@
       "SportsGambler"
      ],
      "minutes": 496
+    },
+    {
+     "player": "Facundo Garces",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Cruciate ligame",
+     "news": "Cruciate ligame",
+     "expected_return": "2027-01-05",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     },
     {
      "player": "Hugo Novoa",
@@ -198,6 +198,24 @@
    ],
    "doubtful": [
     {
+     "player": "Aymeric Laporte",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 16,
+     "goals": 2,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1196
+    },
+    {
      "player": "Benat Gerenabarrena",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -205,8 +223,8 @@
      "matches": 14,
      "goals": 1,
      "assists": 0,
-     "reason": "Other",
-     "news": "Other",
+     "reason": "Knee",
+     "news": "Knee",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": true,
@@ -223,8 +241,8 @@
      "matches": 9,
      "goals": 0,
      "assists": 0,
-     "reason": "Other",
-     "news": "Other",
+     "reason": "Knee",
+     "news": "Knee",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,
@@ -270,9 +288,9 @@
     }
    ],
    "key_absences": 2,
-   "doubtful_absences": 1,
+   "doubtful_absences": 2,
    "drag_att": 0.1051,
-   "drag_def": 0.0649
+   "drag_def": 0.0896
   },
   "Ath Madrid": {
    "out": [
@@ -1121,8 +1139,7 @@
      "regular_starter": false,
      "sources": [
       "SportsGambler"
-     ],
-     "minutes": 434
+     ]
     },
     {
      "player": "Noe Carrillo",
@@ -1158,8 +1175,7 @@
      "regular_starter": false,
      "sources": [
       "SportsGambler"
-     ],
-     "minutes": 786
+     ]
     },
     {
      "player": "Zakaria Eddahchouri",
@@ -1176,14 +1192,13 @@
      "regular_starter": false,
      "sources": [
       "SportsGambler"
-     ],
-     "minutes": 120
+     ]
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.0149,
-   "drag_def": 0.0181
+   "drag_att": 0.0143,
+   "drag_def": 0.01
   },
   "Levante": {
    "out": [

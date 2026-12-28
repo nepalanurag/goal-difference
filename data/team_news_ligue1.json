@@ -2,7 +2,7 @@
  "league": "ligue1",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-27T18:47:19.932234+00:00",
+ "fetched_at": "2026-12-28T23:44:27.458164+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Angers": {
@@ -1397,24 +1397,6 @@
      "sources": [
       "SportsGambler"
      ]
-    },
-    {
-     "player": "Soumaila Coulibaly",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 12,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2027-01-05",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 810
     }
    ],
    "doubtful": [
@@ -1505,12 +1487,30 @@
       "SportsGambler"
      ],
      "minutes": 574
+    },
+    {
+     "player": "Soumaila Coulibaly",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 12,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Muscle",
+     "news": "Muscle",
+     "expected_return": "2027-01-05",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 810
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
    "drag_att": 0.0025,
-   "drag_def": 0.0798
+   "drag_def": 0.0577
   },
   "Toulouse": {
    "out": [
@@ -1572,8 +1572,8 @@
    ],
    "key_absences": 1,
    "doubtful_absences": 1,
-   "drag_att": 0.0299,
-   "drag_def": 0.0558
+   "drag_att": 0.0319,
+   "drag_def": 0.0581
   },
   "Troyes": {
    "out": [],

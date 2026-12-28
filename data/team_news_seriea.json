@@ -2,29 +2,11 @@
  "league": "seriea",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-27T18:47:19.824547+00:00",
+ "fetched_at": "2026-12-28T23:44:27.409340+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Atalanta": {
    "out": [
-    {
-     "player": "Marco Carnesecchi",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "GK",
-     "matches": 11,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Knee",
-     "news": "Knee",
-     "expected_return": "2027-01-05",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 902
-    },
     {
      "player": "Honest Ahanor",
      "bucket": "out",
@@ -62,6 +44,24 @@
    ],
    "doubtful": [
     {
+     "player": "Marco Carnesecchi",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "GK",
+     "matches": 11,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": "2027-01-05",
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 902
+    },
+    {
      "player": "Giacomo Raspadori",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -80,10 +80,10 @@
      "minutes": 236
     }
    ],
-   "key_absences": 1,
-   "doubtful_absences": 0,
+   "key_absences": 0,
+   "doubtful_absences": 1,
    "drag_att": 0.0053,
-   "drag_def": 0.0504
+   "drag_def": 0.0252
   },
   "Bologna": {
    "out": [
@@ -470,11 +470,13 @@
       "SportsGambler"
      ],
      "minutes": 598
-    },
+    }
+   ],
+   "doubtful": [
     {
      "player": "Marin Pongracic",
-     "bucket": "out",
-     "kind": "injured",
+     "bucket": "doubtful",
+     "kind": "doubtful",
      "position": "DEF",
      "matches": 5,
      "goals": 1,
@@ -482,15 +484,13 @@
      "reason": "Thigh",
      "news": "Thigh",
      "expected_return": "2027-01-05",
-     "chance_this_round": 0,
+     "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
      ],
      "minutes": 294
-    }
-   ],
-   "doubtful": [
+    },
     {
      "player": "Moise Kean",
      "bucket": "doubtful",
@@ -546,7 +546,7 @@
    "key_absences": 0,
    "doubtful_absences": 0,
    "drag_att": 0.0875,
-   "drag_def": 0.0386
+   "drag_def": 0.0322
   },
   "Frosinone": {
    "out": [
@@ -1480,24 +1480,6 @@
   "Roma": {
    "out": [
     {
-     "player": "Gianluca Mancini",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 11,
-     "goals": 0,
-     "assists": 2,
-     "reason": "Ankle",
-     "news": "Ankle",
-     "expected_return": "2027-01-05",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 844
-    },
-    {
      "player": "Wesley",
      "bucket": "out",
      "kind": "suspended",
@@ -1553,6 +1535,24 @@
    ],
    "doubtful": [
     {
+     "player": "Gianluca Mancini",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 11,
+     "goals": 0,
+     "assists": 2,
+     "reason": "Ankle",
+     "news": "Ankle",
+     "expected_return": "2027-01-05",
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 844
+    },
+    {
      "player": "Artem Dovbyk",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -1606,10 +1606,10 @@
      "minutes": 410
     }
    ],
-   "key_absences": 2,
-   "doubtful_absences": 0,
+   "key_absences": 1,
+   "doubtful_absences": 1,
    "drag_att": 0.0068,
-   "drag_def": 0.1145
+   "drag_def": 0.0942
   },
   "Sassuolo": {
    "out": [
@@ -1648,6 +1648,23 @@
       "SportsGambler"
      ],
      "minutes": 820
+    },
+    {
+     "player": "Filippo Missori",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Cruciate ligame",
+     "news": "Cruciate ligame",
+     "expected_return": "2027-06-30",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     },
     {
      "player": "Ismael Kone",
