@@ -2,7 +2,7 @@
  "league": "seriea",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-29T21:07:58.722329+00:00",
+ "fetched_at": "2026-12-30T20:38:30.103405+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Atalanta": {
@@ -657,11 +657,12 @@
    "drag_def": 0.0
   },
   "Inter": {
-   "out": [
+   "out": [],
+   "doubtful": [
     {
      "player": "Carlos Augusto",
-     "bucket": "out",
-     "kind": "injured",
+     "bucket": "doubtful",
+     "kind": "doubtful",
      "position": "DEF",
      "matches": 12,
      "goals": 2,
@@ -669,15 +670,13 @@
      "reason": "Calf",
      "news": "Calf",
      "expected_return": "2027-01-06",
-     "chance_this_round": 0,
+     "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
       "SportsGambler"
      ],
      "minutes": 810
-    }
-   ],
-   "doubtful": [
+    },
     {
      "player": "Ebenezer Akinsanmiro",
      "bucket": "doubtful",
@@ -696,10 +695,10 @@
      ]
     }
    ],
-   "key_absences": 1,
-   "doubtful_absences": 0,
+   "key_absences": 0,
+   "doubtful_absences": 1,
    "drag_att": 0.0153,
-   "drag_def": 0.038
+   "drag_def": 0.019
   },
   "Juventus": {
    "out": [
