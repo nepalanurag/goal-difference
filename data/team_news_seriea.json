@@ -2,7 +2,7 @@
  "league": "seriea",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-30T20:38:30.103405+00:00",
+ "fetched_at": "2026-12-31T20:51:36.349626+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Atalanta": {
@@ -650,14 +650,52 @@
      "minutes": 592
     }
    ],
-   "doubtful": [],
+   "doubtful": [
+    {
+     "player": "Junior Messias",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 16,
+     "goals": 3,
+     "assists": 1,
+     "reason": "Calf",
+     "news": "Calf",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1022
+    }
+   ],
    "key_absences": 0,
-   "doubtful_absences": 0,
-   "drag_att": 0.0424,
+   "doubtful_absences": 1,
+   "drag_att": 0.0705,
    "drag_def": 0.0
   },
   "Inter": {
-   "out": [],
+   "out": [
+    {
+     "player": "Federico Dimarco",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 16,
+     "goals": 0,
+     "assists": 5,
+     "reason": "Thigh",
+     "news": "Thigh",
+     "expected_return": "2027-01-09",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1138
+    }
+   ],
    "doubtful": [
     {
      "player": "Carlos Augusto",
@@ -695,10 +733,10 @@
      ]
     }
    ],
-   "key_absences": 0,
+   "key_absences": 1,
    "doubtful_absences": 1,
    "drag_att": 0.0153,
-   "drag_def": 0.019
+   "drag_def": 0.0724
   },
   "Juventus": {
    "out": [
@@ -828,7 +866,7 @@
      "assists": 2,
      "reason": "Yellow cards",
      "news": "Yellow cards",
-     "expected_return": null,
+     "expected_return": "2027-01-02",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
@@ -1825,8 +1863,8 @@
      "matches": 8,
      "goals": 0,
      "assists": 0,
-     "reason": "Other",
-     "news": "Other",
+     "reason": "Muscle",
+     "news": "Muscle",
      "expected_return": null,
      "chance_this_round": 50,
      "regular_starter": false,

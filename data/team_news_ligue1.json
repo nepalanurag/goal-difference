@@ -2,7 +2,7 @@
  "league": "ligue1",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-30T20:38:31.043198+00:00",
+ "fetched_at": "2026-12-31T20:51:36.424762+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Angers": {
@@ -143,6 +143,24 @@
    ],
    "doubtful": [
     {
+     "player": "Danny Namaso",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "FWD",
+     "matches": 11,
+     "goals": 3,
+     "assists": 2,
+     "reason": "Ankle",
+     "news": "Ankle",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 844
+    },
+    {
      "player": "Lamine Sy",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -179,8 +197,8 @@
     }
    ],
    "key_absences": 1,
-   "doubtful_absences": 1,
-   "drag_att": 0.0,
+   "doubtful_absences": 2,
+   "drag_att": 0.0348,
    "drag_def": 0.0622
   },
   "Brest": {
@@ -403,6 +421,24 @@
    "out": [],
    "doubtful": [
     {
+     "player": "Harold Voyer",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 10,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Foot",
+     "news": "Foot",
+     "expected_return": null,
+     "chance_this_round": 50,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 820
+    },
+    {
      "player": "Djibril Sidibe",
      "bucket": "doubtful",
      "kind": "doubtful",
@@ -422,9 +458,9 @@
     }
    ],
    "key_absences": 0,
-   "doubtful_absences": 0,
+   "doubtful_absences": 1,
    "drag_att": 0.0,
-   "drag_def": 0.0074
+   "drag_def": 0.028
   },
   "Lens": {
    "out": [
