@@ -2,7 +2,7 @@
  "league": "bundesliga",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-31T20:51:36.237344+00:00",
+ "fetched_at": "2027-01-02T19:18:22.143525+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Augsburg": {
@@ -1324,6 +1324,24 @@
   "Mainz": {
    "out": [
     {
+     "player": "Benedict Hollerbach",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "FWD",
+     "matches": 10,
+     "goals": 2,
+     "assists": 1,
+     "reason": "Foot",
+     "news": "Foot",
+     "expected_return": "2027-07-01",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 240
+    },
+    {
      "player": "Silas Katompa Mvumpa",
      "bucket": "out",
      "kind": "injured",
@@ -1435,7 +1453,7 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 3,
-   "drag_att": 0.0195,
+   "drag_att": 0.0392,
    "drag_def": 0.0583
   },
   "Paderborn": {
@@ -1991,8 +2009,7 @@
      "regular_starter": false,
      "sources": [
       "SportsGambler"
-     ],
-     "minutes": 246
+     ]
     },
     {
      "player": "Robert Skov",
@@ -2015,7 +2032,7 @@
    ],
    "key_absences": 0,
    "doubtful_absences": 1,
-   "drag_att": 0.0272,
+   "drag_att": 0.0279,
    "drag_def": 0.0586
   },
   "Werder Bremen": {

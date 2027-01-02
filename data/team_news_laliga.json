@@ -2,7 +2,7 @@
  "league": "laliga",
  "source": "SportsGambler",
  "season_label": "2026/27",
- "fetched_at": "2026-12-31T20:51:36.125340+00:00",
+ "fetched_at": "2027-01-02T19:18:22.013734+00:00",
  "notes": "Multi-source player availability combining SportsGambler (injured, suspended, doubtful), Transfermarkt (€M valuation and return dates), and FPL for Premier League.",
  "teams": {
   "Alaves": {
@@ -44,6 +44,41 @@
      "minutes": 1278
     },
     {
+     "player": "Facundo Garces",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Cruciate ligame",
+     "news": "Cruciate ligame",
+     "expected_return": "2027-05-01",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "Hugo Novoa",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 4,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Knee",
+     "news": "Knee",
+     "expected_return": "2027-02-16",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 96
+    },
+    {
      "player": "Mikel Rodriguez",
      "bucket": "out",
      "kind": "injured",
@@ -53,7 +88,7 @@
      "assists": 0,
      "reason": "Cruciate ligame",
      "news": "Cruciate ligame",
-     "expected_return": "2027-04-04",
+     "expected_return": "2027-05-01",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -80,50 +115,33 @@
       "SportsGambler"
      ],
      "minutes": 496
-    },
-    {
-     "player": "Facundo Garces",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Cruciate ligame",
-     "news": "Cruciate ligame",
-     "expected_return": "2027-01-05",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
-     "player": "Hugo Novoa",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 4,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Knee",
-     "news": "Knee",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 96
     }
    ],
    "key_absences": 1,
    "doubtful_absences": 0,
    "drag_att": 0.0478,
-   "drag_def": 0.0607
+   "drag_def": 0.0625
   },
   "Ath Bilbao": {
    "out": [
+    {
+     "player": "Alex Berenguer",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "FWD",
+     "matches": 16,
+     "goals": 6,
+     "assists": 6,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2027-01-30",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1080
+    },
     {
      "player": "Benat Gerenabarrena",
      "bucket": "out",
@@ -134,7 +152,7 @@
      "assists": 0,
      "reason": "Knee",
      "news": "Knee",
-     "expected_return": "2027-01-09",
+     "expected_return": "2027-03-06",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
@@ -206,31 +224,13 @@
      "assists": 0,
      "reason": "Cruciate ligame",
      "news": "Cruciate ligame",
-     "expected_return": "2027-06-19",
+     "expected_return": "2027-06-30",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
      ],
      "minutes": 236
-    },
-    {
-     "player": "I. Ruiz de",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "MID",
-     "matches": 14,
-     "goals": 1,
-     "assists": 1,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2027-01-09",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 974
     },
     {
      "player": "Unai Eguiluz",
@@ -242,7 +242,7 @@
      "assists": 0,
      "reason": "Knee",
      "news": "Knee",
-     "expected_return": "2027-01-16",
+     "expected_return": "2027-03-06",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -261,13 +261,31 @@
      "assists": 0,
      "reason": "Knee",
      "news": "Knee",
-     "expected_return": null,
+     "expected_return": "2027-01-03",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
       "SportsGambler"
      ],
      "minutes": 1196
+    },
+    {
+     "player": "I. Ruiz de",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "MID",
+     "matches": 14,
+     "goals": 1,
+     "assists": 1,
+     "reason": "Muscle",
+     "news": "Muscle",
+     "expected_return": "2027-01-09",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 974
     },
     {
      "player": "Yeray Alvarez",
@@ -279,7 +297,7 @@
      "assists": 1,
      "reason": "Calf",
      "news": "Calf",
-     "expected_return": null,
+     "expected_return": "2027-01-03",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -287,31 +305,13 @@
      ]
     }
    ],
-   "key_absences": 3,
+   "key_absences": 4,
    "doubtful_absences": 1,
-   "drag_att": 0.1401,
+   "drag_att": 0.2,
    "drag_def": 0.0896
   },
   "Ath Madrid": {
    "out": [
-    {
-     "player": "Ademola Lookman",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 11,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Calf",
-     "news": "Calf",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 786
-    },
     {
      "player": "Alejandro Baena",
      "bucket": "out",
@@ -329,23 +329,6 @@
       "SportsGambler"
      ],
      "minutes": 1080
-    },
-    {
-     "player": "Alexander Soerloth",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 5,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2027-01-09",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
     },
     {
      "player": "Jose Gimenez",
@@ -387,7 +370,7 @@
      "bucket": "out",
      "kind": "suspended",
      "position": "DEF",
-     "matches": 12,
+     "matches": 13,
      "goals": 1,
      "assists": 0,
      "reason": "Yellow cards",
@@ -399,67 +382,30 @@
       "SportsGambler"
      ],
      "minutes": 636
-    }
-   ],
-   "doubtful": [
-    {
-     "player": "David Hancko",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 18,
-     "goals": 1,
-     "assists": 2,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 1360
-    },
-    {
-     "player": "Julian Alvarez",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 12,
-     "goals": 2,
-     "assists": 6,
-     "reason": "Foot",
-     "news": "Foot",
-     "expected_return": "2027-01-03",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 636
     },
     {
      "player": "Thomas Lemar",
-     "bucket": "doubtful",
-     "kind": "doubtful",
+     "bucket": "out",
+     "kind": "injured",
      "position": "MID",
      "matches": 10,
      "goals": 1,
      "assists": 0,
      "reason": "Hamstring",
      "news": "Hamstring",
-     "expected_return": null,
-     "chance_this_round": 50,
+     "expected_return": "2027-01-16",
+     "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
      ]
     }
    ],
-   "key_absences": 1,
-   "doubtful_absences": 1,
-   "drag_att": 0.137,
-   "drag_def": 0.0945
+   "doubtful": [],
+   "key_absences": 0,
+   "doubtful_absences": 0,
+   "drag_att": 0.0975,
+   "drag_def": 0.0682
   },
   "Barcelona": {
    "out": [
@@ -482,42 +428,6 @@
      "minutes": 1220
     },
     {
-     "player": "Lamine Yamal",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 15,
-     "goals": 12,
-     "assists": 11,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 1230
-    },
-    {
-     "player": "Andreas Christensen",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 9,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2027-01-09",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 448
-    },
-    {
      "player": "Frenkie de Jong",
      "bucket": "out",
      "kind": "injured",
@@ -527,31 +437,13 @@
      "assists": 0,
      "reason": "Calf",
      "news": "Calf",
-     "expected_return": "2027-01-16",
+     "expected_return": "2027-01-09",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
      ],
      "minutes": 294
-    },
-    {
-     "player": "Hamza Abdelkarim",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 2,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Muscle",
-     "news": "Muscle",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 48
     },
     {
      "player": "Roony Bardghji",
@@ -589,12 +481,30 @@
       "SportsGambler"
      ],
      "minutes": 1394
+    },
+    {
+     "player": "Andreas Christensen",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 9,
+     "goals": 0,
+     "assists": 1,
+     "reason": "Muscle",
+     "news": "Muscle",
+     "expected_return": "2027-01-09",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 448
     }
    ],
-   "key_absences": 2,
+   "key_absences": 1,
    "doubtful_absences": 1,
-   "drag_att": 0.0732,
-   "drag_def": 0.098
+   "drag_att": 0.0069,
+   "drag_def": 0.0893
   },
   "Betis": {
    "out": [
@@ -626,13 +536,31 @@
      "assists": 2,
      "reason": "Muscle",
      "news": "Muscle",
-     "expected_return": "2027-01-16",
+     "expected_return": "2027-01-04",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
      ],
      "minutes": 332
+    },
+    {
+     "player": "Valentin Gomez",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 5,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Low back",
+     "news": "Low back",
+     "expected_return": "2027-01-16",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 352
     }
    ],
    "doubtful": [
@@ -646,7 +574,7 @@
      "assists": 2,
      "reason": "Other",
      "news": "Other",
-     "expected_return": null,
+     "expected_return": "2027-01-04",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -664,7 +592,7 @@
      "assists": 3,
      "reason": "Other",
      "news": "Other",
-     "expected_return": null,
+     "expected_return": "2027-01-04",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -682,37 +610,19 @@
      "assists": 1,
      "reason": "Knee",
      "news": "Knee",
-     "expected_return": null,
+     "expected_return": "2027-01-04",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
      ],
      "minutes": 130
-    },
-    {
-     "player": "Valentin Gomez",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 5,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Low back",
-     "news": "Low back",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 352
     }
    ],
    "key_absences": 1,
    "doubtful_absences": 2,
    "drag_att": 0.0735,
-   "drag_def": 0.0311
+   "drag_def": 0.0385
   },
   "Celta": {
    "out": [
@@ -735,6 +645,42 @@
      "minutes": 540
     },
     {
+     "player": "Borja Iglesias",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "FWD",
+     "matches": 4,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Muscle",
+     "news": "Muscle",
+     "expected_return": "2027-01-03",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 96
+    },
+    {
+     "player": "Carl Starfelt",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 4,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Hamstring",
+     "news": "Hamstring",
+     "expected_return": "2027-01-16",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 270
+    },
+    {
      "player": "Carlos Dotor",
      "bucket": "out",
      "kind": "injured",
@@ -744,7 +690,7 @@
      "assists": 0,
      "reason": "Muscle",
      "news": "Muscle",
-     "expected_return": "2027-01-02",
+     "expected_return": "2027-01-03",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -761,7 +707,7 @@
      "assists": 1,
      "reason": "Hamstring",
      "news": "Hamstring",
-     "expected_return": "2027-01-02",
+     "expected_return": "2027-01-03",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -796,7 +742,7 @@
      "assists": 0,
      "reason": "Hamstring",
      "news": "Hamstring",
-     "expected_return": "2027-01-02",
+     "expected_return": "2027-01-03",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -823,48 +769,12 @@
       "SportsGambler"
      ],
      "minutes": 492
-    },
-    {
-     "player": "Borja Iglesias",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 4,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 96
-    },
-    {
-     "player": "Carl Starfelt",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 4,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 270
     }
    ],
    "key_absences": 0,
    "doubtful_absences": 0,
-   "drag_att": 0.084,
-   "drag_def": 0.0782
+   "drag_att": 0.0853,
+   "drag_def": 0.0841
   },
   "Elche": {
    "out": [
@@ -898,7 +808,7 @@
      "assists": 0,
      "reason": "Knee",
      "news": "Knee",
-     "expected_return": null,
+     "expected_return": "2027-01-03",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -914,6 +824,24 @@
   "Espanyol": {
    "out": [
     {
+     "player": "Edu Exposito",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "MID",
+     "matches": 16,
+     "goals": 1,
+     "assists": 0,
+     "reason": "Shoulder",
+     "news": "Shoulder",
+     "expected_return": "2027-01-30",
+     "chance_this_round": 0,
+     "regular_starter": true,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 1196
+    },
+    {
      "player": "Alex Calatrava",
      "bucket": "out",
      "kind": "injured",
@@ -924,6 +852,23 @@
      "reason": "Knee",
      "news": "Knee",
      "expected_return": "2027-08-07",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "Jose Salinas",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 12,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Head",
+     "news": "Head",
+     "expected_return": "2027-01-16",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -949,64 +894,11 @@
      "minutes": 718
     }
    ],
-   "doubtful": [
-    {
-     "player": "Edu Exposito",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 16,
-     "goals": 1,
-     "assists": 0,
-     "reason": "Shoulder",
-     "news": "Shoulder",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 1196
-    },
-    {
-     "player": "Jose Salinas",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 12,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
-     "player": "Kike Garcia",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": "2027-01-03",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
-   "key_absences": 0,
-   "doubtful_absences": 1,
-   "drag_att": 0.0676,
-   "drag_def": 0.0204
+   "doubtful": [],
+   "key_absences": 1,
+   "doubtful_absences": 0,
+   "drag_att": 0.087,
+   "drag_def": 0.0408
   },
   "Getafe": {
    "out": [
@@ -1038,7 +930,7 @@
      "assists": 2,
      "reason": "Yellow cards",
      "news": "Yellow cards",
-     "expected_return": null,
+     "expected_return": "2027-01-03",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
@@ -1109,7 +1001,7 @@
      "assists": 0,
      "reason": "Muscle",
      "news": "Muscle",
-     "expected_return": "2027-01-03",
+     "expected_return": null,
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -1128,7 +1020,7 @@
      "assists": 0,
      "reason": "Groin",
      "news": "Groin",
-     "expected_return": null,
+     "expected_return": "2027-01-03",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -1171,7 +1063,7 @@
      "assists": 0,
      "reason": "Thigh",
      "news": "Thigh",
-     "expected_return": "2027-01-02",
+     "expected_return": "2027-01-03",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -1190,7 +1082,25 @@
      "assists": 0,
      "reason": "Other",
      "news": "Other",
-     "expected_return": null,
+     "expected_return": "2027-01-03",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 786
+    },
+    {
+     "player": "Ximo Navarro",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 11,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Muscle",
+     "news": "Muscle",
+     "expected_return": "2027-01-03",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -1208,7 +1118,7 @@
      "assists": 0,
      "reason": "Hamstring",
      "news": "Hamstring",
-     "expected_return": "2027-01-03",
+     "expected_return": "2027-01-09",
      "chance_this_round": 50,
      "regular_starter": false,
      "sources": [
@@ -1220,7 +1130,7 @@
    "key_absences": 0,
    "doubtful_absences": 0,
    "drag_att": 0.0149,
-   "drag_def": 0.0181
+   "drag_def": 0.0345
   },
   "Levante": {
    "out": [
@@ -1243,48 +1153,11 @@
      "minutes": 1080
     }
    ],
-   "doubtful": [
-    {
-     "player": "Jeremy Toljan",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 12,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": "2027-01-03",
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 694
-    },
-    {
-     "player": "Oriol Rey",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "DEF",
-     "matches": 13,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 834
-    }
-   ],
+   "doubtful": [],
    "key_absences": 1,
    "doubtful_absences": 0,
    "drag_att": 0.0,
-   "drag_def": 0.074
+   "drag_def": 0.0434
   },
   "Malaga": {
    "out": [
@@ -1305,6 +1178,41 @@
       "SportsGambler"
      ],
      "minutes": 916
+    },
+    {
+     "player": "Aaron Ochoa",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "MID",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2027-01-16",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
+    },
+    {
+     "player": "Dani Lorenzo",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "MID",
+     "matches": 15,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Calf",
+     "news": "Calf",
+     "expected_return": "2027-01-16",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 998
     },
     {
      "player": "Julen Lobete",
@@ -1334,7 +1242,7 @@
      "assists": 1,
      "reason": "Hamstring",
      "news": "Hamstring",
-     "expected_return": "2027-02-13",
+     "expected_return": "2027-02-09",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -1343,41 +1251,6 @@
     }
    ],
    "doubtful": [
-    {
-     "player": "Aaron Ochoa",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
-     "player": "Dani Lorenzo",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 15,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Calf",
-     "news": "Calf",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 998
-    },
     {
      "player": "Ramon Enriquez",
      "bucket": "doubtful",
@@ -1399,7 +1272,7 @@
    ],
    "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0245,
+   "drag_att": 0.0377,
    "drag_def": 0.0802
   },
   "Osasuna": {
@@ -1421,24 +1294,6 @@
       "SportsGambler"
      ],
      "minutes": 1336
-    },
-    {
-     "player": "Aitor Fernandez",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "GK",
-     "matches": 6,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Calf",
-     "news": "Calf",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 492
     },
     {
      "player": "Flavien Boyomo",
@@ -1481,52 +1336,16 @@
    "key_absences": 1,
    "doubtful_absences": 0,
    "drag_att": 0.0569,
-   "drag_def": 0.07
+   "drag_def": 0.0428
   },
   "Rayo Vallecano": {
    "out": [
-    {
-     "player": "Florian Lejeune",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 16,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Hamstring",
-     "news": "Hamstring",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 1312
-    },
-    {
-     "player": "Pedro Diaz",
-     "bucket": "out",
-     "kind": "suspended",
-     "position": "MID",
-     "matches": 16,
-     "goals": 0,
-     "assists": 0,
-     "reason": "2nd yellow (Red)",
-     "news": "2nd yellow (Red)",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 882
-    },
     {
      "player": "Unai Lopez",
      "bucket": "out",
      "kind": "suspended",
      "position": "MID",
-     "matches": 16,
+     "matches": 17,
      "goals": 1,
      "assists": 3,
      "reason": "Yellow cards",
@@ -1573,13 +1392,30 @@
      "sources": [
       "SportsGambler"
      ]
+    },
+    {
+     "player": "Raul de Tomas",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "FWD",
+     "matches": 0,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": null,
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ]
     }
    ],
    "doubtful": [],
-   "key_absences": 3,
+   "key_absences": 1,
    "doubtful_absences": 0,
-   "drag_att": 0.0758,
-   "drag_def": 0.0527
+   "drag_att": 0.0545,
+   "drag_def": 0.0
   },
   "Real Madrid": {
    "out": [
@@ -1620,6 +1456,24 @@
      "minutes": 1394
     },
     {
+     "player": "Endrick",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "FWD",
+     "matches": 7,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Foot",
+     "news": "Foot",
+     "expected_return": "2027-04-03",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 226
+    },
+    {
      "player": "Raul Asencio",
      "bucket": "out",
      "kind": "injured",
@@ -1654,99 +1508,45 @@
      ]
     }
    ],
-   "doubtful": [],
+   "doubtful": [
+    {
+     "player": "T. Alexander-Arnold",
+     "bucket": "doubtful",
+     "kind": "doubtful",
+     "position": "DEF",
+     "matches": 9,
+     "goals": 0,
+     "assists": 1,
+     "reason": "Other",
+     "news": "Other",
+     "expected_return": "2027-01-03",
+     "chance_this_round": 50,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 506
+    }
+   ],
    "key_absences": 2,
    "doubtful_absences": 0,
-   "drag_att": 0.0,
-   "drag_def": 0.1094
+   "drag_att": 0.0051,
+   "drag_def": 0.1189
   },
   "Real Sociedad": {
    "out": [
     {
-     "player": "Alvaro Odriozola",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "DEF",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Cruciate ligame",
-     "news": "Cruciate ligame",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    },
-    {
-     "player": "Job Ochieng",
-     "bucket": "out",
-     "kind": "injured",
-     "position": "FWD",
-     "matches": 11,
-     "goals": 1,
-     "assists": 3,
-     "reason": "Ankle",
-     "news": "Ankle",
-     "expected_return": "2027-01-09",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 554
-    }
-   ],
-   "doubtful": [
-    {
-     "player": "Carlos Soler",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 15,
-     "goals": 2,
-     "assists": 3,
-     "reason": "Other",
-     "news": "Other",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 1114
-    },
-    {
-     "player": "Jon Gorrotxategi",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "MID",
-     "matches": 14,
-     "goals": 0,
-     "assists": 1,
-     "reason": "Head",
-     "news": "Head",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 858
-    },
-    {
      "player": "Ander Barrenetxea",
-     "bucket": "doubtful",
-     "kind": "doubtful",
+     "bucket": "out",
+     "kind": "injured",
      "position": "FWD",
      "matches": 11,
      "goals": 2,
      "assists": 2,
      "reason": "Hamstring",
      "news": "Hamstring",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 50,
+     "expected_return": "2027-04-01",
+     "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
@@ -1754,9 +1554,10 @@
      "minutes": 728
     }
    ],
+   "doubtful": [],
    "key_absences": 0,
-   "doubtful_absences": 2,
-   "drag_att": 0.0845,
+   "doubtful_absences": 0,
+   "drag_att": 0.0346,
    "drag_def": 0.0
   },
   "Santander": {
@@ -1807,7 +1608,7 @@
      "assists": 1,
      "reason": "Ankle",
      "news": "Ankle",
-     "expected_return": "2027-01-02",
+     "expected_return": "2027-01-03",
      "chance_this_round": 0,
      "regular_starter": true,
      "sources": [
@@ -1825,7 +1626,7 @@
      "assists": 0,
      "reason": "Hamstring",
      "news": "Hamstring",
-     "expected_return": "2027-01-02",
+     "expected_return": "2027-01-09",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -1843,7 +1644,7 @@
      "assists": 0,
      "reason": "Muscle",
      "news": "Muscle",
-     "expected_return": "2027-01-02",
+     "expected_return": "2027-01-03",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -1861,7 +1662,7 @@
      "assists": 0,
      "reason": "Hamstring",
      "news": "Hamstring",
-     "expected_return": "2027-01-02",
+     "expected_return": null,
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -1977,7 +1778,7 @@
      "assists": 0,
      "reason": "Shoulder",
      "news": "Shoulder",
-     "expected_return": "2027-01-02",
+     "expected_return": "2027-01-03",
      "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
@@ -2013,72 +1814,17 @@
   "Valencia": {
    "out": [
     {
-     "player": "Hugo Duro",
-     "bucket": "out",
-     "kind": "suspended",
-     "position": "FWD",
-     "matches": 14,
-     "goals": 1,
-     "assists": 1,
-     "reason": "Red card (direct)",
-     "news": "Red card (direct)",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 626
-    },
-    {
-     "player": "Sergi Canos",
+     "player": "Aliou Dieng",
      "bucket": "out",
      "kind": "injured",
-     "position": "FWD",
-     "matches": 0,
-     "goals": 0,
-     "assists": 0,
-     "reason": "Cruciate ligame",
-     "news": "Cruciate ligame",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 0,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ]
-    }
-   ],
-   "doubtful": [
-    {
-     "player": "Arnaut Danjuma",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 16,
-     "goals": 3,
-     "assists": 1,
-     "reason": "Foot",
-     "news": "Foot",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": true,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 1138
-    },
-    {
-     "player": "Aliou Dieng",
-     "bucket": "doubtful",
-     "kind": "doubtful",
      "position": "MID",
      "matches": 7,
      "goals": 0,
      "assists": 0,
      "reason": "Hamstring",
      "news": "Hamstring",
-     "expected_return": null,
-     "chance_this_round": 50,
+     "expected_return": "2027-01-18",
+     "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
@@ -2086,45 +1832,46 @@
      "minutes": 284
     },
     {
-     "player": "David Otorbi",
-     "bucket": "doubtful",
-     "kind": "doubtful",
-     "position": "FWD",
-     "matches": 11,
-     "goals": 1,
-     "assists": 1,
-     "reason": "Thigh",
-     "news": "Thigh",
-     "expected_return": null,
-     "chance_this_round": 50,
-     "regular_starter": false,
-     "sources": [
-      "SportsGambler"
-     ],
-     "minutes": 438
-    },
-    {
      "player": "Diego Lopez",
-     "bucket": "doubtful",
-     "kind": "doubtful",
+     "bucket": "out",
+     "kind": "injured",
      "position": "FWD",
      "matches": 0,
      "goals": 0,
      "assists": 0,
      "reason": "Knee",
      "news": "Knee",
-     "expected_return": "2027-01-02",
-     "chance_this_round": 50,
+     "expected_return": null,
+     "chance_this_round": 0,
      "regular_starter": false,
      "sources": [
       "SportsGambler"
      ]
+    },
+    {
+     "player": "Jesus Vazquez",
+     "bucket": "out",
+     "kind": "injured",
+     "position": "DEF",
+     "matches": 11,
+     "goals": 0,
+     "assists": 0,
+     "reason": "Muscle",
+     "news": "Muscle",
+     "expected_return": "2027-01-18",
+     "chance_this_round": 0,
+     "regular_starter": false,
+     "sources": [
+      "SportsGambler"
+     ],
+     "minutes": 496
     }
    ],
+   "doubtful": [],
    "key_absences": 0,
-   "doubtful_absences": 1,
-   "drag_att": 0.0807,
-   "drag_def": 0.0
+   "doubtful_absences": 0,
+   "drag_att": 0.0071,
+   "drag_def": 0.0207
   },
   "Villarreal": {
    "out": [
@@ -2193,7 +1940,7 @@
      "assists": 1,
      "reason": "Knee",
      "news": "Knee",
-     "expected_return": "2027-01-03",
+     "expected_return": "2027-01-09",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
@@ -2211,7 +1958,7 @@
      "assists": 0,
      "reason": "Hamstring",
      "news": "Hamstring",
-     "expected_return": null,
+     "expected_return": "2027-01-03",
      "chance_this_round": 50,
      "regular_starter": true,
      "sources": [
